@@ -15316,8 +15316,9 @@
         "number": "1",
         "time": "08:10-9:30",
         "subject": "География",
-        "teacher": "Сорока О И",
-        "room": "А118"
+        "teacher": "Лондаренко А И",
+        "room": "А312",
+        "substituted": true
       },
       {
         "number": "2",
@@ -16213,8 +16214,9 @@
         "number": "2",
         "time": "09:40-11:00",
         "subject": "География",
-        "teacher": "Сорока О И",
-        "room": "А118"
+        "teacher": "Лондаренко А И",
+        "room": "А312",
+        "substituted": true
       },
       {
         "number": "3",
