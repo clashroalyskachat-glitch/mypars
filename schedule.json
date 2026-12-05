@@ -6859,16 +6859,18 @@
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "Осн. гидр. и теплотех. и аэрод.",
-        "teacher": "Таразевич П С",
-        "room": "В002"
+        "subject": "История России",
+        "teacher": "Сыроежкина Е В",
+        "room": "В305",
+        "substituted": true
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "История России",
-        "teacher": "Сыроежкина Е В",
-        "room": "В305"
+        "subject": "Осн. гидр. и теплотех. и аэрод.",
+        "teacher": "Таразевич П С",
+        "room": "В002",
+        "substituted": true
       },
       {
         "number": "4",
@@ -10634,9 +10636,10 @@
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Основы БиЗР",
-        "teacher": "Миронюк Е Ю",
-        "room": "В300"
+        "subject": "Химия",
+        "teacher": "Мастяева Т Н",
+        "room": "В406",
+        "substituted": true
       },
       {
         "number": "3",
@@ -10780,9 +10783,9 @@
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Химия",
-        "teacher": "Мастяева Т Н",
-        "room": "В406",
+        "subject": "Основы БиЗР",
+        "teacher": "Миронюк Е Ю",
+        "room": "В300",
         "substituted": true
       },
       {
