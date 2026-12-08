@@ -4,7 +4,7 @@ compatibility_date = "2026-11-01"
 
 # Публичный маршрут не нужен: Worker работает только по таймеру.
 [triggers]
-crons = ["*/10 * * * *"]
+crons = ["*/15 * * * *"]
 
 [vars]
 REPO = "clashroalyskachat-glitch/mypars"

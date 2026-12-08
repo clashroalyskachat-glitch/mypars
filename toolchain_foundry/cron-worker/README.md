@@ -8,9 +8,9 @@ Cloudflare Workers Cron Trigger срабатывает точно и дёрга�
 `workflow_dispatch` у workflow `update_and_deploy.yml` в репозитории
 `clashroalyskachat-glitch/mypars`.
 
-- Расписание: `*/10 * * * *` (UTC, каждые 10 минут).
+- Расписание: `*/15 * * * *` (UTC, каждые 15 минут).
 - Публичный маршрут не нужен, но `fetch` отвечает `alive` для проверки.
-- Бесплатный план Cloudflare: 144 запуска в сутки — далеко до лимитов.
+- Бесплатный план Cloudflare: 96 запусков в сутки — далеко до лимитов.
 
 ## Первичная настройка
 

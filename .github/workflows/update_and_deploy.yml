@@ -7,12 +7,12 @@ on:
     branches:
       - main
   schedule:
-    # NB: cron is UTC (GitHub Actions). Moscow = UTC+3.
-    # Днём (06:00–22:00 МСК) проверяем каждые 10 минут — это максимум, который
-    # GitHub Pages стабильно переваривает (у Pages мягкий лимит 10 деплоев/час).
-    # Ночью хватает раза в полчаса.
-    - cron: '*/10 3-18 * * *'      # 06:00–21:50 МСК
-    - cron: '*/30 19-23,0-2 * * *' # 22:00–05:50 МСК
+    # Основной планировщик — внешний Cloudflare Worker
+    # (toolchain_foundry/cron-worker): он дёргает workflow_dispatch точно
+    # каждые 15 минут. Собственный cron GitHub остаётся только как редкий
+    # резерв на случай, если Worker умрёт: GitHub сильно задерживает
+    # scheduled-запуски, и частый cron лишь мешает основным прогонам.
+    - cron: '23 */6 * * *'
   workflow_dispatch: # Ручной запуск кнопкой в GitHub
 
 # Не запускать новый прогон, пока предыдущий ещё идёт
@@ -22,12 +22,14 @@ concurrency:
 
 permissions:
   contents: write
+  actions: read   # чтобы шаг ожидания видел артефакт через API
   pages: write
   id-token: write
 
 jobs:
   update-schedule:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
@@ -73,6 +75,7 @@ jobs:
     # поэтому сайт знает, что парсер жив, даже если данные не менялись.
     # «Обновлено» при этом берётся из updated_at и не прыгает от деплоя к деплою.
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -104,8 +107,34 @@ jobs:
         with:
           path: 'dist'
 
+      # deploy-pages иногда стартует на доли секунды раньше, чем артефакт
+      # становится виден через API, и падает с «No artifacts named
+      # github-pages». Ждём появления артефакта, потом деплоим.
+      - name: Wait for Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 30); do
+            n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" \
+                  --jq '[.artifacts[] | select(.name == "github-pages")] | length' 2>/dev/null || echo 0)
+            if [ "${n:-0}" != "0" ]; then
+              echo "артефакт github-pages готов (попытка $i)"
+              exit 0
+            fi
+            echo "попытка $i: артефакт ещё не виден"
+            sleep 3
+          done
+          echo "::error::артефакт github-pages не появился за 90 секунд"
+          exit 1
+
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      # Повтор на случай другой транзиентной ошибки GitHub Pages.
+      - name: Retry Deploy to GitHub Pages
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       # ---- Firebase mirror: меню в корне + приложение в /mypars/ ----
