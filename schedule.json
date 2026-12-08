@@ -6612,9 +6612,9 @@
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Физическая культура",
-        "teacher": "Кузьменко Р Д",
-        "room": "",
+        "subject": "Химия",
+        "teacher": "Айсин В Р",
+        "room": "В505",
         "substituted": true
       },
       {
@@ -10632,7 +10632,7 @@
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Химия",
-        "teacher": "Айсин В Р",
+        "teacher": "Захарова Н В",
         "room": "В507",
         "substituted": true
       },
