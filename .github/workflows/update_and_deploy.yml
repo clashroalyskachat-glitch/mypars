@@ -119,6 +119,8 @@ jobs:
                   --jq '[.artifacts[] | select(.name == "github-pages")] | length' 2>/dev/null || echo 0)
             if [ "${n:-0}" != "0" ]; then
               echo "артефакт github-pages готов (попытка $i)"
+              # metadata деплоя отстаёт от списка артефактов ещё чуть-чуть
+              sleep 10
               exit 0
             fi
             echo "попытка $i: артефакт ещё не виден"
@@ -152,7 +154,12 @@ jobs:
 
       - name: Deploy to Firebase
         if: github.event_name == 'workflow_dispatch'
-        # secrets в if использовать нельзя — проверяем переменную внутри шага
+        # secrets в if использовать нельзя — проверяем переменную внутри шага.
+        # HUB_DIR нужен и здесь: firebase deploy заново запускает predeploy
+        # (npm run build:firebase), который пересобирает layout.
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          HUB_DIR: hub-src
         run: |
           if [ -z "${FIREBASE_TOKEN}" ]; then
             echo "FIREBASE_TOKEN не задан — Firebase пропущен"
@@ -160,8 +167,6 @@ jobs:
           fi
           npx --yes firebase-tools@13 deploy --only hosting --project nkselove \
             --token "$FIREBASE_TOKEN" --non-interactive
-        env:
-          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
 
       # Зеркало иногда теряет файлы при заливке. Проверяем живые адреса и,
       # если что-то отдаёт не 200, перезаливаем полностью.
@@ -169,6 +174,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          HUB_DIR: hub-src
         run: |
           if [ -z "${FIREBASE_TOKEN}" ]; then
             echo "FIREBASE_TOKEN не задан — проверка пропущена"
