@@ -65,13 +65,13 @@ body {
         transition: transform 0.25s ease;
     }
 }
-[data-theme="dark"] body {
+:where(html:not([data-style="hub"]))[data-theme="dark"] body {
     background-color: #000000 !important;
     background-image: none !important;
     color: #ffffff !important;
     min-height: 100vh;
 }
-[data-theme="dark"] header {
+:where(html:not([data-style="hub"]))[data-theme="dark"] header {
     background: #000000 !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -79,13 +79,13 @@ body {
     box-shadow: none !important;
     color: #ffffff !important;
 }
-[data-theme="dark"] footer {
+:where(html:not([data-style="hub"]))[data-theme="dark"] footer {
     background: #000000 !important;
     backdrop-filter: none !important;
     border-top: 1px solid #ffffff !important;
     color: #ffffff !important;
 }
-[data-theme="dark"] .bg-white {
+:where(html:not([data-style="hub"]))[data-theme="dark"] .bg-white {
     background: #000000 !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -93,96 +93,109 @@ body {
     box-shadow: none !important;
     color: #ffffff !important;
 }
-[data-theme="dark"] .bg-slate-50,
-[data-theme="dark"] .bg-slate-100 {
+:where(html:not([data-style="hub"]))[data-theme="dark"] .bg-slate-50,
+:where(html:not([data-style="hub"]))[data-theme="dark"] .bg-slate-100 {
     background: #000000 !important;
     backdrop-filter: none !important;
     border: 1px solid #ffffff !important;
     color: #ffffff !important;
 }
-[data-theme="dark"] .bg-slate-200 {
+:where(html:not([data-style="hub"]))[data-theme="dark"] .bg-slate-200 {
     background: #000000 !important;
     backdrop-filter: none !important;
     border: 1px solid #ffffff !important;
     color: #ffffff !important;
 }
-[data-theme="dark"] .text-slate-900,
-[data-theme="dark"] .text-slate-800,
-[data-theme="dark"] .text-slate-700,
-[data-theme="dark"] h1,
-[data-theme="dark"] h3,
-[data-theme="dark"] h4,
-[data-theme="dark"] .text-slate-600,
-[data-theme="dark"] .text-slate-500 {
+:where(html:not([data-style="hub"]))[data-theme="dark"] .text-slate-900,
+:where(html:not([data-style="hub"]))[data-theme="dark"] .text-slate-800,
+:where(html:not([data-style="hub"]))[data-theme="dark"] .text-slate-700,
+:where(html:not([data-style="hub"]))[data-theme="dark"] h1,
+:where(html:not([data-style="hub"]))[data-theme="dark"] h3,
+:where(html:not([data-style="hub"]))[data-theme="dark"] h4,
+:where(html:not([data-style="hub"]))[data-theme="dark"] .text-slate-600,
+:where(html:not([data-style="hub"]))[data-theme="dark"] .text-slate-500 {
     color: #ffffff !important;
     font-weight: 800;
     text-shadow: none !important;
 }
-[data-theme="dark"] .border-slate-200,
-[data-theme="dark"] .border-slate-300 {
+:where(html:not([data-style="hub"]))[data-theme="dark"] .border-slate-200,
+:where(html:not([data-style="hub"]))[data-theme="dark"] .border-slate-300 {
     border-color: #ffffff !important;
 }
-[data-theme="dark"] #days-tabs {
+:where(html:not([data-style="hub"]))[data-theme="dark"] #days-tabs {
     background-color: #000000 !important;
     border-color: #ffffff !important;
 }
- [data-theme="dark"] #days-tabs button {
+ :where(html:not([data-style="hub"]))[data-theme="dark"] #days-tabs button {
      background-color: #000000 !important;
      border-color: #ffffff !important;
      color: #ffffff !important;
  }
- [data-theme="dark"] #days-tabs button.day-tab-active,
- [data-theme="dark"] #days-tabs button[class*="text-purple-400"] {
+ :where(html:not([data-style="hub"]))[data-theme="dark"] #days-tabs button.day-tab-active,
+ :where(html:not([data-style="hub"]))[data-theme="dark"] #days-tabs button[class*="text-purple-400"] {
      background-color: transparent !important;
      color: #a855f7 !important;
      border-color: #a855f7 !important;
  }
- [data-theme="dark"] select,
-[data-theme="dark"] button:not(.bg-blue-600) {
+ :where(html:not([data-style="hub"]))[data-theme="dark"] select,
+:where(html:not([data-style="hub"]))[data-theme="dark"] button:not(.bg-blue-600) {
     background: #000000 !important;
     backdrop-filter: none !important;
     color: #ffffff !important;
     border: 1px solid #ffffff !important;
 }
 /* Lesson card overrides - pure black & white */
-[data-theme="dark"] #schedule-container > div {
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container > div {
     background: #000000 !important;
     border: 1px solid #ffffff !important;
     box-shadow: none !important;
 }
-[data-theme="dark"] #schedule-container .bg-emerald-50,
-[data-theme="dark"] #schedule-container .bg-slate-50,
-[data-theme="dark"] #schedule-container .bg-slate-100,
-[data-theme="dark"] #schedule-container .bg-white {
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .bg-emerald-50,
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .bg-slate-50,
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .bg-slate-100,
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .bg-white {
     background: #000000 !important;
 }
-[data-theme="dark"] #schedule-container .border-slate-200,
-[data-theme="dark"] #schedule-container .border-slate-800,
-[data-theme="dark"] #schedule-container .border-slate-700 {
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .border-slate-200,
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .border-slate-800,
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .border-slate-700 {
     border-color: #ffffff !important;
 }
-[data-theme="dark"] #schedule-container .text-slate-700,
-[data-theme="dark"] #schedule-container .text-slate-300,
-[data-theme="dark"] #schedule-container .text-slate-900,
-[data-theme="dark"] #schedule-container .text-white {
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .text-slate-700,
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .text-slate-300,
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .text-slate-900,
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .text-white {
     color: #ffffff !important;
 }
-[data-theme="dark"] #schedule-container .bg-emerald-600 {
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .bg-emerald-600 {
     background: #000000 !important;
     border: 1px solid #ffffff !important;
     color: #ffffff !important;
 }
-[data-theme="dark"] #schedule-container .bg-blue-50,
-[data-theme="dark"] #schedule-container .bg-blue-950\/50 {
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .bg-blue-50,
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .bg-blue-950\/50 {
     background: #000000 !important;
 }
-[data-theme="dark"] #schedule-container .text-blue-700,
-[data-theme="dark"] #schedule-container .text-blue-300 {
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .text-blue-700,
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .text-blue-300 {
     color: #ffffff !important;
 }
-[data-theme="dark"] #schedule-container .border-blue-200,
-[data-theme="dark"] #schedule-container .border-blue-800 {
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .border-blue-200,
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .border-blue-800 {
     border-color: #ffffff !important;
+}
+
+/* ---- «hub» themes are token-driven ----
+   The legacy block above is kept for the classic presets only (it is scoped
+   with :where(html:not([data-style="hub"]))). The main НКСЭ themes get their
+   colours from --t-* tokens, but Tailwind utilities such as `.text-slate-900`
+   still sit on the headings themselves and would win over the inherited
+   card colour. Re-point them at the theme text token. */
+html[data-style="hub"][data-theme] h1,
+html[data-style="hub"][data-theme] h2,
+html[data-style="hub"][data-theme] h3,
+html[data-style="hub"][data-theme] h4 {
+    color: var(--t-text) !important;
 }
 
 /* ============================================================
@@ -260,9 +273,7 @@ body { min-height: 100dvh; overflow-x: hidden; }
    requires scrolling back to the top of a long week. The wrapper
    carries a solid page-coloured band, so cards scroll underneath it
    instead of showing through the gap below the pills. */
-:root { --page-bg: #eef1f6; }
-[data-theme="light"] { --page-bg: #eef1f6; }
-[data-theme="dark"]  { --page-bg: #000000; }
+:root { --page-bg: var(--t-bg, #eef1f6); }
 
 .days-tabs-sticky {
     position: sticky;
@@ -272,6 +283,21 @@ body { min-height: 100dvh; overflow-x: hidden; }
     padding-top: 0.25rem;
     padding-bottom: 0.55rem;
     margin-bottom: calc(var(--gap-grid) - 0.55rem);
+}
+/* мягкий край: карточки уходят под полосу, а не обрываются о неё */
+.days-tabs-sticky::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 0.75rem;
+    pointer-events: none;
+    background: linear-gradient(var(--page-bg), transparent);
+}
+html[data-style="hub"][data-theme] .days-tabs-sticky::after {
+    background: linear-gradient(
+        color-mix(in srgb, var(--t-bg) 74%, transparent),
+        transparent
+    );
 }
 #days-tabs {
     padding: var(--gap-micro);
@@ -302,6 +328,10 @@ body { min-height: 100dvh; overflow-x: hidden; }
     display: inline-flex;
     align-items: center;
     justify-content: center;
+}
+/* на планшете семь вкладок чуть не помещались в полосу (4px скролла) */
+@media (min-width: 641px) and (max-width: 900px) {
+    .day-tab { padding-inline: calc(var(--pad-tab-x) * .78); }
 }
 
 /* ---- schedule grid ---- */
@@ -356,7 +386,7 @@ body { min-height: 100dvh; overflow-x: hidden; }
     opacity: .62;
 }
 .lesson-num .num-time { font-weight: 700; opacity: .85; }
-.lesson-num.is-active { opacity: 1; color: #a855f7; }
+.lesson-num.is-active { opacity: 1; color: var(--t-accent, #a855f7); }
 .sub-tag {
     font-weight: 800;
     opacity: .45;
@@ -366,8 +396,8 @@ body { min-height: 100dvh; overflow-x: hidden; }
 .sub-flag {
     font-weight: 800;
     letter-spacing: 0.05em;
-    color: #f59e0b;
-    opacity: .95;
+    color: var(--t-warning-on-soft, #f59e0b);
+    opacity: 1;
     margin-left: auto;
 }
 /* number+time anchor left, any flag hugs the right edge */
@@ -396,29 +426,29 @@ body { min-height: 100dvh; overflow-x: hidden; }
     user-select: none;
     color: currentColor;
 }
-.brand-word .accent { color: #a855f7; }
+.brand-word .accent { color: var(--t-accent, #a855f7); }
 /* 3D: three hard steps up-right + one soft cast shadow. Static text-shadow is
    painted once and cached, it causes no layout/paint per frame - the
    cost is negligible, and 3 steps is enough to read as solid. */
-[data-theme="light"] .brand-word {
+:where(html:not([data-style="hub"]))[data-theme="light"] .brand-word {
     text-shadow:
         2px 2px 0 rgba(148, 163, 184, .95),
         3px 3px 0 rgba(71, 85, 105, .9),
         4px 6px 8px rgba(15, 23, 42, .3);
 }
-[data-theme="light"] .brand-word .accent {
+:where(html:not([data-style="hub"]))[data-theme="light"] .brand-word .accent {
     text-shadow:
         2px 2px 0 #c084fc,
         3px 3px 0 #7c3aed,
         4px 6px 8px rgba(124, 58, 237, .4);
 }
-[data-theme="dark"] .brand-word {
+:where(html:not([data-style="hub"]))[data-theme="dark"] .brand-word {
     text-shadow:
         2px 2px 0 #334155,
         3px 3px 0 #1e293b,
         4px 7px 9px rgba(0, 0, 0, .9);
 }
-[data-theme="dark"] .brand-word .accent {
+:where(html:not([data-style="hub"]))[data-theme="dark"] .brand-word .accent {
     text-shadow:
         2px 2px 0 #7c3aed,
         3px 3px 0 #5b21b6,
@@ -463,7 +493,7 @@ body { min-height: 100dvh; overflow-x: hidden; }
 }
 .header-select:hover { border-color: rgb(148 163 184 / 0.6); }
 .header-select option { color: #0f172a; background: #fff; }
-[data-theme="dark"] .header-select option { color: #e2e8f0; background: #0f172a; }
+:where(html:not([data-style="hub"]))[data-theme="dark"] .header-select option { color: #e2e8f0; background: #0f172a; }
 .header-icon-btn {
     display: inline-flex;
     align-items: center;
@@ -484,9 +514,9 @@ body { min-height: 100dvh; overflow-x: hidden; }
 /* pinned state reads instantly, no text label needed */
 .header-icon-btn.is-on {
     opacity: 1;
-    color: #a855f7;
-    border-color: rgb(168 85 247 / 0.55);
-    background: rgb(168 85 247 / 0.12);
+    color: var(--t-accent, #a855f7);
+    border-color: var(--t-accent-border, rgb(168 85 247 / 0.55));
+    background: var(--t-accent-soft, rgb(168 85 247 / 0.12));
 }
 /* keep the subtitle from shouting */
 #last-updated { opacity: .65; font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -533,8 +563,8 @@ body { min-height: 100dvh; overflow-x: hidden; }
     opacity: .6;
 }
 .day-icon-btn:hover { opacity: 1; background: rgb(148 163 184 / 0.12); }
-.day-icon-btn.day-share { border-color: rgb(168 85 247 / 0.5); background: rgb(168 85 247 / 0.10); color: #a855f7; }
-.day-icon-btn.day-share:hover { background: rgb(168 85 247 / 0.18); }
+.day-icon-btn.day-share { border-color: var(--t-accent-border, rgb(168 85 247 / 0.5)); background: var(--t-accent-soft, rgb(168 85 247 / 0.10)); color: var(--t-accent, #a855f7); }
+.day-icon-btn.day-share:hover { background: color-mix(in srgb, var(--t-accent, #a855f7) 22%, transparent); }
 /* feedback for the icon-only buttons (no label to swap) */
 .day-icon-btn.is-busy { opacity: .35; pointer-events: none; }
 .day-icon-btn.is-busy svg { animation: rotate360 1s linear infinite; }
@@ -609,7 +639,7 @@ body { min-height: 100dvh; overflow-x: hidden; }
     transform: translateY(0) scale(1);
     will-change: transform, opacity;
 }
-[data-theme="dark"] .group-panel {
+:where(html:not([data-style="hub"]))[data-theme="dark"] .group-panel {
     background: #0b0f19;
     border-color: rgba(255, 255, 255, 0.16);
     box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.9);
@@ -628,7 +658,7 @@ body { min-height: 100dvh; overflow-x: hidden; }
     transition: border-color .16s ease, background-color .16s ease;
 }
 .group-filter:focus { border-color: rgba(100, 116, 139, 0.55); background: #ffffff; }
-[data-theme="dark"] .group-filter:focus { background: #000000; }
+:where(html:not([data-style="hub"]))[data-theme="dark"] .group-filter:focus { background: #000000; }
 .group-list {
     margin-top: 0.35rem;
     max-height: min(58vh, 26rem);
@@ -666,7 +696,7 @@ body { min-height: 100dvh; overflow-x: hidden; }
     background: rgba(37, 99, 235, 0.12);
     color: #2563eb;
 }
-[data-theme="dark"] .group-opt[aria-selected="true"] {
+:where(html:not([data-style="hub"]))[data-theme="dark"] .group-opt[aria-selected="true"] {
     background: rgba(168, 85, 247, 0.18);
     color: #c084fc;
 }
@@ -737,13 +767,13 @@ body { min-height: 100dvh; overflow-x: hidden; }
     background: #ffffff;
     box-shadow: 0 1px 3px rgba(15, 23, 42, .12);
 }
-[data-theme="dark"] #group-panel .picker-mode {
+:where(html:not([data-style="hub"]))[data-theme="dark"] #group-panel .picker-mode {
     background: transparent !important;
     border: 0 !important;
     color: #ffffff !important;
     opacity: .55;
 }
-[data-theme="dark"] #group-panel .picker-mode.is-active {
+:where(html:not([data-style="hub"]))[data-theme="dark"] #group-panel .picker-mode.is-active {
     background: rgba(168, 85, 247, 0.20) !important;
     border: 1px solid rgba(168, 85, 247, 0.55) !important;
     color: #c084fc !important;
@@ -784,7 +814,7 @@ body { min-height: 100dvh; overflow-x: hidden; }
     font-size: 0.92em;
     white-space: nowrap;
 }
-[data-theme="dark"] #schedule-container .teacher-group-link {
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .teacher-group-link {
     background: transparent !important;
     border: 0 !important;
     color: #ffffff !important;
@@ -807,7 +837,7 @@ body { min-height: 100dvh; overflow-x: hidden; }
     text-underline-offset: .22em;
 }
 .teacher-link:hover { opacity: 1; text-decoration-style: solid; }
-[data-theme="dark"] #schedule-container .teacher-link {
+:where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container .teacher-link {
     background: transparent !important;
     border: 0 !important;
     color: #ffffff !important;
@@ -920,10 +950,10 @@ body { min-height: 100dvh; overflow-x: hidden; }
 .now-bar[hidden] { display: none; }
 .now-bar .now-dot{
     width: .55em; height: .55em; border-radius: 999px;
-    background: #a855f7; flex: 0 0 auto;
+    background: var(--t-accent, #a855f7); flex: 0 0 auto;
     animation: nowPulse 1.8s ease-in-out infinite;
 }
-.now-bar.is-live { border-color: #a855f7; }
+.now-bar.is-live { border-color: var(--t-accent, #a855f7); }
 .now-bar.is-free .now-dot { background: #64748b; animation: none; }
 .now-bar b { font-weight: 800; }
 .now-bar .now-left { opacity: .7; }
@@ -953,14 +983,14 @@ body { min-height: 100dvh; overflow-x: hidden; }
     color: #a855f7;
 }
 .quick-btn.quick-back:hover { background: rgb(168 85 247 / 0.12); }
-[data-theme="dark"] #quick-groups .quick-btn.quick-back {
+:where(html:not([data-style="hub"]))[data-theme="dark"] #quick-groups .quick-btn.quick-back {
     color: #c084fc !important;
     border-color: rgb(168 85 247 / 0.6) !important;
     background: rgb(168 85 247 / 0.12) !important;
 }
 .quick-btn[aria-current="true"] {
-    border-color: #a855f7;
-    color: #a855f7;
+    border-color: var(--t-accent, #a855f7);
+    color: var(--t-accent, #a855f7);
 }
 .pin-btn{
     display: inline-flex;
@@ -977,7 +1007,7 @@ body { min-height: 100dvh; overflow-x: hidden; }
     transition: background-color .2s ease, border-color .2s ease, color .2s ease, opacity .2s ease;
 }
 .pin-btn:hover { background: rgb(148 163 184 / 0.12); }
-.pin-btn[aria-pressed="true"] { border-color: #a855f7; color: #a855f7; }
+.pin-btn[aria-pressed="true"] { border-color: var(--t-accent, #a855f7); color: var(--t-accent, #a855f7); }
 .pin-btn:disabled { opacity: .4; cursor: default; }
 
 /* ---- search ---- */
@@ -998,7 +1028,7 @@ body { min-height: 100dvh; overflow-x: hidden; }
     color: inherit;
     min-width: 0;
 }
-.search-input:focus { outline: none; border-color: #a855f7; }
+.search-input:focus { outline: none; border-color: var(--t-accent, #a855f7); }
 .search-reset{
     border: none;
     background: transparent;
@@ -1093,10 +1123,19 @@ body { min-height: 100dvh; overflow-x: hidden; }
 /* enlarge tap targets only on actual touch devices */
 @media (pointer: coarse) {
     .day-tab,
+    .day-icon-btn,
+    .room-btn,
+    .menu-pill,
+    .group-trigger,
+    #theme-toggle,
+    #pin-btn,
+    #settings-btn,
+    #group-select { min-height: var(--tap-min); }
+    .day-icon-btn,
     .room-btn,
     #theme-toggle,
-    #group-select { min-height: var(--tap-min); }
-    .room-btn, #theme-toggle { min-width: var(--tap-min); }
+    #pin-btn,
+    #settings-btn { min-width: var(--tap-min); }
 }
 
 /* empty / loading states */
@@ -1109,7 +1148,7 @@ body { min-height: 100dvh; overflow-x: hidden; }
 
 /* ---- keyboard / remote focus ---- */
 :focus-visible {
-    outline: 3px solid #a855f7;
+    outline: 3px solid var(--t-accent, #a855f7);
     outline-offset: 2px;
     border-radius: calc(var(--radius) - 0.3rem);
 }
@@ -1146,8 +1185,8 @@ body { min-height: 100dvh; overflow-x: hidden; }
    with flat fills. On a light page the same flat white cards on #f1f5f9
    smear together - there the depth has to come from shadows and a
    slightly stronger outline instead. */
-[data-theme="light"] body { background: #eef1f6; }
-[data-theme="light"] .lesson-card {
+:where(html:not([data-style="hub"]))[data-theme="light"] body { background: #eef1f6; }
+:where(html:not([data-style="hub"]))[data-theme="light"] .lesson-card {
     background: #fdfdfe;
     border-color: #dbe3ee;
     color: #1e293b;
@@ -1155,26 +1194,26 @@ body { min-height: 100dvh; overflow-x: hidden; }
         0 1px 1px rgba(15, 23, 42, 0.04),
         0 2px 6px -2px rgba(15, 23, 42, 0.07);
 }
-[data-theme="light"] .lesson-card:hover {
+:where(html:not([data-style="hub"]))[data-theme="light"] .lesson-card:hover {
     background: #ffffff;
     border-color: #c7d2e2;
     box-shadow:
         0 1px 2px rgba(15, 23, 42, 0.05),
         0 6px 16px -6px rgba(15, 23, 42, 0.14);
 }
-[data-theme="dark"] .lesson-card {
+:where(html:not([data-style="hub"]))[data-theme="dark"] .lesson-card {
     background: #000000;
     border-color: rgba(255, 255, 255, 0.7);
     color: #ffffff;
 }
-[data-theme="dark"] .lesson-card:hover { background: #000000; }
-.lesson-card-current { border-left-color: #2563eb !important; box-shadow: none; }
-.lesson-card-passed  { border-left-color: #cbd5e1 !important; }
-[data-theme="dark"] .lesson-card-current { border-left-color: #ffffff !important; }
-[data-theme="dark"] .lesson-card-passed  { border-left-color: rgba(255,255,255,0.4) !important; }
+:where(html:not([data-style="hub"]))[data-theme="dark"] .lesson-card:hover { background: #000000; }
+.lesson-card-current { border-left-color: var(--t-accent, #2563eb) !important; box-shadow: none; }
+.lesson-card-passed  { border-left-color: var(--t-soft-border, #cbd5e1) !important; }
+:where(html:not([data-style="hub"]))[data-theme="dark"] .lesson-card-current { border-left-color: #ffffff !important; }
+:where(html:not([data-style="hub"]))[data-theme="dark"] .lesson-card-passed  { border-left-color: rgba(255,255,255,0.4) !important; }
 
 /* the lesson in progress gets real emphasis, not just a blue stripe */
-[data-theme="light"] .lesson-card.lesson-card-current {
+:where(html:not([data-style="hub"]))[data-theme="light"] .lesson-card.lesson-card-current {
     border-color: #93c5fd;
     border-left-color: #2563eb !important;
     background: #ffffff;
@@ -1182,65 +1221,65 @@ body { min-height: 100dvh; overflow-x: hidden; }
         0 0 0 1px rgba(37, 99, 235, 0.18),
         0 4px 14px -4px rgba(37, 99, 235, 0.22);
 }
-[data-theme="light"] .lesson-card.lesson-card-passed { opacity: .62; }
-[data-theme="dark"] .lesson-card.lesson-card-current {
+:where(html:not([data-style="hub"]))[data-theme="light"] .lesson-card.lesson-card-passed { opacity: .62; }
+:where(html:not([data-style="hub"]))[data-theme="dark"] .lesson-card.lesson-card-current {
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 
 /* ---- light theme depth for the day cards, header and controls ---- */
-[data-theme="light"] .day-card {
+:where(html:not([data-style="hub"]))[data-theme="light"] .day-card {
     background: #ffffff;
     border-color: #d7e0ec;
     box-shadow:
         0 1px 2px rgba(15, 23, 42, 0.04),
         0 10px 28px -14px rgba(15, 23, 42, 0.18);
 }
-[data-theme="light"] header {
+:where(html:not([data-style="hub"]))[data-theme="light"] header {
     box-shadow: 0 1px 0 #e2e8f0, 0 6px 20px -12px rgba(15, 23, 42, 0.25);
 }
 /* pills need a fill as well as an outline to read on white.
    :not([class*="bg-"]) keeps the coloured state pills
    (Сегодня/Завтра/Послезавтра and замены) untouched. */
-[data-theme="light"] :is(.chip, .chip-sm, .day-count, .day-icon-btn, .meta-item.is-room):not([class*="bg-"]) {
+:where(html:not([data-style="hub"]))[data-theme="light"] :is(.chip, .chip-sm, .day-count, .day-icon-btn, .meta-item.is-room):not([class*="bg-"]) {
     border-color: rgba(100, 116, 139, 0.42);
     background: rgba(241, 245, 249, 0.9);
 }
-[data-theme="light"] .day-icon-btn:hover,
-[data-theme="light"] .header-icon-btn:hover { background: rgba(226, 232, 240, 0.95); }
-[data-theme="light"] .header-select {
+:where(html:not([data-style="hub"]))[data-theme="light"] .day-icon-btn:hover,
+:where(html:not([data-style="hub"]))[data-theme="light"] .header-icon-btn:hover { background: rgba(226, 232, 240, 0.95); }
+:where(html:not([data-style="hub"]))[data-theme="light"] .header-select {
     background-color: #ffffff;
     border-color: rgba(100, 116, 139, 0.42);
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
-[data-theme="light"] .search-hit {
+:where(html:not([data-style="hub"]))[data-theme="light"] .search-hit {
     background: #ffffff;
     border-color: #e2e8f0;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
-[data-theme="light"] .quick-btn {
+:where(html:not([data-style="hub"]))[data-theme="light"] .quick-btn {
     background: rgba(241, 245, 249, 0.9);
     border-color: rgba(100, 116, 139, 0.35);
 }
-[data-theme="light"] .quick-btn:hover { background: #ffffff; border-color: rgba(100, 116, 139, 0.55); }
-[data-theme="light"] .now-bar {
+:where(html:not([data-style="hub"]))[data-theme="light"] .quick-btn:hover { background: #ffffff; border-color: rgba(100, 116, 139, 0.55); }
+:where(html:not([data-style="hub"]))[data-theme="light"] .now-bar {
     background: #ffffff;
     border-color: #dbe3ee;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
-[data-theme="light"] #days-tabs {
+:where(html:not([data-style="hub"]))[data-theme="light"] #days-tabs {
     background: #e8edf4;
     border-color: #d7e0ec;
     box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
 }
-[data-theme="light"] .day-tab {
+:where(html:not([data-style="hub"]))[data-theme="light"] .day-tab {
     border-color: rgba(100, 116, 139, 0.3);
     background: rgba(255, 255, 255, 0.6);
 }
-[data-theme="light"] .day-tab:not(.day-tab-active):hover { background: #ffffff; }
+:where(html:not([data-style="hub"]))[data-theme="light"] .day-tab:not(.day-tab-active):hover { background: #ffffff; }
 /* the active tab must keep its blue fill - the rule above is more
    specific than Tailwind's .bg-blue-600 and used to win, leaving white
    text on a white pill */
-[data-theme="light"] .day-tab.day-tab-active {
+:where(html:not([data-style="hub"]))[data-theme="light"] .day-tab.day-tab-active {
     background: #2563eb !important;
     color: #ffffff !important;
     border-color: #2563eb !important;
@@ -1260,24 +1299,261 @@ body { min-height: 100dvh; overflow-x: hidden; }
 }
 .exporting { opacity: 1 !important; }
 
+/* ============================================================
+   POLISH PASS
+   Finishing layer over the component styles: text contrast,
+   rhythm, states and small-screen density. Everything reads
+   through --t-* tokens, so all 11 presets keep their character.
+   ============================================================ */
+
+/* ---- 1. secondary text stays readable ----
+   --t-muted is already calibrated to ≈AA on every preset surface;
+   stacking .4-.65 opacity on top dropped it to 1.7-4:1 (measured).
+   Hierarchy now comes from size and weight, not from fading. */
+.lesson-num {
+    opacity: 1;
+    color: var(--t-muted, inherit);
+    gap: .55em;
+    letter-spacing: .02em;
+}
+.lesson-num .num { font-weight: 800; }
+.lesson-num .num-time {
+    opacity: 1;
+    color: var(--t-text, inherit);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+.sub-tag {
+    opacity: 1;
+    color: var(--t-muted, inherit);
+    font-weight: 800;
+}
+.meta-item { opacity: 1; }
+.meta-item.is-room { opacity: 1; }
+.teacher-link,
+.teacher-group-link { opacity: 1; }
+.group-room { opacity: 1; color: var(--t-muted, inherit); }
+.day-owner { opacity: 1; color: var(--t-muted, inherit); }
+.day-count { opacity: 1; }
+.opt-count { opacity: 1; color: var(--t-muted, inherit); }
+.search-reset {
+    opacity: 1;
+    color: var(--t-muted, inherit);
+}
+.search-reset:hover { opacity: 1; color: var(--t-text, inherit); }
+.now-left { opacity: 1; }
+#last-updated { opacity: 1; color: var(--t-muted, inherit); }
+.day-copy { opacity: 1; }
+footer #data-health,
+footer #data-time,
+footer p.opacity-40 { opacity: 1; }
+
+/* ---- 2. accent states follow the theme ---- */
+.schedule-card:hover {
+    box-shadow: 0 10px 26px -14px color-mix(in srgb, var(--t-accent, #a855f7) 45%, transparent);
+}
+@media (hover: hover) {
+    #days-tabs .day-tab:not(.day-tab-active):hover {
+        color: var(--t-text, inherit);
+        border-color: var(--t-accent-border, var(--t-border, currentColor));
+    }
+}
+.menu-pill {
+    border-color: var(--t-soft-border, rgb(148 163 184 / .38));
+    opacity: .9;
+}
+.menu-pill:hover,
+.menu-pill:focus-visible {
+    background: var(--t-chip-bg, rgb(148 163 184 / .12));
+    border-color: var(--t-accent-border, rgb(148 163 184 / .6));
+}
+
+/* ---- 3. lesson card rhythm ---- */
+.lesson-card { gap: calc(var(--gap-micro) * .85); }
+.lesson-card h4 { margin-block: .15em .4em; text-wrap: pretty; }
+.lesson-head { gap: calc(var(--gap-micro) * .85); }
+/* пустой день внутри карточки: тёплый muted вместо холодного slate */
+.day-card .stack > p.fs-meta { color: var(--t-muted, #94a3b8) !important; }
+.meta-item.is-room {
+    padding-inline: .7em;
+    line-height: 1;
+    min-height: 1.6em;
+}
+.teacher-link,
+.teacher-group-link {
+    text-decoration-thickness: 1px;
+}
+
+/* ---- 4. «сейчас идёт» ---- */
+.now-bar { row-gap: .35em; }
+.now-bar b { font-weight: 800; }
+@media (min-width: 640px) {
+    .now-left { margin-left: auto; }
+}
+
+/* ---- 5. loading state: real spinner + shimmer skeleton ----
+   `border-3` is not a Tailwind class, so the spinner used to have
+   border-width: 0 and was invisible. */
+#schedule-container .state-box .animate-spin {
+    border-width: 3px;
+    border-style: solid;
+    border-top-color: transparent;
+}
+@keyframes nkse-shimmer {
+    from { background-position: 120% 0; }
+    to   { background-position: -120% 0; }
+}
+#schedule-container > .state-box:has(.animate-spin) {
+    position: relative;
+    overflow: hidden;
+}
+#schedule-container > .state-box:has(.animate-spin)::before,
+#schedule-container > .state-box:has(.animate-spin)::after {
+    content: "";
+    display: block;
+    height: .5rem;
+    margin: .6rem auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg,
+        color-mix(in srgb, var(--t-muted) 14%, transparent),
+        color-mix(in srgb, var(--t-muted) 30%, transparent),
+        color-mix(in srgb, var(--t-muted) 14%, transparent));
+    background-size: 220% 100%;
+    animation: nkse-shimmer 1.8s linear infinite;
+}
+#schedule-container > .state-box:has(.animate-spin)::before { width: min(72%, 34rem); }
+#schedule-container > .state-box:has(.animate-spin)::after  { width: min(46%, 22rem); }
+
+/* ---- 6. error / offline state ---- */
+#schedule-container > .state-box.bg-red-50 {
+    background: var(--t-danger-soft, #fef2f2) !important;
+    border-color: var(--t-danger, #fca5a5) !important;
+    color: var(--t-text, #7f1d1d) !important;
+}
+#schedule-container > .state-box.bg-red-50 p.text-red-500 {
+    color: var(--t-danger, #ef4444) !important;
+    opacity: 1;
+}
+#schedule-container > .state-box.bg-red-50 button {
+    background: var(--t-accent, #2563eb) !important;
+    border: 0 !important;
+    color: var(--t-accent-contrast, #ffffff) !important;
+    font-weight: 800;
+    box-shadow: none !important;
+}
+#schedule-container > .state-box.bg-red-50 button:hover {
+    filter: brightness(1.08);
+}
+
+/* ---- 7. footer ---- */
+footer p + p { margin-top: .3rem; }
+footer button { text-underline-offset: .25em; }
+
+/* ---- 8. toast ---- */
+.nkse-toast {
+    max-width: min(92vw, 28rem);
+    text-align: center;
+}
+
+/* ---- 9. settings drawer ---- */
+.settings-body { scrollbar-gutter: stable; }
+.settings-group { padding: .95rem; gap: .8rem; }
+.preset-grid { gap: .5rem; }
+.preset-preview { height: 4.2rem; }
+.settings-nav { padding-block: .6rem; }
+.settings-head { padding-block: 1rem; }
+html[data-theme] #settings-panel .settings-reset {
+    color: var(--t-text) !important;
+    opacity: .72;
+}
+html[data-theme] #settings-panel .settings-reset:hover { opacity: 1; }
+
+/* ---- 10. focus & press states ---- */
+.group-opt:focus-visible { outline-offset: -2px; }
+.settings-nav-chip:focus-visible { outline-offset: 1px; }
+.room-btn:focus-visible,
+.teacher-link:focus-visible,
+.teacher-group-link:focus-visible { outline-offset: 1px; border-radius: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+    .header-icon-btn:active,
+    .day-icon-btn:active,
+    .pin-btn:active,
+    .quick-btn:active,
+    .settings-btn:active,
+    .settings-nav-chip:active { transform: scale(.96); }
+}
+
+/* ---- 11. phone density ---- */
+@media (max-width: 639px) {
+    header .shell { padding-block: .6rem; }
+    .header-main { gap: .55rem .6rem; }
+    .header-brand { gap: .55rem; }
+    .header-icon-btn { width: 2.25rem; height: 2.25rem; }
+    #days-tabs { padding: calc(var(--gap-micro) * .8); }
+    .day-head { padding-bottom: .8rem; margin-bottom: .8rem; }
+    .lesson-card { gap: calc(var(--gap-micro) * .8); }
+    .now-bar { border-radius: var(--radius-sm); }
+    footer.shell { padding-block: 1rem; }
+}
+
+/* ---- 12. motion preferences ---- */
+@media (prefers-reduced-motion: reduce) {
+    #schedule-container > .state-box:has(.animate-spin)::before,
+    #schedule-container > .state-box:has(.animate-spin)::after { animation: none; }
+    .header-icon-btn:active,
+    .day-icon-btn:active,
+    .pin-btn:active,
+    .quick-btn:active,
+    .settings-btn:active,
+    .settings-nav-chip:active { transform: none; }
+}
+
+/* ---- 13. print: the hub themes need the paper treatment too ---- */
+@media print {
+    html[data-style="hub"][data-theme][data-bg] body.app-body {
+        background: #fff !important;
+        background-image: none !important;
+        color: #000 !important;
+    }
+    html[data-style="hub"][data-theme] #schedule-container > .day-card,
+    html[data-style="hub"][data-theme] #schedule-container .lesson-card {
+        background: #fff !important;
+        background-image: none !important;
+        color: #000 !important;
+        border-color: #999 !important;
+        box-shadow: none !important;
+    }
+    html[data-style="hub"][data-theme] h1,
+    html[data-style="hub"][data-theme] h3,
+    html[data-style="hub"][data-theme] h4,
+    html[data-style="hub"][data-theme] .day-name { color: #000 !important; }
+    html[data-style="hub"][data-theme] #schedule-container .meta-item,
+    html[data-style="hub"][data-theme] #schedule-container .lesson-num,
+    html[data-style="hub"][data-theme] #schedule-container .num-time,
+    html[data-style="hub"][data-theme] #schedule-container .teacher-link,
+    html[data-style="hub"][data-theme] #schedule-container .day-owner,
+    html[data-style="hub"][data-theme] #schedule-container .group-room { color: #333 !important; }
+    html[data-style="hub"][data-theme] .day-card::after { display: none !important; }
+}
+
 /* ---- print: strip chrome, keep the schedule readable on paper ---- */
 @media print {
     @page { margin: 12mm; }
     html, body { background: #fff !important; color: #000 !important; }
-    [data-theme="dark"] body,
-    [data-theme="dark"] header,
-    [data-theme="dark"] footer,
-    [data-theme="dark"] .day-card,
-    [data-theme="dark"] .lesson-card,
-    [data-theme="dark"] #days-tabs,
-    [data-theme="dark"] #days-tabs button { background: #fff !important; color: #000 !important; }
-    [data-theme="dark"] .border-slate-200,
-    [data-theme="dark"] .border-slate-300,
-    [data-theme="dark"] .border-slate-700,
-    [data-theme="dark"] .border-slate-800,
-    [data-theme="dark"] .border { border-color: #999 !important; }
+    :where(html:not([data-style="hub"]))[data-theme="dark"] body,
+    :where(html:not([data-style="hub"]))[data-theme="dark"] header,
+    :where(html:not([data-style="hub"]))[data-theme="dark"] footer,
+    :where(html:not([data-style="hub"]))[data-theme="dark"] .day-card,
+    :where(html:not([data-style="hub"]))[data-theme="dark"] .lesson-card,
+    :where(html:not([data-style="hub"]))[data-theme="dark"] #days-tabs,
+    :where(html:not([data-style="hub"]))[data-theme="dark"] #days-tabs button { background: #fff !important; color: #000 !important; }
+    :where(html:not([data-style="hub"]))[data-theme="dark"] .border-slate-200,
+    :where(html:not([data-style="hub"]))[data-theme="dark"] .border-slate-300,
+    :where(html:not([data-style="hub"]))[data-theme="dark"] .border-slate-700,
+    :where(html:not([data-style="hub"]))[data-theme="dark"] .border-slate-800,
+    :where(html:not([data-style="hub"]))[data-theme="dark"] .border { border-color: #999 !important; }
     header, footer, #theme-toggle, #pin-btn, #quick-groups,
-    #search-wrap, #search-results, .no-scrollbar { display: none !important; }
+    #now-bar, #search-wrap, #search-results, .no-scrollbar { display: none !important; }
     main.shell { padding: 0 !important; max-width: none !important; }
     #days-tabs { display: none !important; }
     .days-tabs-sticky { display: none !important; }

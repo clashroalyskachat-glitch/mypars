@@ -48,6 +48,24 @@
     --t-text-scale: 1;
     --t-border-w: 1;
     --t-line-height: 1.45;
+
+    /* Текст на подложке из собственного акцента (чипы, бейджи):
+       в светлых темах чистый акцент на 14%-й заливке не дотягивает до AA,
+       поэтому там он затемняется. В тёмных остаётся как есть. */
+    --t-accent-on-soft: var(--t-accent);
+    --t-warning-on-soft: var(--t-warning);
+}
+
+html[data-theme="light"] {
+    --t-accent-on-soft: var(--t-accent);
+    --t-warning-on-soft: var(--t-warning);
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+    html[data-theme="light"] {
+        --t-accent-on-soft: color-mix(in srgb, var(--t-accent) 74%, #000);
+        --t-warning-on-soft: color-mix(in srgb, var(--t-warning) 78%, #000);
+    }
 }
 
 /* ---- typography / spacing / shape, based on the original responsive ramp ---- */
@@ -346,7 +364,7 @@ html[data-theme][data-fx="neon"] .brand-word .accent {
 
 html[data-theme] .sub-flag,
 html[data-theme] .group-sub {
-    color: var(--t-warning) !important;
+    color: var(--t-warning-on-soft) !important;
 }
 
 html[data-theme] .stale-dot {
@@ -519,7 +537,7 @@ html[data-theme] #settings-panel .settings-nav-chip:hover {
 html[data-theme] #settings-panel .settings-nav-chip.is-active {
     background: var(--t-accent-soft) !important;
     border-color: var(--t-accent-border) !important;
-    color: var(--t-accent) !important;
+    color: var(--t-accent-on-soft) !important;
 }
 
 .settings-head,
@@ -555,7 +573,7 @@ html[data-theme] #settings-panel .settings-nav-chip.is-active {
     margin-top: .15rem;
     font-size: var(--fs-badge);
     font-weight: 600;
-    opacity: .55;
+    opacity: .75;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -615,7 +633,7 @@ html[data-theme] #settings-panel .settings-nav-chip.is-active {
 
 .settings-hint {
     font-size: var(--fs-badge);
-    opacity: .6;
+    opacity: .72;
     line-height: 1.4;
 }
 
@@ -1066,7 +1084,7 @@ html[data-theme] #settings-panel .preset-card.is-active {
 
 .settings-saved {
     font-size: var(--fs-badge);
-    opacity: .55;
+    opacity: .75;
     font-weight: 600;
 }
 
@@ -1338,7 +1356,7 @@ html[data-style="hub"][data-theme] #days-tabs .day-tab.day-tab-active {
         168deg,
         color-mix(in srgb, var(--t-accent) 55%, #fff) 0%,
         var(--t-accent) 48%,
-        color-mix(in srgb, var(--t-accent) 72%, #000) 100%
+        color-mix(in srgb, var(--t-accent) 82%, #000) 100%
     ) !important;
     border-color: var(--hub-line-strong) !important;
     color: var(--t-accent-contrast) !important;
@@ -1354,6 +1372,24 @@ html[data-style="hub"][data-theme] #days-tabs .day-tab.day-tab-active {
 html[data-anim="gold"][data-motion="on"] #days-tabs .day-tab-active {
     background-size: 200% 100% !important;
     animation: tab-shimmer 7s linear infinite;
+}
+
+/* Светлая тема: широкий металлический градиент под белым текстом давал
+   на светлом конце ~2:1. Сужаем диапазон до тёмной латуни — белая подпись
+   держит AA на всём протяжении заливки. */
+html[data-style="hub"][data-theme="light"] #days-tabs .day-tab.day-tab-active {
+    background: linear-gradient(
+        168deg,
+        var(--t-accent) 0%,
+        color-mix(in srgb, var(--t-accent) 84%, #000) 100%
+    ) !important;
+}
+
+/* Подпись активной вкладки должна держать AA и на очень насыщенных
+   акцентах (красный «Акаши» давал 3.96:1). Заливка чуть притемняется,
+   оттенок и градиент темы остаются. */
+html[data-theme] #days-tabs .day-tab.day-tab-active {
+    background-color: color-mix(in srgb, var(--t-tab-active-bg, var(--t-accent)) 88%, #000) !important;
 }
 
 @keyframes tab-shimmer {
@@ -1472,7 +1508,7 @@ html[data-style="hub"][data-theme] .day-card h3 > .rounded-full.animate-pulse {
 html[data-style="hub"][data-theme] .day-count {
     background: var(--t-accent-soft) !important;
     border-color: var(--hub-line-strong) !important;
-    color: var(--t-accent) !important;
+    color: var(--t-accent-on-soft) !important;
     font-weight: 800;
     letter-spacing: .05em;
 }
@@ -1480,7 +1516,7 @@ html[data-style="hub"][data-theme] .day-count {
 html[data-style="hub"][data-theme] .chip-sm {
     background: var(--t-accent-soft) !important;
     border-color: var(--hub-line-strong) !important;
-    color: var(--t-accent) !important;
+    color: var(--t-accent-on-soft) !important;
     letter-spacing: .04em;
 }
 
@@ -1598,7 +1634,7 @@ html[data-style="hub"][data-theme] .lesson-card.lesson-card-current {
 }
 
 html[data-style="hub"][data-theme] .lesson-card.lesson-card-passed {
-    opacity: .68;
+    opacity: .8;
     border-left-color: color-mix(in srgb, var(--t-muted) 45%, transparent) !important;
 }
 
@@ -1636,7 +1672,7 @@ html[data-style="hub"][data-theme] .live-tag {
     gap: .45em;
     background: var(--t-accent-soft) !important;
     border: 1px solid var(--hub-line-strong) !important;
-    color: var(--t-accent) !important;
+    color: var(--t-accent-on-soft) !important;
     font-weight: 800;
     letter-spacing: .1em;
 }
@@ -1662,11 +1698,11 @@ html[data-style="hub"][data-theme] .live-tag::before {
 }
 
 html[data-style="hub"][data-theme] .sub-flag {
-    color: var(--t-warning) !important;
+    color: var(--t-warning-on-soft) !important;
     letter-spacing: .06em;
 }
 
-html[data-style="hub"][data-theme] #schedule-container .meta-item {
+html[data-style="hub"][data-theme] #schedule-container .meta-item:not(.is-room) {
     color: var(--t-muted) !important;
     opacity: 1;
     font-weight: 600;
@@ -1698,7 +1734,7 @@ html[data-style="hub"][data-theme] .meta-item.is-room,
 html[data-style="hub"][data-theme] .room-btn {
     background: var(--t-accent-soft) !important;
     border: 1px solid var(--hub-line-strong) !important;
-    color: var(--t-accent) !important;
+    color: var(--t-accent-on-soft) !important;
     font-weight: 800;
     letter-spacing: .05em;
     transition:
@@ -1809,7 +1845,7 @@ html[data-style="hub"][data-theme] .pin-btn:not(:disabled):hover {
 
 html[data-style="hub"][data-theme] .quick-btn[aria-current="true"],
 html[data-style="hub"][data-theme] .quick-btn.quick-back {
-    color: var(--t-accent) !important;
+    color: var(--t-accent-on-soft) !important;
     border-color: var(--hub-line-strong) !important;
     background: var(--t-accent-soft) !important;
 }
@@ -1840,7 +1876,7 @@ html[data-style="hub"][data-theme] .now-bar.is-free .now-dot {
     box-shadow: none;
 }
 
-html[data-style="hub"][data-theme] .now-bar .now-left { opacity: .85; color: var(--t-muted); }
+html[data-style="hub"][data-theme] .now-bar .now-left { opacity: 1; color: var(--t-muted); }
 html[data-style="hub"][data-theme] .now-bar b { color: var(--t-accent); }
 
 html[data-style="hub"][data-theme] .stale-dot {
@@ -1881,7 +1917,7 @@ html[data-style="hub"][data-theme] .group-opt.is-cursor {
 
 html[data-style="hub"][data-theme] .group-opt[aria-selected="true"] {
     background: var(--t-accent-soft) !important;
-    color: var(--t-accent) !important;
+    color: var(--t-accent-on-soft) !important;
 }
 
 html[data-style="hub"][data-theme] .picker-modes {
@@ -1897,7 +1933,7 @@ html[data-style="hub"][data-theme] #group-panel .picker-mode {
 html[data-style="hub"][data-theme] #group-panel .picker-mode.is-active {
     background: var(--t-accent-soft) !important;
     border: 1px solid var(--hub-line-strong) !important;
-    color: var(--t-accent) !important;
+    color: var(--t-accent-on-soft) !important;
     opacity: 1;
 }
 
@@ -1981,7 +2017,7 @@ html[data-style="hub"][data-theme] :focus-visible {
     display: inline-flex;
     align-items: center;
     gap: .42em;
-    height: 2.25rem;
+    height: 2.35rem;
     padding: 0 .85rem 0 .7rem;
     border-radius: 999px;
     border: 1px solid rgb(148 163 184 / .38);
