@@ -129,10 +129,10 @@ function togglePin() {
 // "Обновление на сервере: 02.10.2026 в 20:44" -> "Обновлено 02.10 · 20:44".
 // Accepts either ms or s; anything falsy means "we do not know yet".
 function formatUpdatedLabel(modTime) {
-    if (!modTime) return 'Обновляется каждые 10 минут';
+    if (!modTime) return 'Обновляется каждые 15 минут';
     const ms = modTime < 1e11 ? modTime * 1000 : modTime;
     const d = new Date(ms);
-    if (isNaN(d.getTime())) return 'Обновляется каждые 10 минут';
+    if (isNaN(d.getTime())) return 'Обновляется каждые 15 минут';
     const date = d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' });
     const time = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
     return `Обновлено ${date} · ${time}`;
@@ -169,7 +169,7 @@ let _labelModTime = null;
 let _labelCheckedAt = null;
 
 // В шапке показываем «Проверено ЧЧ:ММ» — это время последней проверки сайта
-// колледжа, оно двигается каждые 10 минут. Когда именно менялись сами данные —
+// колледжа, оно двигается каждые 15 минут. Когда именно менялись сами данные —
 // в подсказке (и это же время уходит в offline-кэш).
 function setUpdatedLabel(modTime, checkedAt) {
     _labelModTime = modTime || null;
@@ -1627,7 +1627,7 @@ function fmtLeft(mins) {
     return `${h} ч ${m} мин`;
 }
 
-// Парсер проверяет источник каждые 10 минут днём. Если checked_at не
+// Парсер проверяет источник каждые 15 минут круглосуточно. Если checked_at не
 // обновлялся два часа — что-то действительно сломалось (Actions/CDN), а не
 // просто «расписание не менялось».
 const STALE_AFTER_MS = 2 * 60 * 60 * 1000;

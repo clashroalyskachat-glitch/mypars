@@ -168,6 +168,12 @@ async function main() {
     }
     await fsp.rm(path.join(DIST, 'messenger', 'supabase'), { recursive: true, force: true });
     await fsp.rm(path.join(DIST, 'messenger', 'edge'), { recursive: true, force: true });
+    // Дубли без ссылок (index.html подключает app.v35.js / styles.v35.css) и
+    // backend Apps Script, которому нечего делать на статическом хостинге.
+    for (const rel of ['messenger/app.js', 'messenger/styles.css']) {
+        await fsp.rm(path.join(DIST, rel), { force: true });
+    }
+    await fsp.rm(path.join(DIST, 'library', 'backend'), { recursive: true, force: true });
 
     /* schedule.json в dist едет без отступов: 468 КБ → ~270 КБ сырых
      * (gzip 23.1 → 20.7 КБ), а браузеру парсить плоский JSON дешевле.

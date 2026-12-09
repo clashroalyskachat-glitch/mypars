@@ -33,7 +33,10 @@ self.addEventListener('install', (event) => {
     event.waitUntil(
         caches
             .open(CACHE)
-            .then((cache) => cache.addAll(PRECACHE).catch(() => {}))
+            // Каждый файл отдельно: один 404 не должен отменять весь precache.
+            .then((cache) =>
+                Promise.all(PRECACHE.map((path) => cache.add(path).catch(() => {})))
+            )
             .then(() =>
                 caches.open(CACHE).then((cache) =>
                     Promise.all(VENDOR_ASSETS.map((u) => cache.add(u).catch(() => {})))
@@ -52,17 +55,26 @@ self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches
             .keys()
-            .then((keys) => Promise.all(keys.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k))))
+            // Удаляем только свои старые версии. Раньше здесь стирались ВСЕ
+            // чужие кэши того же origin (/library/, /messenger/), и они
+            // отвечали тем же — кэши двух приложений уничтожали друг друга.
+            .then((keys) =>
+                Promise.all(
+                    keys
+                        .filter((k) => k.startsWith('nkse-') && !k.startsWith(VERSION))
+                        .map((k) => caches.delete(k))
+                )
+            )
             .then(() => self.clients.claim())
     );
 });
 
-async function networkFirst(req, cacheName, fallbackUrl) {
+async function networkFirst(event, req, cacheName, fallbackUrl) {
     try {
         const res = await fetch(req);
         if (res && (res.ok || res.type === 'opaque')) {
-            const cache = await caches.open(cacheName);
-            cache.put(req, res.clone());
+            const copy = res.clone();
+            event.waitUntil(caches.open(cacheName).then((cache) => cache.put(req, copy)));
         }
         return res;
     } catch (err) {
@@ -78,18 +90,23 @@ async function networkFirst(req, cacheName, fallbackUrl) {
     }
 }
 
-async function cacheFirst(req, cacheName) {
+async function cacheFirst(event, req, cacheName, revalidate) {
     const cache = await caches.open(cacheName);
     const hit = await cache.match(req);
     if (hit) {
-        // Refresh in the background; the hash guarantees the payload is the same.
-        fetch(req)
-            .then((res) => res && res.ok && cache.put(req, res.clone()))
-            .catch(() => {});
+        // У файлов с контент-хешем в имени payload уже гарантированно тот же,
+        // повторный фетч был лишним запросом на каждый визит.
+        if (revalidate) {
+            event.waitUntil(
+                fetch(req)
+                    .then((res) => res && res.ok && cache.put(req, res.clone()))
+                    .catch(() => {})
+            );
+        }
         return hit;
     }
     const res = await fetch(req);
-    if (res && res.ok) cache.put(req, res.clone());
+    if (res && res.ok) event.waitUntil(cache.put(req, res.clone()));
     return res;
 }
 
@@ -105,14 +122,22 @@ self.addEventListener('fetch', (event) => {
                 .then((res) => {
                     if (res && res.ok) {
                         const copy = res.clone();
-                        caches.open(DATA_CACHE).then((c) => c.put(req, copy));
+                        event.waitUntil(caches.open(DATA_CACHE).then((c) => c.put(req, copy)));
                     }
                     return res;
                 })
                 .catch(() =>
                     caches.match(req, { ignoreSearch: true }).then((hit) => {
-                        if (hit) hit.headers.set('X-NKSE-Cache', 'offline');
-                        return hit;
+                        if (!hit) return hit;
+                        // Заголовки ответа из CacheStorage immutable: set() на них
+                        // бросает TypeError и ломал офлайн-фолбэк. Отдаём копию.
+                        const headers = new Headers(hit.headers);
+                        headers.set('X-NKSE-Cache', 'offline');
+                        return new Response(hit.body, {
+                            status: hit.status,
+                            statusText: hit.statusText,
+                            headers,
+                        });
                     })
                 )
         );
@@ -122,17 +147,17 @@ self.addEventListener('fetch', (event) => {
     /* The messenger is updated independently of the schedule bundles. Never
        serve a stale app.js/config.js from the shell cache. */
     if (url.origin === self.location.origin && url.pathname.includes('/messenger/')) {
-        event.respondWith(networkFirst(req, CACHE));
+        event.respondWith(networkFirst(event, req, CACHE));
         return;
     }
 
     if (req.mode === 'navigate') {
-        event.respondWith(networkFirst(req, CACHE, 'index.html'));
+        event.respondWith(networkFirst(event, req, CACHE, 'index.html'));
         return;
     }
 
     if (url.origin === self.location.origin && IMMUTABLE.test(url.pathname)) {
-        event.respondWith(cacheFirst(req, CACHE));
+        event.respondWith(cacheFirst(event, req, CACHE, false));
         return;
     }
 
@@ -144,7 +169,7 @@ self.addEventListener('fetch', (event) => {
         PRECACHE_PATHS.has(url.pathname);
 
     if (!isShell) return;
-    event.respondWith(cacheFirst(req, CACHE));
+    event.respondWith(cacheFirst(event, req, CACHE, true));
 });
 
 self.addEventListener('message', (event) => {

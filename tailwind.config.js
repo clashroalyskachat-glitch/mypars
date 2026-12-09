@@ -1,7 +1,7 @@
 /** Build-time Tailwind config (mirrors the old inline tailwind.config in index.html). */
 module.exports = {
     darkMode: 'class',
-    content: ['./index.html', './app.js'],
+    content: ['./src/index.html', './src/**/*.js'],
     theme: {
         extend: {
             fontFamily: {

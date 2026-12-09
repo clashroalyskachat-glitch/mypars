@@ -34,7 +34,7 @@ Cloudflare Workers Cron Trigger срабатывает точно и дёрга�
 ## Как проверить
 
 В GitHub → Actions у workflow «Auto-Update Schedule & Deploy» должны идти
-запуски с событием `workflow_dispatch` примерно каждые 10 минут.
+запуски с событием `workflow_dispatch` примерно каждые 15 минут.
 Свежесть проверки видна в `schedule-meta.json` (`checked_at`).
 
 ## Замена токена

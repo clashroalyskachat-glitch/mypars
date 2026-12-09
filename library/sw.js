@@ -34,7 +34,9 @@ self.addEventListener('activate', function (event) {
         caches.keys()
             .then(function (keys) {
                 return Promise.all(keys.map(function (key) {
-                    if (key !== VERSION) return caches.delete(key);
+                    // Только свои старые версии: раньше здесь удалялись кэши
+                    // расписания (nkse-*) на том же origin.
+                    if (key.indexOf('library-') === 0 && key !== VERSION) return caches.delete(key);
                     return null;
                 }));
             })

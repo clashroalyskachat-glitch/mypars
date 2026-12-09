@@ -336,7 +336,9 @@ def main():
     # parse sequentially (pure Python, GIL-bound; threads would not help)
     for key, day_name, payload, how in results:
         if payload is None:
-            failed_pages.append((key, "fetch"))
+            # day_name, а не литерал: ниже по нему берутся данные из previous,
+            # иначе сбой страницы оставлял день пустым до успешного прогона.
+            failed_pages.append((key, day_name))
             print(f"[WARN] no data for {key}")
             continue
         if how == "200":
@@ -364,7 +366,7 @@ def main():
             previous = {}
 
     if failed_pages:
-        failed_days = {days_map.get(c, c) for (p, c) in failed_pages}
+        failed_days = {day for (key, day) in failed_pages}
         print(f"[WARN] {len(failed_pages)} page(s) unavailable: {[f[0] for f in failed_pages]}")
         for group, days in previous.items():
             if group not in master_schedule:
@@ -404,7 +406,7 @@ def main():
     #   updated_at — когда расписание реально изменилось (его показывает сайт);
     #   checked_at — когда парсер последний раз проверял источник.
     # В репозитории checked_at меняется только вместе с данными (иначе бот
-    # делал бы коммит каждые 10 минут); при деплое Pages его освежает
+    # делал бы коммит каждые 15 минут); при деплое Pages его освежает
     # toolchain_foundry/schedule_meta.mjs.
     meta_path = os.path.join(os.path.dirname(output_path), "schedule-meta.json")
     prev_meta = {}
