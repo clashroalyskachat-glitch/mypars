@@ -1040,6 +1040,36 @@ main,
     font-variant-numeric: tabular-nums;
 }
 
+/* Ответ колледжа на пожелание: отдельная плашка под текстом. */
+.note-reply {
+    position: relative;
+    z-index: 1;
+    margin-top: 13px;
+    padding: 9px 12px;
+    border-left: 2px solid var(--pin, var(--brass, #c99a63));
+    border-radius: 0 8px 8px 0;
+    background: color-mix(in srgb, var(--pin, #c99a63) 9%, transparent);
+}
+
+.note-reply-label {
+    display: block;
+    margin-bottom: 3px;
+    font-size: .64rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--pin, #c99a63);
+}
+
+.note-reply-text {
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.5;
+    color: var(--ink);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 .note-kind {
     display: inline-flex;
     align-items: center;

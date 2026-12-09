@@ -373,6 +373,7 @@
             name: String(raw.name || '').slice(0, 32),
             kind: known ? kind : 'idea',
             likes: Math.max(0, Number(raw.likes) || 0),
+            reply: String(raw.reply || '').slice(0, 800),
             added: String(raw.added || '')
         };
     }
@@ -557,6 +558,23 @@
         text.className = 'note-text';
         text.textContent = wish.text;
         art.appendChild(text);
+
+        if (wish.reply) {
+            var reply = document.createElement('div');
+            reply.className = 'note-reply';
+
+            var replyLabel = document.createElement('span');
+            replyLabel.className = 'note-reply-label';
+            replyLabel.textContent = 'Ответ';
+
+            var replyText = document.createElement('p');
+            replyText.className = 'note-reply-text';
+            replyText.textContent = wish.reply;
+
+            reply.appendChild(replyLabel);
+            reply.appendChild(replyText);
+            art.appendChild(reply);
+        }
 
         var foot = document.createElement('footer');
         foot.className = 'note-foot';

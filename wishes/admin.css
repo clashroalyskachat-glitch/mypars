@@ -717,6 +717,90 @@ main,
     border-top: 1px dashed color-mix(in srgb, var(--line) 85%, transparent);
 }
 
+/* ---- ответ на пожелание ---- */
+
+.item-reply {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-left: 2px solid var(--brass);
+    border-radius: 0 10px 10px 0;
+    background: color-mix(in srgb, var(--brass) 7%, transparent);
+}
+
+.item-reply-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--brass-soft);
+}
+
+.item-reply p {
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.5;
+    color: var(--ink);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ---- инлайн-редактор строки ---- */
+
+.item-edit {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card-2);
+}
+
+.item-edit-field {
+    display: grid;
+    gap: 5px;
+}
+
+.item-edit-field span {
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.item-edit input,
+.item-edit textarea {
+    width: 100%;
+    padding: 9px 11px;
+    font: inherit;
+    font-size: .92rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    outline: none;
+}
+
+.item-edit textarea {
+    resize: vertical;
+    min-height: 74px;
+}
+
+.item-edit input:focus-visible,
+.item-edit textarea:focus-visible {
+    border-color: var(--brass);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brass) 22%, transparent);
+}
+
+.item-edit-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
 .items-empty {
     padding: 40px 16px;
     text-align: center;

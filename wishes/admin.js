@@ -35,6 +35,8 @@
         unknown_op: 'Сервис временно недоступен — попробуй позже.',
         not_found: 'Не найдено — возможно, уже удалено.',
         bad_id: 'Ничего не выбрано.',
+        bad_fields: 'Нечего сохранять.',
+        nothing_to_update: 'Нечего сохранять — поля пустые.',
         no_api: 'Сервис временно недоступен.',
         http: 'Сервис временно недоступен — попробуй позже.',
         network: 'Нет связи с сервисом.'
@@ -225,6 +227,7 @@
             if (item.likes) parts.push(item.likes + ' ' + plural(item.likes, 'голос', 'голоса', 'голосов'));
         } else {
             if (item.subject) parts.push(item.subject);
+            if (item.course) parts.push('курс ' + item.course);
             if (item.driveId) parts.push('диск: ' + item.driveId.slice(0, 10) + '…');
         }
 
@@ -232,6 +235,90 @@
         if (item.row) parts.push('строка ' + item.row);
 
         return parts.join(' · ');
+    }
+
+    /*
+     * Инлайн-редактор строки. Кнопка добавляет форму прямо в карточку,
+     * повторный клик её убирает. Поля приходят фабрикой: у каждой строки
+     * свой набор input'ов, иначе значения перепутаются.
+     */
+    function editButton(item, fieldsFactory, label) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-quiet';
+        btn.textContent = label || 'Изменить';
+
+        btn.addEventListener('click', function () {
+            var box = btn.closest('.item');
+            if (!box) return;
+
+            var existing = box.querySelector('.item-edit');
+            if (existing) {
+                existing.remove();
+                return;
+            }
+
+            box.appendChild(editorElement(item, fieldsFactory()));
+        });
+
+        return btn;
+    }
+
+    function editorElement(item, fields) {
+        var form = document.createElement('form');
+        form.className = 'item-edit';
+
+        fields.forEach(function (field) {
+            var label = document.createElement('label');
+            label.className = 'item-edit-field';
+
+            var caption = document.createElement('span');
+            caption.textContent = field.label;
+
+            var input = document.createElement(field.multiline ? 'textarea' : 'input');
+            if (!field.multiline) input.type = 'text';
+            if (field.multiline) input.rows = 3;
+            input.value = item[field.key] || '';
+            input.maxLength = field.max || 160;
+            if (field.placeholder) input.placeholder = field.placeholder;
+
+            label.appendChild(caption);
+            label.appendChild(input);
+            form.appendChild(label);
+            field._input = input;
+        });
+
+        var row = document.createElement('div');
+        row.className = 'item-edit-actions';
+
+        var save = document.createElement('button');
+        save.type = 'submit';
+        save.className = 'btn btn-solid';
+        save.textContent = 'Сохранить';
+
+        var cancel = document.createElement('button');
+        cancel.type = 'button';
+        cancel.className = 'btn btn-ghost';
+        cancel.textContent = 'Отмена';
+        cancel.addEventListener('click', function () { form.remove(); });
+
+        row.appendChild(save);
+        row.appendChild(cancel);
+        form.appendChild(row);
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            var values = {};
+            fields.forEach(function (field) {
+                values[field.key] = field._input.value;
+            });
+
+            save.disabled = true;
+            run({ op: 'update', id: item.id, fields: values }, 'Сохранено');
+        });
+
+        return form;
     }
 
     function itemElement(item) {
@@ -268,8 +355,46 @@
             : (item.text || '');
         box.appendChild(text);
 
+        if (state.target === 'wishes' && item.reply) {
+            var reply = document.createElement('div');
+            reply.className = 'item-reply';
+
+            var mark = document.createElement('span');
+            mark.className = 'item-reply-label';
+            mark.textContent = 'Ответ';
+
+            var body = document.createElement('p');
+            body.textContent = item.reply;
+
+            reply.appendChild(mark);
+            reply.appendChild(body);
+            box.appendChild(reply);
+        }
+
         var actions = document.createElement('div');
         actions.className = 'item-actions';
+
+        if (state.target === 'books') {
+            actions.appendChild(editButton(item, function () {
+                return [
+                    { key: 'title', label: 'Название', max: 160 },
+                    { key: 'author', label: 'Автор', max: 160 },
+                    { key: 'subject', label: 'Предмет', max: 80 },
+                    { key: 'subtitle', label: 'Подзаголовок', max: 160 },
+                    { key: 'course', label: 'Курс', max: 40 }
+                ];
+            }));
+        } else {
+            actions.appendChild(editButton(item, function () {
+                return [{
+                    key: 'reply',
+                    label: 'Ответ на пожелание',
+                    multiline: true,
+                    max: 800,
+                    placeholder: 'Коротко ответь автору — это увидят все на доске'
+                }];
+            }, item.reply ? 'Изменить ответ' : 'Ответить'));
+        }
 
         var toggle = document.createElement('button');
         toggle.type = 'button';

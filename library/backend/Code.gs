@@ -90,6 +90,7 @@ var WISH_MAX_PER_DAY = 30;
 var WISH_MAX_LEN = 600;
 var WISH_MAX_NAME = 32;
 var WISH_MAX_ITEMS = 400;      /* сколько последних отдаём сайту */
+var WISH_REPLY_MAX = 800;      /* ответ администратора на пожелание */
 var WISH_MAX_VOTERS = 300;     /* сколько голосов помним в одной строке */
 
 var WISH_HEADERS = [
@@ -101,7 +102,8 @@ var WISH_HEADERS = [
     'voters',
     'added',
     'approved',
-    'created'
+    'created',
+    'reply'
 ];
 
 /* kind -> подпись. Незнакомый kind превращается в idea. */
@@ -714,6 +716,7 @@ function wishRead_() {
             name: clean_(line[index.name]).slice(0, WISH_MAX_NAME),
             kind: kind,
             likes: Math.max(0, Number(line[index.likes]) || 0),
+            reply: index.reply != null ? clean_(line[index.reply]).slice(0, WISH_REPLY_MAX) : '',
             added: dateText_(line[index.added]),
             _created: line[index.created],
             _row: row
@@ -751,7 +754,24 @@ function wishSheet_() {
     var sheet = ss.getSheetByName(WISH_SHEET_NAME);
 
     if (!sheet || sheet.getLastRow() === 0) sheet = wishPrepare_(ss);
+    wishEnsureReply_(sheet);
     return sheet;
+}
+
+/* Колонка «reply» появилась позже остальных: дописываем её в старые листы
+ * один раз, не трогая данные. */
+function wishEnsureReply_(sheet) {
+    var last = sheet.getLastColumn();
+    var head = last ? sheet.getRange(1, 1, 1, last).getValues()[0] : [];
+    if (headerIndex_(head).reply != null) return;
+
+    var col = last + 1;
+    sheet.getRange(1, col)
+        .setValue('reply')
+        .setFontWeight('bold')
+        .setBackground('#1a1208')
+        .setFontColor('#e3bd8c');
+    sheet.setColumnWidth(col, 320);
 }
 
 /* Готовит лист «Пожелания»: заголовки, ширины, закреплённая шапка. */
@@ -1787,6 +1807,12 @@ function adminDispatch_(data) {
         return { ok: true, items: target === 'books' ? adminListBooks_() : adminListWishes_() };
     }
 
+    /* Правка полей (книги и пожелания). Отдельно от set/delete: там id и
+     * один флаг, здесь произвольный набор полей из белого списка. */
+    if (op === 'update') {
+        return adminUpdate_(target, limit_(data.id, 60), data.fields);
+    }
+
     /* Сначала операция, потом id: иначе опечатка в op выглядит как «пустой id». */
     if (op !== 'delete' && op !== 'set') {
         return { ok: false, error: 'unknown_op' };
@@ -1825,6 +1851,7 @@ function adminListWishes_() {
             name: clean_(line[index.name]),
             kind: clean_(line[index.kind]),
             likes: Math.max(0, Number(line[index.likes]) || 0),
+            reply: index.reply != null ? clean_(line[index.reply]).slice(0, WISH_REPLY_MAX) : '',
             approved: isApproved_(line[index.approved]),
             added: dateText_(line[index.added])
         });
@@ -1852,8 +1879,10 @@ function adminListBooks_() {
             row: row + 1,
             id: clean_(line[index.id]) || ('drive-' + driveId),
             title: title.slice(0, 160),
+            subtitle: clean_(line[index.subtitle]).slice(0, 160),
             author: clean_(line[index.author]).slice(0, 160),
             subject: clean_(line[index.subject]).slice(0, 80),
+            course: clean_(line[index.course]).slice(0, 40),
             driveId: driveId,
             approved: isApproved_(line[index.approved]),
             added: dateText_(line[index.added])
@@ -1898,6 +1927,57 @@ function adminSet_(target, id, value) {
     sheet.getRange(found.row, found.index.approved + 1).setValue(approved);
 
     return { ok: true, id: id, approved: approved };
+}
+
+/* Поля, которые админка может менять. Всё остальное (id, лайки, даты)
+ * не трогаем: это служебные колонки. */
+var ADMIN_BOOK_FIELDS = {
+    title: 160,
+    subtitle: 160,
+    author: 160,
+    subject: 80,
+    course: 40
+};
+
+var ADMIN_WISH_FIELDS = {
+    text: WISH_MAX_LEN,
+    name: WISH_MAX_NAME,
+    kind: 16,
+    reply: WISH_REPLY_MAX
+};
+
+function adminUpdate_(target, id, fields) {
+    if (!id) return { ok: false, error: 'bad_id' };
+    if (!fields || typeof fields !== 'object') return { ok: false, error: 'bad_fields' };
+
+    var sheet = adminSheet_(target);
+    var found = adminFindRow_(sheet, id);
+    if (!found) return { ok: false, error: 'not_found' };
+
+    var spec = target === 'books' ? ADMIN_BOOK_FIELDS : ADMIN_WISH_FIELDS;
+    var updated = {};
+
+    Object.keys(spec).forEach(function (name) {
+        if (!Object.prototype.hasOwnProperty.call(fields, name)) return;
+
+        var col = found.index[name];
+        if (col == null) return;   /* в листе нет такой колонки */
+
+        var value = wishSafe_(fields[name], spec[name]);
+
+        /* kind — закрытый список: иначе на сайте появится незнакомая метка. */
+        if (name === 'kind' && WISH_KINDS.indexOf(value) === -1) return;
+
+        /* Пустой текст пожелания не сохраняем: строка станет невидимой. */
+        if (name === 'text' && !value) return;
+
+        sheet.getRange(found.row, col + 1).setValue(value);
+        updated[name] = value;
+    });
+
+    if (!Object.keys(updated).length) return { ok: false, error: 'nothing_to_update' };
+
+    return { ok: true, id: id, updated: updated };
 }
 
 /* ==================================================================
