@@ -2365,3 +2365,45 @@ function showUpdateToast() {
         setTimeout(() => el.remove(), 400);
     }, 3200);
 }
+
+/* Панель настроек — отдельный чанк (settings.<hash>.js), имя прописано в
+ * атрибуте data-settings у тега kernel. Код панели не нужен до первого клика
+ * по шестерёнке; после установки service worker чанк уже лежит в кэше, так
+ * что открытие остаётся мгновенным. */
+(function lazySettings() {
+    const btn = document.getElementById('settings-btn');
+    const tag = document.querySelector('script[data-settings]');
+    if (!btn || !tag) return;
+    const src = tag.dataset.settings;
+
+    let loading = null;
+    function load() {
+        if (loading) return loading;
+        loading = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = src;
+            script.async = true;
+            script.onload = () => {
+                window.__nkseSettingsReady = true;
+                resolve();
+            };
+            script.onerror = () => {
+                loading = null;
+                reject(new Error('settings chunk failed to load'));
+            };
+            document.head.appendChild(script);
+        });
+        return loading;
+    }
+
+    // Первый клик только загружает чанк; когда он готов, клик повторяется и
+    // его уже обрабатывает сама панель. Дальше обработчик не вмешивается.
+    btn.addEventListener('click', (e) => {
+        if (window.__nkseSettingsReady) return;
+        e.preventDefault();
+        e.stopPropagation();
+        load()
+            .then(() => btn.click())
+            .catch(() => {});
+    }, true);
+})();

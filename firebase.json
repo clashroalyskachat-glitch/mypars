@@ -7,7 +7,7 @@
       "**/node_modules/**"
     ],
     "predeploy": [
-      "npm run build:firebase"
+      "node toolchain_foundry/predeploy.mjs"
     ]
   }
 }

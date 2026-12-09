@@ -43,11 +43,17 @@ jobs:
 
       # ETag/Last-Modified кэш страниц колледжа: без него каждый прогон
       # скачивает все 24 страницы заново. С кэшем почти всё отвечает 304.
+      # Ключ по часу: внутри часа все прогоны переиспользуют одну запись,
+      # иначе кэш Actions получал бы ~96 новых записей в сутки.
+      - name: Cache key
+        id: cachekey
+        run: echo "key=pagecache-$(date -u +%Y-%m-%dT%H)" >> "$GITHUB_OUTPUT"
+
       - name: Restore parser page cache
         uses: actions/cache@v4
         with:
           path: _pagecache
-          key: pagecache-${{ github.run_id }}
+          key: ${{ steps.cachekey.outputs.key }}
           restore-keys: |
             pagecache-
 
