@@ -103,7 +103,20 @@ async function main() {
     const settingsName = `settings.${settingsHash}.js`;
     report.push(await emit(settingsName, settings.code));
 
-    /* --- CSS: one flattened cascade, order = layer order --- */
+    /* --- vendor: snapdom (картинка дня) ---
+ * Рендерит DOM силами самого браузера через SVG foreignObject, поэтому шрифты,
+ * тени, градиенты и псевдоэлементы совпадают с экраном. Грузится только при
+ * первом нажатии «Поделиться картинкой»; имя с хешем — immutable для SW. */
+const vendor = await transform(read('vendor/snapdom.js'), {
+    loader: 'js',
+    minify: true,
+    target: 'es2019',
+});
+const snapdomHash = hash(vendor.code);
+const snapdomName = `snapdom.${snapdomHash}.js`;
+report.push(await emit(snapdomName, vendor.code));
+
+/* --- CSS: one flattened cascade, order = layer order --- */
     const cssSrc = CSS_LAYERS.map(read).join('\n');
     const css = await transform(cssSrc, { loader: 'css', minify: true, target: 'es2019' });
     const cssHash = hash(css.code);
@@ -129,7 +142,7 @@ async function main() {
         .replace(/[ \t]*<script src="settings\.js"><\/script>[ \t]*\r?\n/, '')
         .replace(
             /[ \t]*<script src="motion\.js"><\/script>/,
-            `<script src="${kernelName}" data-settings="${settingsName}"></script>`
+            `<script src="${kernelName}" data-settings="${settingsName}" data-snapdom="${snapdomName}"></script>`
         );
 
     if (/href="(?:app|theme|motion)\.css"/.test(html) || /src="(?:app|theme|settings|motion)\.js"/.test(html)) {

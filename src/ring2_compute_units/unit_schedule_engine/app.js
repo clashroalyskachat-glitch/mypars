@@ -1912,69 +1912,31 @@ window.copyDay = function(dayName, event) {
     }
 };
 
-// html2canvas is ~200 KB and is only needed when the user actually shares a
-// day, so it is no longer a blocking <script> in index.html. It is cached in
-// localStorage after the first fetch, which also keeps the share button working
-// offline.
-const H2C_URL = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
-const H2C_KEY = 'nkse-h2c-source';
-const OFFLINE_DATA_CACHE = 'nkse-v8-data';
-
-function loadHtml2Canvas() {
-    if (window.html2canvas) return Promise.resolve(window.html2canvas);
-
-    let cached = null;
-    try { cached = localStorage.getItem(H2C_KEY); } catch (e) {}
-
-    if (cached) {
-        return new Promise(function(resolve, reject) {
-            try {
-                const el = document.createElement('script');
-                el.src = H2C_URL;
-                el.onload = function() { resolve(window.html2canvas); };
-                el.onerror = function() { injectSource(cached).then(resolve, reject); };
-                document.head.appendChild(el);
-            } catch (e) {
-                injectSource(cached).then(resolve, reject);
-            }
-        });
-    }
-
+// Картинка дня рисуется snapdom: он отдаёт DOM браузеру через SVG
+// foreignObject, поэтому шрифты, тени, градиенты и псевдоэлементы выглядят
+// как на экране. html2canvas раньше перерисовывал всё сам: текст съезжал,
+// иконки теряли форму, а на color()/color-mix() он вообще падал.
+// Библиотека грузится только при первом нажатии кнопки (≈120 КБ gz) и дальше
+// берётся из HTTP/SW-кэша по имени с контент-хешем.
+function loadSnapdom() {
+    if (window.snapdom) return Promise.resolve(window.snapdom);
+    const tag = document.querySelector('script[data-snapdom]');
+    const src = tag && tag.dataset.snapdom;
+    if (!src) return Promise.reject(new Error('библиотека картинок не найдена'));
     return new Promise(function(resolve, reject) {
         const el = document.createElement('script');
-        el.src = H2C_URL;
+        el.src = src;
         el.onload = function() {
-            try { localStorage.setItem(H2C_KEY, window.html2canvas.toString()); } catch (e) {}
-            resolve(window.html2canvas);
+            if (window.snapdom) resolve(window.snapdom);
+            else reject(new Error('snapdom не загрузился'));
         };
-        el.onerror = function() { reject(new Error('нет сети и нет сохранённой копии')); };
+        el.onerror = function() { reject(new Error('нет сети, а копии библиотеки ещё нет')); };
         document.head.appendChild(el);
     });
 }
 
-// Evaluate the saved source when the CDN is unreachable.
-function injectSource(source) {
-    return new Promise(function(resolve, reject) {
-        try {
-            const blob = new Blob([source], { type: 'application/javascript' });
-            const url = URL.createObjectURL(blob);
-            const el = document.createElement('script');
-            el.src = url;
-            el.onload = function() {
-                URL.revokeObjectURL(url);
-                if (window.html2canvas) resolve(window.html2canvas);
-                else reject(new Error('html2canvas не загрузился'));
-            };
-            el.onerror = function() {
-                URL.revokeObjectURL(url);
-                reject(new Error('не удалось запустить сохранённую копию'));
-            };
-            document.head.appendChild(el);
-        } catch (e) {
-            reject(e);
-        }
-    });
-}
+// Офлайн-копия расписания живёт в отдельном кэше.
+const OFFLINE_DATA_CACHE = 'nkse-v8-data';
 
 // Ripple that starts under the pointer. Only transform/opacity are animated,
 // the node is removed as soon as the animation ends, and repeated clicks
@@ -2039,6 +2001,9 @@ window.shareDayImage = async function(dayName, event) {
         n.style.animation = 'none';
         n.style.transition = 'none';
         n.style.transform = 'none';
+        // SVG-иконки нельзя растягивать: height:auto у <svg> обнуляет
+        // viewport и значок обрезается до одного угла.
+        if (n.namespaceURI === 'http://www.w3.org/2000/svg') return;
         n.style.maxHeight = 'none';
         n.style.height = 'auto';
         n.style.overflow = 'visible';
@@ -2066,9 +2031,9 @@ window.shareDayImage = async function(dayName, event) {
     wrap.appendChild(clone);
     document.body.appendChild(wrap);
 
-    let h2c;
+    let snapdomFn;
     try {
-        h2c = await loadHtml2Canvas();
+        snapdomFn = await loadSnapdom();
     } catch (err) {
         if (wrap.parentNode) document.body.removeChild(wrap);
         setBusy(btn, false);
@@ -2076,17 +2041,12 @@ window.shareDayImage = async function(dayName, event) {
         return;
     }
 
-    h2c(wrap, {
-        backgroundColor: bg,
-        useCORS: true,
-        logging: false,
-        scale: 2
-    }).then(function(canvas) {
-        if (wrap.parentNode) document.body.removeChild(wrap);
-        return new Promise(function(resolve) {
-            canvas.toBlob(resolve, 'image/png');
-        });
-    }).then(function(blob) {
+    // scale 2 + dpr 1: файл в два раза крупнее экранного, но без умножения
+    // на плотность экрана телефона (иначе 4x и десятки мегабайт).
+    Promise.resolve()
+    .then(function() { return snapdomFn(wrap, { scale: 2, dpr: 1 }); })
+    .then(function(capture) { return capture.toBlob({ format: 'png' }); })
+    .then(function(blob) {
         if (!blob) return;
         const owner = viewMode === 'teacher' && currentTeacher ? currentTeacher : currentGroup;
         const fileName = dayName + '_' + owner.replace(/\s+/g, '_') + '.png';

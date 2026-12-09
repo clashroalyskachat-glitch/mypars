@@ -1287,7 +1287,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
 }
 
 /* forced state for exporting a day to image: no animation bleed, full size */
-.exporting, .exporting * {
+.exporting, .exporting *:not(svg):not(svg *) {
     animation: none !important;
     transition: none !important;
     transform: none !important;
