@@ -175,13 +175,38 @@ async function main() {
     }
     await fsp.rm(path.join(DIST, 'library', 'backend'), { recursive: true, force: true });
 
-    /* schedule.json в dist едет без отступов: 468 КБ → ~270 КБ сырых
-     * (gzip 23.1 → 20.7 КБ), а браузеру парсить плоский JSON дешевле.
-     * В репозитории файл остаётся читаемым — там его пишет парсер. */
+    /* schedule.json в dist едет без отступов и в компактной схеме:
+     * уроки — массивами [номер, время, предмет, преподаватель, кабинет,
+     * подгруппы?, замена?], дни вынесены в общий список. Обычные имена полей
+     * дают 307 КБ / 20.7 КБ gz, схема — ~230 КБ / 14 КБ gz. Расшифровка —
+     * decodeSchedule() в app.js; в репозитории файл остаётся читаемым. */
     const dataPath = path.join(DIST, 'schedule.json');
     if (fs.existsSync(dataPath)) {
-        const raw = fs.readFileSync(dataPath, 'utf8');
-        await fsp.writeFile(dataPath, JSON.stringify(JSON.parse(raw)), 'utf8');
+        const schedule = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+        const days = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+        const groups = {};
+        Object.keys(schedule).forEach((group) => {
+            const week = schedule[group] || {};
+            groups[group] = days.map((day) =>
+                (week[day] || []).map((lesson) => {
+                    const row = [
+                        lesson.number,
+                        lesson.time,
+                        lesson.subject,
+                        lesson.teacher,
+                        lesson.room,
+                    ];
+                    if (lesson.subgroups && lesson.subgroups.length > 1) {
+                        row.push(lesson.subgroups.map((s) => [s.teacher, s.room]));
+                    } else {
+                        row.push(null);
+                    }
+                    if (lesson.substituted) row.push(1);
+                    return row;
+                })
+            );
+        });
+        fs.writeFileSync(dataPath, JSON.stringify({ v: 2, d: days, g: groups }), 'utf8');
     }
 
     /* --- service worker: manifest is baked in at build time --- */

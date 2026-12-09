@@ -1,6 +1,37 @@
 // Логика приложения для расписания НКСЭ (все группы)
 
 let allGroupsData = {};
+
+/* Расписание в dist/ едет в компактном виде: уроки — массивами без имён
+ * полей (v:2). Расшифровка здесь, форма объекта для остального кода та же.
+ * Старый формат (обычный объект) проходит как есть. */
+function decodeSchedule(data) {
+    if (!data || data.v !== 2 || !data.g) return data;
+    const days = data.d || [];
+    const out = {};
+    Object.keys(data.g).forEach((group) => {
+        const rows = data.g[group] || [];
+        const dayMap = {};
+        days.forEach((day, i) => {
+            dayMap[day] = (rows[i] || []).map((a) => {
+                const lesson = {
+                    number: a[0],
+                    time: a[1],
+                    subject: a[2],
+                    teacher: a[3],
+                    room: a[4],
+                };
+                if (a[5]) {
+                    lesson.subgroups = a[5].map((s) => ({ teacher: s[0], room: s[1] }));
+                }
+                if (a[6]) lesson.substituted = true;
+                return lesson;
+            });
+        });
+        out[group] = dayMap;
+    });
+    return out;
+}
 /* Firebase-версия не хранит расписание: данные всегда берутся с GitHub Pages.
  * Локальный schedule.json остаётся только офлайн-фолбэком. */
 const REMOTE_SCHEDULE = 'https://clashroalyskachat-glitch.github.io/mypars/schedule.json';
@@ -431,7 +462,7 @@ function renderFromStaleCache(reason) {
     try {
         const cached = localStorage.getItem('nkse-schedule-cache');
         if (!cached) return false;
-        allGroupsData = JSON.parse(cached);
+        allGroupsData = decodeSchedule(JSON.parse(cached));
         if (!allGroupsData || Object.keys(allGroupsData).length === 0) return false;
 
         const mtime = localStorage.getItem('nkse-file-mtime');
@@ -953,7 +984,7 @@ function saveHotSlice() {
              const freshByTime = cachedTime && (Date.now() - parseInt(cachedTime) < CACHE_DURATION);
              const verMatches = !serverModTime || (cachedVer !== null && parseFloat(cachedVer) === serverModTime);
              if (cached && freshByTime && verMatches) {
-                allGroupsData = JSON.parse(cached);
+                allGroupsData = decodeSchedule(JSON.parse(cached));
                 populateGroupSelect();
                 renderQuickGroups();
                 renderPinButton();
@@ -1010,7 +1041,7 @@ renderTabs();
           // Keep the response text as the cache value: parsing it once and
           // storing the source avoids a second 600 KB JSON.stringify pass.
           const rawText = await res.text();
-          allGroupsData = JSON.parse(rawText);
+          allGroupsData = decodeSchedule(JSON.parse(rawText));
           
           // Время изменения данных берём из schedule-meta.json; Last-Modified
           // остаётся фолбэком (и меняется при каждом деплое Pages, поэтому

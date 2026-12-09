@@ -50,7 +50,8 @@ check(exists('schedule.json'), 'dist/schedule.json missing');
 if (exists('schedule.json')) {
     try {
         const data = JSON.parse(read('schedule.json').toString('utf8'));
-        const groups = Object.keys(data);
+        // dist-файл едет в компактной схеме v2: группы лежат в data.g.
+        const groups = data.v === 2 && data.g ? Object.keys(data.g) : Object.keys(data);
         check(groups.length > 10, `schedule.json has only ${groups.length} groups`);
     } catch (err) {
         errors.push('schedule.json is not valid JSON: ' + err.message);
