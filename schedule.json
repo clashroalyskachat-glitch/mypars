@@ -108,8 +108,9 @@
         "number": "1",
         "time": "08:10-9:30",
         "subject": "Физика",
-        "teacher": "Мельник Т Н",
-        "room": "А214"
+        "teacher": "Айсин В Р",
+        "room": "А214",
+        "substituted": true
       },
       {
         "number": "2",
@@ -267,8 +268,9 @@
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Физика",
-        "teacher": "Мельник Т Н",
-        "room": "А214"
+        "teacher": "Айсин В Р",
+        "room": "А214",
+        "substituted": true
       },
       {
         "number": "3",
@@ -819,9 +821,9 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Основы БиЗР",
-        "teacher": "Гераскина А А",
-        "room": "А201",
+        "subject": "История",
+        "teacher": "Брянцева М М",
+        "room": "А321",
         "substituted": true
       },
       {
@@ -834,9 +836,10 @@
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "История",
-        "teacher": "Брянцева М М",
-        "room": "А426"
+        "subject": "Основы БиЗР",
+        "teacher": "Гераскина А А",
+        "room": "А201",
+        "substituted": true
       }
     ],
     "Суббота": [
@@ -1729,8 +1732,9 @@
         "number": "3",
         "time": "11:20-12:20",
         "subject": "Физика",
-        "teacher": "Мельник Т Н",
-        "room": "А214"
+        "teacher": "Айсин В Р",
+        "room": "А214",
+        "substituted": true
       }
     ],
     "Суббота": [
@@ -3695,9 +3699,8 @@
         "number": "2",
         "time": "13:10-14:30",
         "subject": "МДК.01.01 Диз-проект.",
-        "teacher": "Муханеева В В",
-        "room": "В208",
-        "substituted": true
+        "teacher": "Шишкина А А",
+        "room": "В208"
       },
       {
         "number": "3",
@@ -6813,9 +6816,10 @@
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "МДК 01.01 Вып.работ по монтажу сантех сист. и оборуд. гр.зд.",
-        "teacher": "Глуменко О В",
-        "room": "В001"
+        "subject": "МДК.02.01 Вып. раб. по м. и тех. обсл.с. вен. и конд.",
+        "teacher": "Белеткова Е Д",
+        "room": "В001",
+        "substituted": true
       },
       {
         "number": "4",
@@ -7031,8 +7035,9 @@
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Физика",
-        "teacher": "Мельник Т Н",
-        "room": "А118"
+        "teacher": "",
+        "room": "А306",
+        "substituted": true
       },
       {
         "number": "3",
@@ -7062,7 +7067,7 @@
         "number": "3",
         "time": "11:20-12:20",
         "subject": "Основы БиЗР",
-        "teacher": "Гераскина А А",
+        "teacher": "",
         "room": "А201"
       }
     ],
@@ -7342,8 +7347,9 @@
         "number": "3",
         "time": "11:20-12:40",
         "subject": "Физика",
-        "teacher": "Мельник Т Н",
-        "room": "А118"
+        "teacher": "",
+        "room": "А306",
+        "substituted": true
       }
     ],
     "Пятница": [
@@ -7481,8 +7487,9 @@
         "number": "1",
         "time": "08:10-9:30",
         "subject": "Физика",
-        "teacher": "Мельник Т Н",
-        "room": "А118"
+        "teacher": "",
+        "room": "А306",
+        "substituted": true
       },
       {
         "number": "2",
@@ -9605,7 +9612,7 @@
         "number": "1",
         "time": "08:10-9:30",
         "subject": "Соц-я и полит-я",
-        "teacher": "Брянцева М М",
+        "teacher": "",
         "room": "А314"
       },
       {
