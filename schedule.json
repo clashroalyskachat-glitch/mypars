@@ -46,14 +46,14 @@
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Рус. яз.",
-        "teacher": "Левкина С Г",
+        "teacher": "",
         "room": "А407"
       },
       {
         "number": "3",
         "time": "11:20-12:40",
         "subject": "Лит-ра",
-        "teacher": "Левкина С Г",
+        "teacher": "",
         "room": "А407"
       }
     ],
@@ -192,7 +192,7 @@
         "number": "1",
         "time": "08:10-9:30",
         "subject": "Рус. яз.",
-        "teacher": "Левкина С Г",
+        "teacher": "",
         "room": "А407"
       },
       {
@@ -734,15 +734,17 @@
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Рус. яз.",
-        "teacher": "Никонова Л В",
-        "room": "А427"
+        "teacher": "Левкина С Г",
+        "room": "А403",
+        "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:40",
         "subject": "Лит-ра",
-        "teacher": "Никонова Л В",
-        "room": "А427"
+        "teacher": "Левкина С Г",
+        "room": "А410",
+        "substituted": true
       }
     ],
     "Среда": [
@@ -883,8 +885,9 @@
         "number": "1",
         "time": "08:10-9:30",
         "subject": "Рус. яз.",
-        "teacher": "Никонова Л В",
-        "room": "А427"
+        "teacher": "Левкина С Г",
+        "room": "А403",
+        "substituted": true
       },
       {
         "number": "2",
@@ -7610,14 +7613,14 @@
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Рус. яз.",
-        "teacher": "Расторгуева Т В",
+        "teacher": "",
         "room": "А305"
       },
       {
         "number": "3",
         "time": "11:20-12:40",
         "subject": "Лит-ра",
-        "teacher": "Расторгуева Т В",
+        "teacher": "",
         "room": "А305"
       }
     ],
@@ -8177,9 +8180,10 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Осн. филос.",
-        "teacher": "Базылева Л В",
-        "room": "А403"
+        "subject": "МДК.01.02 Инф. обесп. перев. проц.",
+        "teacher": "Лутцева Т В",
+        "room": "А307",
+        "substituted": true
       },
       {
         "number": "2",
@@ -12053,7 +12057,7 @@
         "time": "08:10-9:30",
         "subject": "Математика",
         "teacher": "Даниленко О В",
-        "room": "А307"
+        "room": "А317"
       },
       {
         "number": "2",
@@ -12389,15 +12393,17 @@
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Рус. яз.",
-        "teacher": "Никонова Л В",
-        "room": "А409"
+        "teacher": "Расторгуева Т В",
+        "room": "А306",
+        "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:40",
         "subject": "Лит-ра",
-        "teacher": "Никонова Л В",
-        "room": "А409"
+        "teacher": "Расторгуева Т В",
+        "room": "А307",
+        "substituted": true
       }
     ],
     "Четверг": [
