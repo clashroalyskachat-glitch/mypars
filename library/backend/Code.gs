@@ -2006,9 +2006,11 @@ function statsHit_(data) {
     var now = new Date();
     var sheet = statsSheet_();
 
+    /* Апостроф заставляет Таблицы хранить дату текстом: иначе ячейка
+     * превращается в Date, и статистика группируется по дню недели. */
     sheet.appendRow([
         now,
-        Utilities.formatDate(now, timezone_(), 'yyyy-MM-dd'),
+        "'" + Utilities.formatDate(now, timezone_(), 'yyyy-MM-dd'),
         limit_(data.host, 40),
         limit_(data.vid, 40),
         limit_(data.page, 120)
@@ -2027,7 +2029,10 @@ function statsRead_() {
     var seen = {};
 
     for (var row = 1; row < values.length; row++) {
-        var day = String(values[row][index.date] || '');
+        var rawDay = values[row][index.date];
+        var day = Object.prototype.toString.call(rawDay) === '[object Date]'
+            ? Utilities.formatDate(rawDay, timezone_(), 'yyyy-MM-dd')
+            : String(rawDay || '').slice(0, 10);
         if (!day) continue;
 
         byDay[day] = byDay[day] || { date: day, hits: 0, uniques: 0 };
