@@ -1003,9 +1003,10 @@
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "МДК.01.01 Уст-во а/м",
-        "teacher": "",
-        "room": "А107"
+        "subject": "Математика",
+        "teacher": "Калустьянц Т В",
+        "room": "А420",
+        "substituted": true
       },
       {
         "number": "4",
@@ -1019,9 +1020,9 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "МДК.01.01 Уст-во а/м",
-        "teacher": "Бенеш Э В",
-        "room": "А107",
+        "subject": "Математика",
+        "teacher": "Калустьянц Т В",
+        "room": "А420",
         "substituted": true
       },
       {
