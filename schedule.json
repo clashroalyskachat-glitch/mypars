@@ -936,8 +936,9 @@
         "number": "4",
         "time": "16:20-17:40",
         "subject": "Математика",
-        "teacher": "Калустьянц Т В",
-        "room": "А420"
+        "teacher": "Даниленко О В",
+        "room": "А307",
+        "substituted": true
       }
     ],
     "Вторник": [
@@ -2730,16 +2731,16 @@
         "number": "1",
         "time": "08:10-9:30",
         "subject": "Математика",
-        "teacher": "Калустьянц Т В",
-        "room": "А420",
+        "teacher": "Даниленко О В",
+        "room": "А307",
         "substituted": true
       },
       {
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Математика",
-        "teacher": "Калустьянц Т В",
-        "room": "А420",
+        "teacher": "Даниленко О В",
+        "room": "А311",
         "substituted": true
       },
       {
@@ -15114,8 +15115,8 @@
         "number": "3",
         "time": "11:20-12:40",
         "subject": "Математика",
-        "teacher": "Калустьянц Т В",
-        "room": "А420",
+        "teacher": "Даниленко О В",
+        "room": "А307",
         "substituted": true
       }
     ],
