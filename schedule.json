@@ -11566,14 +11566,6 @@
     ],
     "Среда": [
       {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "История",
-        "teacher": "Наймилова О Г",
-        "room": "А118",
-        "substituted": true
-      },
-      {
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Рус. яз.",
@@ -11587,6 +11579,14 @@
         "subject": "Лит-ра",
         "teacher": "Расторгуева Т В",
         "room": "А305",
+        "substituted": true
+      },
+      {
+        "number": "4",
+        "time": "13:10-14:30",
+        "subject": "История",
+        "teacher": "Наймилова О Г",
+        "room": "А118",
         "substituted": true
       }
     ],
