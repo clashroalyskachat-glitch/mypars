@@ -1,14 +1,4 @@
-/*
- * Fonts — self-hosted Plus Jakarta Sans (variable 400..800).
- *
- * Why local: the Google CSS cost two extra origins (fonts.googleapis.com and
- * fonts.gstatic.com) before the first byte of text could be styled.
- *
- * Note: this family ships no basic-Cyrillic subset upstream, only cyrillic-ext.
- * Russian text therefore falls back to the system UI font exactly as it did
- * before — the self-hosted files keep Latin/digits pixel-identical without the
- * third-party round trip.
- */
+
 
 @font-face {
     font-family: 'Plus Jakarta Sans';

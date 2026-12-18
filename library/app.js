@@ -1,13 +1,6 @@
-/*
- * Библиотека - логика.
- *
- * Никаких зависимостей и сборки: файл подключается напрямую.
- * Данные книг - в books.js, добавленные вручную - в localStorage.
- */
 (function () {
     'use strict';
 
-    /* ------------------------------------------------------------- константы */
 
     var KEYS = {
         theme: 'library.theme',
@@ -22,7 +15,6 @@
 
     var collator = new Intl.Collator('ru', { sensitivity: 'base' });
 
-    /* ------------------------------------------------------------- элементы */
 
     var el = {
         topbar: document.getElementById('topbar'),
@@ -89,8 +81,6 @@
         activeId: null
     };
 
-    /* localStorage мог остаться от старой версии или быть испорчен -
-       приводим данные к ожидаемому виду, чтобы интерфейс не падал. */
     if (!Array.isArray(state.favorites)) state.favorites = [];
     if (!state.last || typeof state.last !== 'object' || !state.last.id) state.last = null;
 
@@ -104,7 +94,6 @@
     var gridRendered = false;
     var hashTimer = null;
 
-    /* ------------------------------------------------------------- утилиты */
 
     function readJSON(key, fallback) {
         try {
@@ -128,7 +117,7 @@
     function store(key, value) {
         try {
             localStorage.setItem(key, String(value));
-        } catch (e) { /* приватный режим - просто не запоминаем */ }
+        } catch (e) { }
     }
 
     function plural(n, one, few, many) {
@@ -173,7 +162,6 @@
         return 'https://drive.google.com/file/d/' + id + '/view';
     }
 
-    /* ------------------------------------------------------------- общая библиотека */
 
     function apiUrl() {
         return String(window.LIBRARY_API || '').trim();
@@ -313,11 +301,6 @@
         });
     }
 
-    /*
-     * Статический снимок общего списка (books.json обновляет CI).
-     * Нужен только на первом визите, когда localStorage-кэша ещё нет:
-     * Apps Script отвечает секундами, а этот файл - за десятки миллисекунд.
-     */
     function loadBooksSnapshot() {
         return fetchWithTimeout('books.json', { method: 'GET' }, 3000)
             .then(function (response) {
@@ -336,7 +319,6 @@
                 return true;
             })
             .catch(function () {
-                /* Нет снимка - как раньше: живой список подтянется в фоне. */
                 return false;
             });
     }
@@ -374,11 +356,6 @@
         }).catch(function (error) {
             if (error && error.fatal) throw error;
 
-            /*
-             * Браузер не дал прочитать ответ (CORS) - отправляем ещё раз
-             * «слепым» запросом. Дубля не будет: сервер проверяет driveId
-             * и возвращает уже существующую книгу.
-             */
             return fetch(api, Object.assign({ mode: 'no-cors' }, options)).then(function () {
                 return { ok: true, unknown: true };
             });
@@ -404,10 +381,9 @@
         if (!window.history || !history.replaceState) return;
         try {
             history.replaceState(null, '', value);
-        } catch (e) { /* file:// или запрет на изменение истории */ }
+        } catch (e) { }
     }
 
-    /* ------------------------------------------------------------- данные */
 
     function normalize(book, index) {
         var driveId = driveIdFrom(book.driveId || book.link || '');
@@ -484,7 +460,6 @@
         scheduleRender();
     }
 
-    /* ------------------------------------------------------------- сортировка */
 
     function compare(a, b) {
         if (state.sort === 'title') {
@@ -512,7 +487,6 @@
         return list.sort(compare);
     }
 
-    /* ------------------------------------------------------------- отрисовка */
 
     function scheduleRender() {
         if (renderFrame) return;
@@ -523,8 +497,6 @@
             render();
         });
 
-        /* В фоновой или перекрытой вкладке requestAnimationFrame может
-           не сработать вовсе. Без страховки интерфейс замирает навсегда. */
         renderFallback = setTimeout(function () {
             if (!renderFrame) return;
             cancelAnimationFrame(renderFrame);
@@ -659,11 +631,6 @@
         return measureCtx.measureText(text).width;
     }
 
-    /*
-     * Названия вроде "Обществознание" не влезают в узкую обложку и
-     * переносятся по буквам. Уменьшаем кегль ровно настолько, чтобы
-     * самое длинное слово поместилось целиком.
-     */
     function fitCoverTitles() {
         var titles = el.grid.querySelectorAll('.cover-title');
         Array.prototype.forEach.call(titles, function (node) {
@@ -843,10 +810,7 @@
         };
     }
 
-    /* ------------------------------------------------------------- читалка */
 
-    /* Книжная читалка (pdf.js) лежит отдельным модулем и грузится только
-       при первом открытии книги - сама страница библиотеки без неё легче. */
     var readerModule = null;
     function loadReaderModule() {
         if (!readerModule) {
@@ -862,8 +826,6 @@
         var book = findBook(id);
         if (!book) return;
 
-        /* Если читалка ещё закрывается - отменяем таймер, иначе он
-           спрячет панель уже после повторного открытия. */
         clearTimeout(closeTimer);
         closeTimer = null;
 
@@ -956,7 +918,6 @@
         toast('Книга удалена');
     });
 
-    /* ------------------------------------------------------------- поиск */
 
     el.search.addEventListener('input', function () {
         state.query = el.search.value;
@@ -985,7 +946,6 @@
         el.search.focus();
     });
 
-    /* ------------------------------------------------------------- тема */
 
     /* Общий ключ темы на меню, библиотеку и доску пожеланий. */
     var THEME_KEY = 'nkse-theme';
@@ -1027,7 +987,6 @@
         }
     });
 
-    /* ------------------------------------------------------------- добавление */
 
     function syncAddUi() {
         var shared = isShared();
@@ -1317,7 +1276,6 @@
         return ok;
     }
 
-    /* ------------------------------------------------------------- клавиши */
 
     function isTyping(target) {
         if (!target) return false;
@@ -1375,7 +1333,6 @@
         }
     });
 
-    /* ------------------------------------------------------------- прокрутка */
 
     var scrollTick = false;
     window.addEventListener('scroll', function () {
@@ -1393,7 +1350,6 @@
         fitTimer = setTimeout(fitCoverTitles, 160);
     });
 
-    /* ------------------------------------------------------------- старт */
 
     function restoreSort() {
         var saved = null;
@@ -1425,11 +1381,6 @@
         });
     }
 
-    /*
-     * Живой список Apps Script отвечает 1-3 секунды и больше. Вызываем его
-     * только после загрузки страницы и в простое - первый кадр уже на экране,
-     * список к этому моменту показан из кэша или снимка books.json.
-     */
     function scheduleRemoteRefresh() {
         if (!isShared()) return;
 
@@ -1464,8 +1415,6 @@
         openFromHash();
         registerServiceWorker();
 
-        /* Первый кадр уже нарисован. Без кэша сразу тянем статический снимок
-           (десятки миллисекунд), живой Apps Script - позже, в простое. */
         var snapshot = state.remote.length ? Promise.resolve(false) : loadBooksSnapshot();
         snapshot.then(scheduleRemoteRefresh);
     }

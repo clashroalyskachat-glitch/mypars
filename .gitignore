@@ -8,7 +8,7 @@ _pagecache/
 # dist/ генерируется и в репозиторий не попадает
 node_modules/
 
-# build output (������������ toolchain_foundry/compiler.esbuild.mjs)
+# build output (tools/compiler.esbuild.mjs)
 dist/
 
 # временный профиль браузера для golden master

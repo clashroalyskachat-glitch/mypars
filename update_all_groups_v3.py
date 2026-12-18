@@ -19,7 +19,6 @@ PER_REQUEST_TIMEOUT = 10
 DEADLINE_SECONDS = 180
 
 
-# ---------------------------------------------------------------- HTML parsing
 class DetailedTableParser(HTMLParser):
     """Parses the table and also records row/td class names, which is how the
     source marks substituted lessons (background-color: LightGreen)."""
@@ -164,7 +163,6 @@ def parse_page(html, day_name):
     return out
 
 
-# ------------------------------------------------------------------ http layer
 class Fetcher:
     """Keep-alive HTTP client with conditional-GET support.
 
@@ -226,7 +224,6 @@ class Fetcher:
         return {"status": 0, "body": None, "etag": None, "last_modified": None}
 
 
-# ------------------------------------------------------------------- cache i/o
 def load_meta():
     try:
         with open(META_PATH, "r", encoding="utf-8") as f:
@@ -266,7 +263,6 @@ def store_cached_parsed(key, data):
         print(f"[WARN] could not cache page {key}: {e}")
 
 
-# ---------------------------------------------------------------------- config
 days_map = {
     'pn': 'Понедельник',
     'vt': 'Вторник',
@@ -337,7 +333,6 @@ def main():
     for key, day_name, payload, how in results:
         if payload is None:
             # day_name, а не литерал: ниже по нему берутся данные из previous,
-            # иначе сбой страницы оставлял день пустым до успешного прогона.
             failed_pages.append((key, day_name))
             print(f"[WARN] no data for {key}")
             continue
@@ -346,7 +341,6 @@ def main():
             store_cached_parsed(key, parsed)
         else:
             parsed = payload
-            stats["parsed"] += 0
         for group, days in parsed.items():
             if group not in master_schedule:
                 master_schedule[group] = {d: [] for d in days_map.values()}
@@ -405,9 +399,8 @@ def main():
     # schedule-meta.json хранит два разных времени:
     #   updated_at — когда расписание реально изменилось (его показывает сайт);
     #   checked_at — когда парсер последний раз проверял источник.
-    # В репозитории checked_at меняется только вместе с данными (иначе бот
     # делал бы коммит каждые 15 минут); при деплое Pages его освежает
-    # toolchain_foundry/schedule_meta.mjs.
+    # tools/schedule_meta.mjs.
     meta_path = os.path.join(os.path.dirname(output_path), "schedule-meta.json")
     prev_meta = {}
     try:

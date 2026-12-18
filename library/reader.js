@@ -1,38 +1,13 @@
-/*
- * Книжная читалка библиотеки.
- *
- * PDF.js грузится лениво (только когда открыли книгу) из ./vendor/ и берёт
- * файл прямо с Google Drive кусками через HTTP Range: сначала читается
- * только хвост (оглавление) и первые страницы, а не все 70 МБ.
- *
- * Страницы рендерятся в браузере в JPEG и складываются в IndexedDB, так что
- * повторное открытие и возврат назад — мгновенные. На широком экране — книга
- * в два разворота (обложка справа, дальше 2-3, 4-5...), на телефоне — одна
- * страница; свайпы, стрелки, клик по краю, плавный переворот.
- *
- * «Вырезать страницы» делает всё на устройстве: рендерит выбранные страницы
- * и собирает из них отдельный PDF (без сервера и без загрузки всего файла).
- */
 
 const DRIVE_URL = (id) => {
     if (window.NKSE_DRIVE_BASE) return window.NKSE_DRIVE_BASE + encodeURIComponent(id) + '&export=download';
-    /* Прямой drive.usercontent.google.com из браузера отвечает 403: Chrome
-     * шлёт Sec-Fetch-Site: cross-site, Google такие запросы режет. Поэтому
-     * файл идёт через свой Cloudflare-воркер (toolchain_foundry/drive-proxy):
-     * он ходит к Drive серверной стороной и возвращает CORS-заголовки. */
     return 'https://nkse-drive-proxy.legendaveka777.workers.dev/?v=1&id=' + encodeURIComponent(id);
 };
 
-const CHUNK = 524288;               /* размер куска Range-запроса: 512 КБ — на один
-                                     * запрос меньше на каждый разворот, чем 64/256 КБ */
+const CHUNK = 524288;
 const HEAD_TIMEOUT = 8000;
 const RANGE_TIMEOUT = 14000;
 
-/* Постраничные картинки заранее сконвертированных книг: отдельный репозиторий
- * mypars-books на GitHub Pages и зеркало на Firebase Hosting (nkselove-books),
- * оба с CORS *. Манифесты запрашиваются параллельно с обоих — что ответит
- * первым, с того и грузим. Если для книги страниц нет, работает старый путь
- * через pdf.js + Drive. */
 const BOOKS_BASES = [
     'https://nkselove-books.web.app/',
     'https://clashroalyskachat-glitch.github.io/mypars-books/'
@@ -72,7 +47,6 @@ let pdfjsLib = null;
 let ui = null;
 let current = null;
 
-/* --------------------------------------------------------------- утилиты */
 
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -105,7 +79,6 @@ function saveMode(mode) {
     try { localStorage.setItem(MODE_KEY, mode); } catch (e) {}
 }
 
-/* ------------------------------------------------------------- IndexedDB */
 
 let dbPromise = null;
 function idb() {
@@ -144,7 +117,6 @@ function idbPut(store, key, value) {
 const metaKey = (driveId) => CACHE_VER + ':' + driveId;
 const pageKey = (driveId, page) => CACHE_VER + ':' + driveId + ':' + page;
 
-/* ------------------------------------------------------------------ PDF.js */
 
 async function loadPdfJs() {
     if (pdfjsLib) return pdfjsLib;
@@ -164,7 +136,6 @@ async function loadPdfJs() {
     return lib;
 }
 
-/* -------------------------------------------------- Range-загрузка с Drive */
 
 async function getContentLength(url) {
     const ctrl = new AbortController();
@@ -217,9 +188,6 @@ function pumpSeq(session, url, length) {
     }
 }
 
-/* Заранее тянем в параллель начало, первые два куска и хвост файла
- * (оглавление PDF лежит в конце). Дальше читалка сама держит впереди ещё
- * два куска — см. requestDataRange. Так листание не ждёт сеть. */
 function warmChunks(session, url, length) {
     const ranges = [];
     const tailStart = Math.floor(Math.max(0, length - 1) / CHUNK) * CHUNK;
@@ -258,8 +226,6 @@ function makeTransport(session, url, length) {
             if (this.aborted) return;
             end = Math.min(end, length);
 
-            /* Читатель пошёл по страницам подряд — держим впереди ещё два
-             * куска (≈8–12 страниц), они качаются параллельно. */
             const seqMax = Math.ceil(length / CHUNK) - 2;
             if (seqMax >= 1) {
                 const c = Math.floor(begin / CHUNK);
@@ -335,7 +301,6 @@ async function fetchRange(session, url, begin, end) {
     throw lastErr || new Error('Range request failed');
 }
 
-/* ---------------------------------------------------------- рендер страниц */
 
 function enqueueRender(session, pageNo) {
     const run = session.renderChain.then(() => {
@@ -459,7 +424,6 @@ function trimImages(session) {
     }
 }
 
-/* --------------------------------------------------------------- развороты */
 
 function buildViews(mode, numPages) {
     const views = [];
@@ -505,7 +469,6 @@ function chooseMode(session) {
     return autoMode();
 }
 
-/* -------------------------------------------------------------------- UI */
 
 function ensureUi() {
     if (ui) return ui;
@@ -612,8 +575,6 @@ function ensureUi() {
         if (current) runCut(current);
     });
 
-    /* Клик по странице/краю листает. По обложке (одинокий лист) и по любой
-       одиночной странице клик вперёд, только узкая левая полоса — назад. */
     let suppressClickUntil = 0;
     ui.stage.addEventListener('click', (e) => {
         if (!current || current.closed) return;
@@ -707,7 +668,6 @@ function ensureUi() {
     return ui;
 }
 
-/* ------------------------------------------------------- полноэкранный режим */
 
 function fsElement() {
     return document.fullscreenElement || document.webkitFullscreenElement || null;
@@ -747,8 +707,6 @@ function onFsChange() {
 
 function enterPseudoFs() {
     if (!ui || !ui.reader) return;
-    /* iOS Safari не умеет fullscreen для элементов — разворачиваем панель на
-       весь экран (100dvh, без шапки), как настоящий полноэкранный режим. */
     ui.reader.classList.add('is-pseudo-fs');
     updateFsButton();
     refreshFsLayout();
@@ -894,11 +852,7 @@ function layoutBook(session) {
     ui.book.classList.toggle('is-single', n === 1);
 }
 
-/* ------------------------------------------------------------------ показ */
 
-/* Заранее загружает и декодирует картинку, хранит ссылку в session.preloaded
- * (LRU до 24 картинок), чтобы смена src на странице была мгновенной и без
- * подвисаний на декодировании AVIF. */
 function preloadImage(session, url) {
     const hit = session.preloaded.get(url);
     if (hit) {
@@ -943,8 +897,6 @@ function setLeaf(session, side, pageNo, seq, jobs) {
     leaf.hidden = false;
     const hadError = leaf.classList.contains('is-error');
     leaf.classList.remove('is-error');
-    /* Старая страница остаётся на экране, пока новая не декодирована:
-       скелетон только если показывать пока нечего. */
     if (!img.getAttribute('src') || hadError) leaf.classList.add('is-loading');
 
     const job = getPageUrl(session, pageNo)
@@ -967,8 +919,6 @@ function setLeaf(session, side, pageNo, seq, jobs) {
             leaf.classList.remove('is-loading');
             leaf.classList.add('is-error');
             if (!session.shownOnce) fail(session, err);
-            /* AVIF не открылся (старый браузер/битый файл) — переключаемся
-             * на запасной WebP и перерисовываем разворот. */
             if (session.staticObj && session.staticObj.fallback &&
                 session.staticObj.ext !== session.staticObj.fallback && !session.fallbackRetry) {
                 session.fallbackRetry = true;
@@ -981,7 +931,6 @@ function setLeaf(session, side, pageNo, seq, jobs) {
     jobs.push(job);
 }
 
-/* ------------------------------------------------- копирование текста страниц */
 
 function textPageUrl(session, pageNo) {
     const st = session.staticObj;
@@ -1072,8 +1021,6 @@ function copyCurrentText() {
 
     const label = pages.length > 1 ? 'Текст страниц ' + pages[0] + '–' + pages[pages.length - 1] + ' скопирован' : 'Текст страницы ' + pages[0] + ' скопирован';
 
-    /* Если текст уже подгружен — копируем синхронно в жесте клика (важно для
-       Safari/iOS: clipboard.writeText требует пользовательского жеста). */
     const ready = pages.every((p) => session.textReady.has(p));
     const finish = (text) => {
         if (!text) {
@@ -1098,8 +1045,6 @@ function copyCurrentText() {
     });
 }
 
-/* Плавный переворот для одиночной страницы/краевых разворотов на Web
-   Animations API: opacity и translate3d, мягкая кривая сайта. */
 function pulseTurn(session, dir) {
     if (!ui || !dir) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1122,11 +1067,9 @@ function pulseTurn(session, dir) {
             ],
             { duration: single ? 360 : 300, easing: 'cubic-bezier(.33, .05, .2, 1)' }
         );
-    } catch (e) { /* очень старый браузер — просто без анимации */ }
+    } catch (e) { }
 }
 
-/* Может ли текущий переход быть настоящим книжным переворотом (два полных
-   разворота со страницами слева и справа). */
 function canFlip(session, prevView, nextView, dir) {
     if (!session.staticObj || !dir) return false;
     if (!ui || !ui.flip || !ui.flipLeaf || typeof ui.flipLeaf.animate !== 'function') return false;
@@ -1153,12 +1096,6 @@ function finishFlipNow(session) {
     if (ui && ui.flip) ui.flip.hidden = true;
 }
 
-/*
- * Настоящий переворот листа (spread). Под листом лежит уже новый разворот:
- * «внешняя» его страница показана сразу, а внутренняя нарисована на обороте
- * переворачиваемого листа. После анимации лист убирается, и под ним уже
- * ровно то, что должно остаться.
- */
 async function flipSpread(session, prevView, nextView, seq, dir) {
     const fwd = dir > 0;
     const frontPage = fwd ? prevView.right : prevView.left;
@@ -1205,10 +1142,6 @@ async function flipSpread(session, prevView, nextView, seq, dir) {
     const record = { finalize, anim: null };
     session.flip = record;
 
-    /* Две фазы 2D-складки вокруг корешка: страница «закрывается» к центру
-     * (scaleX 1→0), затем её оборот «раскрывается» уже на другой половине
-     * (scaleX 0→1) с мягким замедлением. Только transform/opacity — быстро
-     * даже на слабых телефонах. */
     let anim = null;
     try {
         showFace(true);
@@ -1316,7 +1249,7 @@ function toggleSpread() {
     if (!session || session.closed || !session.numPages) return;
     const page = firstPageOf(session.views[session.index]) || 1;
     session.mode = session.mode === 'spread' ? 'single' : 'spread';
-    session.forceMode = session.mode;   /* до конца сессии держим выбор пользователя */
+    session.forceMode = session.mode;
     saveMode(session.mode);
     session.views = buildViews(session.mode, session.numPages);
     showView(session, findViewIndex(session.views, page), 0);
@@ -1338,14 +1271,10 @@ function onResize() {
     }
 }
 
-/* --------------------------------------------------------------- prefetch */
 
 function schedulePrefetch(session) {
     clearTimeout(session.prefetchTimer);
     clearTimeout(session.prefetch2Timer);
-    /* Заранее готовим только следующий разворот и только когда поток
-     * свободен: на слабом телефоне рендер нескольких страниц подряд
-     * подвешивал листание (каждый кадр — canvas 1600px + JPEG). */
     session.prefetchTimer = setTimeout(() => {
         const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 0));
         idle(() => prefetchAround(session), { timeout: 500 });
@@ -1365,8 +1294,6 @@ async function prefetchAround(session) {
     if (!next) return;
 
     if (session.staticObj) {
-        /* Готовые AVIF/WebP: декодируем в Image и держим ссылку в кэше,
-         * чтобы при перелистывании картинка уже была готова к показу. */
         const loadView = (v) => {
             if (!v) return;
             for (const p of [v.left, v.right]) {
@@ -1401,7 +1328,6 @@ async function prefetchAround(session) {
     }
 }
 
-/* --------------------------------------------------------- вырезание страниц */
 
 function parseRanges(text, numPages) {
     const parts = String(text || '').trim().split(/[,\s;]+/).filter(Boolean);
@@ -1578,7 +1504,6 @@ function jpegSize(u8) {
     throw new Error('битый JPEG');
 }
 
-/* ------------------------------------------------------------ запуск/сброс */
 
 function loadImageEl(url, cors) {
     return new Promise((resolve, reject) => {
@@ -1590,17 +1515,12 @@ function loadImageEl(url, cors) {
     });
 }
 
-/* Страница готовой книги (WebP) → JPEG через canvas: для сборки вырезанного PDF.
- * CORS с GitHub Pages (*) позволяет читать canvas без «порчи». */
 async function staticPageToJpeg(session, pageNo) {
     const url = staticPageUrl(session, pageNo);
     let img;
     try {
         img = await loadImageEl(url, true);
     } catch (e) {
-        /* Если в старом кэше Service Worker лежит opaque-ответ (картинка
-         * грузилась обычным <img> без CORS), CORS-запрос к тому же URL
-         * упрётся в него. Пробуем уникальный URL — гарантированно мимо кэша. */
         const sep = url.indexOf('?') === -1 ? '?' : '&';
         img = await loadImageEl(url + sep + 'cb=' + Date.now(), true);
     }
@@ -1706,9 +1626,6 @@ async function start(session) {
 
     showLoading(session, 'Открываем книгу…');
 
-    /* Быстрый путь: страницы книги заранее сконвертированы в WebP и лежат
-     * на отдельном статическом хостинге (репо mypars-books). pdf.js, Drive
-     * и прокси тут вообще не нужны. */
     const found = await findStatic(session);
     if (session.closed) return;
     if (found) {
@@ -1720,8 +1637,6 @@ async function start(session) {
         if (ext === 'avif') {
             const ok = await supportsAvif();
             if (!ok) {
-                /* Старый браузер без AVIF: если есть WebP — берём его,
-                   иначе идём обычным путём через pdf.js. */
                 if (fallback) ext = fallback;
                 else usable = false;
             }
@@ -1751,8 +1666,6 @@ async function start(session) {
     const metaPromise = idbGet(DB_META, metaKey(session.driveId));
     session.metaPromise = metaPromise;
 
-    /* Важно: docPromise — только загрузка документа и его метаданных.
-       Показ страниц ждёт docPromise, поэтому он не должен ждать showView. */
     const docPromise = initDoc(session);
     session.docPromise = docPromise;
 
@@ -1784,8 +1697,6 @@ async function start(session) {
         session.docError = err;
         if (session.shownOnce) return;
 
-        /* Если текущий разворот уже лежит в кэше — показываем его, даже
-           когда сети нет: книга из IndexedDB читается и офлайн. */
         const meta = await session.metaPromise.catch(() => null);
         if (session.closed) return;
         const viewsNow = session.views.length
@@ -1833,7 +1744,6 @@ function fail(session, err) {
     if (session.task) { try { session.task.destroy(); } catch (e) {} }
 }
 
-/* ------------------------------------------------------------- публичный API */
 
 export async function open(book) {
     ensureUi();

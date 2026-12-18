@@ -1,25 +1,9 @@
-/*
- * Service worker: офлайн-оболочка библиотеки.
- *
- * Книги лежат в Google Drive, страницы книг - на статических зеркалах;
- * их кэшируем отдельно и надолго (books-pages-v2), это не оболочка сайта
- * и её не надо сносить при обновлении.
- *
- * Стратегии:
- *   - навигация - network-first, офлайн index.html;
- *   - оболочка с ?v= в URL и /vendor/ - cache-first: версия в ссылке
- *     меняется при деплое, ревалидация на каждом визите только тормозит;
- *   - остальные свои GET (books.json, иконки, расписание) - network-first
- *     с кэшем как запасным путём офлайн;
- *   - картинки страниц книг - cache-first, index.json - network-first.
- */
 
 var VERSION = 'library-v25';
 
 /* Имя НЕ начинается с 'library-': activate удаляет только старые оболочки. */
 var BOOKS_CACHE = 'books-pages-v2';
 
-/* Версии ?v= должны совпадать с index.html и import в app.js. */
 var SHELL = [
     './',
     './index.html',
@@ -53,8 +37,6 @@ self.addEventListener('activate', function (event) {
         caches.keys()
             .then(function (keys) {
                 return Promise.all(keys.map(function (key) {
-                    // Только свои старые версии: раньше здесь удалялись кэши
-                    // расписания (nkse-*) на том же origin.
                     if (key.indexOf('library-') === 0 && key !== VERSION) return caches.delete(key);
                     // Старые кэши страниц книг (например, 1000px до пересборки в 1200px).
                     if (key.indexOf('books-pages-') === 0 && key !== BOOKS_CACHE) return caches.delete(key);
@@ -81,9 +63,6 @@ function put(cacheName, request, response) {
 function cacheFirst(request, cacheName, allowOpaque) {
     return caches.match(request).then(function (cached) {
         if (cached) {
-            /* Opaque-ответ (картинка грузилась как <img> без CORS) нельзя
-             * вернуть на CORS-запрос (вырезание страниц через canvas) —
-             * браузер посчитает его сетевым сбоем. Идём в сеть. */
             if (request.mode === 'cors' && cached.type === 'opaque') {
                 return fetch(request).then(function (response) {
                     if (isCacheable(response)) put(cacheName, request, response);
@@ -129,8 +108,6 @@ self.addEventListener('fetch', function (event) {
 
     var url = new URL(request.url);
 
-    /* Чужие домены раньше не трогали. Теперь - только страницы книг:
-       картинки в постоянный кэш, index.json - свежий, с кэшем офлайн. */
     if (url.origin !== self.location.origin) {
         if (!isBooksHost(url)) return;
 

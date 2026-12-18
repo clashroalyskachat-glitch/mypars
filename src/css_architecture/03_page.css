@@ -8,7 +8,7 @@
 body {
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
-/* iOS-style Animations */
+
 @keyframes slideTab {
     0% { transform: translateX(0); opacity: 0; }
     100% { transform: translateX(0); opacity: 1; }
@@ -24,11 +24,7 @@ body {
 .day-tab {
     transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
-/* Card entrance: 30px rise from above, 0.4s ease, 0.05s stagger.
-   Day cards are NOT animated - matching the original look.
-   Only change vs original: fill-mode "backwards" instead of
-   "forwards" + a bare `opacity: 0`, so cards can never be left
-   invisible if the animation is skipped. */
+
 .schedule-card {
     animation: fadeInUp calc(0.52s * var(--anim-speed, 1)) cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
 }
@@ -40,7 +36,7 @@ body {
     0% { opacity: 0; }
     100% { opacity: 1; }
 }
-/* smooth, eased hover + focus travel */
+
 .schedule-card,
 .day-card,
 .quick-btn,
@@ -144,7 +140,7 @@ body {
     color: #ffffff !important;
     border: 1px solid #ffffff !important;
 }
-/* Lesson card overrides - pure black & white */
+
 :where(html:not([data-style="hub"]))[data-theme="dark"] #schedule-container > div {
     background: #000000 !important;
     border: 1px solid #ffffff !important;
@@ -185,12 +181,7 @@ body {
     border-color: #ffffff !important;
 }
 
-/* ---- «hub» themes are token-driven ----
-   The legacy block above is kept for the classic presets only (it is scoped
-   with :where(html:not([data-style="hub"]))). The main НКСЭ themes get their
-   colours from --t-* tokens, but Tailwind utilities such as `.text-slate-900`
-   still sit on the headings themselves and would win over the inherited
-   card colour. Re-point them at the theme text token. */
+
 html[data-style="hub"][data-theme] h1,
 html[data-style="hub"][data-theme] h2,
 html[data-style="hub"][data-theme] h3,
@@ -198,21 +189,16 @@ html[data-style="hub"][data-theme] h4 {
     color: var(--t-text) !important;
 }
 
-/* ============================================================
-   FLUID SCALE — one continuous ramp for every screen size.
-   Phone -> tablet -> laptop -> desktop -> 4K TV.
-   Sizes are rem-based so the :root font-size steps below
-   scale the whole layout up on living-room displays.
-   ============================================================ */
+
 :root {
-    /* type — flat up to ~1600px (original compact sizes), then grows */
+    
     --fs-badge:  clamp(0.750rem, 0.42rem + 0.22vw, 1.000rem);
     --fs-meta:   clamp(0.8125rem, 0.46rem + 0.24vw, 1.0625rem);
     --fs-subj:   clamp(1.000rem, 0.55rem + 0.30vw, 1.375rem);
     --fs-day:    clamp(1.0625rem, 0.60rem + 0.32vw, 1.500rem);
     --fs-title:  clamp(1.000rem, 0.55rem + 0.30vw, 1.375rem);
 
-    /* spacing — stays compact like the original design */
+    
     --pad-x:     clamp(1rem,     0.35rem + 0.55vw, 3rem);
     --pad-y:     clamp(1.5rem,   1.20rem + 0.20vw, 3rem);
     --pad-card:  clamp(1rem,     0.82rem + 0.12vw, 1.375rem);
@@ -232,21 +218,20 @@ html[data-style="hub"][data-theme] h4 {
     --tap-min:   44px;
 }
 
-/* Scale the whole layout up on large / TV displays.
-   rem-based tokens above follow automatically. */
+
 @media (min-width: 1600px) { :root { font-size: 17px; --shell-max: 1760px; } }
 @media (min-width: 2000px) { :root { font-size: 19px; --shell-max: 2100px; } }
 @media (min-width: 2800px) { :root { font-size: 22px; --shell-max: 2900px; } }
 @media (min-width: 3600px) { :root { font-size: 25px; --shell-max: 3700px; } }
 
-/* ---- semantic type helpers (keep colour utilities intact) ---- */
+
 .fs-badge { font-size: var(--fs-badge); }
 .fs-meta  { font-size: var(--fs-meta); }
 .fs-subj  { font-size: var(--fs-subj); }
 .fs-day   { font-size: var(--fs-day); }
 .fs-title { font-size: var(--fs-title); }
 
-/* ---- layout shell ---- */
+
 .shell {
     width: 100%;
     max-width: var(--shell-max);
@@ -268,11 +253,7 @@ footer.shell {
 html, body { min-height: 100%; }
 body { min-height: 100dvh; overflow-x: hidden; }
 
-/* ---- day tabs ----
-   The tabs stick right under the header so switching days never
-   requires scrolling back to the top of a long week. The wrapper
-   carries a solid page-coloured band, so cards scroll underneath it
-   instead of showing through the gap below the pills. */
+
 :root { --page-bg: var(--t-bg, #eef1f6); }
 
 .days-tabs-sticky {
@@ -284,7 +265,7 @@ body { min-height: 100dvh; overflow-x: hidden; }
     padding-bottom: 0.55rem;
     margin-bottom: calc(var(--gap-grid) - 0.55rem);
 }
-/* мягкий край: карточки уходят под полосу, а не обрываются о неё */
+
 .days-tabs-sticky::after {
     content: "";
     position: absolute;
@@ -308,8 +289,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     scroll-padding-inline: var(--pad-x);
     -webkit-overflow-scrolling: touch;
 }
-/* a dot on the tab that means "today", so the day is findable
-   even after the user has switched to another one */
+
 .tab-today-dot {
     width: 0.42em;
     height: 0.42em;
@@ -329,35 +309,32 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     align-items: center;
     justify-content: center;
 }
-/* на планшете семь вкладок чуть не помещались в полосу (4px скролла) */
+
 @media (min-width: 641px) and (max-width: 900px) {
     .day-tab { padding-inline: calc(var(--pad-tab-x) * .78); }
 }
 
-/* ---- schedule grid ---- */
+
 #schedule-container {
     display: grid;
     gap: var(--gap-grid);
     grid-template-columns: 1fr;
-    /* cards keep their natural height instead of being stretched to the
-       tallest day in the same row */
+    
     align-items: start;
 }
 #schedule-container > div { min-width: 0; }
-/* 6 day cards, so only balanced column counts: 1 / 2 / 3 / 6.
-   4 or 5 would leave a ragged 4+2 / 5+1 second row. */
+
 @media (min-width: 700px)  { #schedule-container { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1200px) { #schedule-container { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 2400px) { #schedule-container { grid-template-columns: repeat(6, 1fr); } }
 
-/* subject is the hero line: sized to carry the card width */
+
 .lesson-card h4 {
     font-size: clamp(1.05rem, 0.90rem + 0.55vw, 1.70rem);
     margin-block: 0.12em 0.30em;
 }
 
-/* ---- lesson cards: fixed 3-row structure so every card
-       has the same rhythm regardless of content length ---- */
+
 .day-card   { padding: var(--pad-day); border-radius: var(--radius); display: flex; flex-direction: column; }
 .lesson-card{
     padding: var(--pad-card);
@@ -377,7 +354,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     justify-content: space-between;
 }
 .live-tag { letter-spacing: 0.02em; }
-/* ---- minimal lesson card: no nested boxes, hierarchy from space/weight ---- */
+
 .lesson-num {
     display: inline-flex;
     align-items: baseline;
@@ -392,7 +369,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     opacity: .45;
     letter-spacing: 0.04em;
 }
-/* substituted lesson (замена) - amber reads on both light and dark */
+
 .sub-flag {
     font-weight: 800;
     letter-spacing: 0.05em;
@@ -400,11 +377,10 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     opacity: 1;
     margin-left: auto;
 }
-/* number+time anchor left, any flag hugs the right edge */
+
 .lesson-head > .lesson-num { margin-right: auto; }
 .meta-item { opacity: .68; font-weight: 600; }
-/* room sits at the far right so the row spans the card instead of
-   leaving a dead gap - same job the old bordered chips did */
+
 .meta-item.is-room {
     opacity: .75;
     font-weight: 700;
@@ -414,7 +390,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
 }
 .meta-item.is-room:hover { opacity: 1; }
 
-/* ---- brand wordmark: НКСЭ, одна акцентная буква ---- */
+
 .brand-word {
     display: inline-flex;
     align-items: baseline;
@@ -427,9 +403,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     color: currentColor;
 }
 .brand-word .accent { color: var(--t-accent, #a855f7); }
-/* 3D: three hard steps up-right + one soft cast shadow. Static text-shadow is
-   painted once and cached, it causes no layout/paint per frame - the
-   cost is negligible, and 3 steps is enough to read as solid. */
+
 :where(html:not([data-style="hub"]))[data-theme="light"] .brand-word {
     text-shadow:
         2px 2px 0 rgba(148, 163, 184, .95),
@@ -455,18 +429,16 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
         4px 7px 9px rgba(168, 85, 247, .45);
 }
 
-/* ---- header: one consistent control language ---- */
+
 .header-controls { gap: 0.5rem; }
-/* On a phone the group picker gets its own row, so the title never has
-   to shrink to "Расп…" and the theme button is not left alone on a
-   third row. */
+
 @media (max-width: 639px) {
     .header-main {
         flex-wrap: wrap;
         gap: 0.7rem 0.75rem;
     }
     .header-brand { flex: 1 1 0; }
-    /* "Меню" остаётся в первой строке рядом с брендом, а не уезжает вниз */
+    
     .header-controls { flex: 1 1 100%; }
     .header-controls .group-picker { flex: 1 1 auto; min-width: 0; }
     .header-controls .group-trigger {
@@ -474,12 +446,10 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
         max-width: none;
         justify-content: space-between;
     }
-    /* На телефоне «Проверено ЧЧ:ММ» — единственная строка, по которой
-       видно, что сервис живой: делаем её чуть контрастнее. */
+    
     #last-updated { opacity: .85; }
 }
-/* Совсем узкие экраны (iPhone SE и т.п.): чуть уменьшаем подпись,
-   чтобы «Проверено 19:21» не обрезалось. */
+
 @media (max-width: 359px) {
     .header-brand { gap: 0.5rem; }
     #last-updated { font-size: 0.75rem; }
@@ -511,19 +481,17 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
 }
 .header-icon-btn:hover { opacity: 1; background: rgb(148 163 184 / 0.12); }
 .header-icon-btn svg { display: block; }
-/* pinned state reads instantly, no text label needed */
+
 .header-icon-btn.is-on {
     opacity: 1;
     color: var(--t-accent, #a855f7);
     border-color: var(--t-accent-border, rgb(168 85 247 / 0.55));
     background: var(--t-accent-soft, rgb(168 85 247 / 0.12));
 }
-/* keep the subtitle from shouting */
+
 #last-updated { opacity: .65; font-weight: 500; font-variant-numeric: tabular-nums; }
 
-/* Day header: the title always gets a full line, the meta line below
-   holds the count and the actions. Same height on every card, and the
-   day name is never truncated - even with a "Послезавтра" badge. */
+
 .day-head {
     display: flex;
     flex-direction: column;
@@ -546,8 +514,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
 .day-actions { margin-left: auto; }
 .day-actions > * { flex-shrink: 0; }
 .day-actions .sub-flag { margin-left: 0; }
-/* Icon-only buttons keep the row short enough to never wrap,
-   whatever the day name / substitution count. */
+
 .day-icon-btn {
     display: inline-flex;
     align-items: center;
@@ -565,7 +532,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
 .day-icon-btn:hover { opacity: 1; background: rgb(148 163 184 / 0.12); }
 .day-icon-btn.day-share { border-color: var(--t-accent-border, rgb(168 85 247 / 0.5)); background: var(--t-accent-soft, rgb(168 85 247 / 0.10)); color: var(--t-accent, #a855f7); }
 .day-icon-btn.day-share:hover { background: color-mix(in srgb, var(--t-accent, #a855f7) 22%, transparent); }
-/* feedback for the icon-only buttons (no label to swap) */
+
 .day-icon-btn.is-busy { opacity: .35; pointer-events: none; }
 .day-icon-btn.is-busy svg { animation: rotate360 1s linear infinite; }
 .day-icon-btn.is-ok {
@@ -578,17 +545,13 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
 .day-actions { gap: 0.4rem; }
 
 .day-card.exporting { content-visibility: visible !important; }
-/* Offscreen day cards skip layout/paint until scrolled near. With 6 day
-   cards x ~6 lessons this removes most of the initial rendering cost,
-   and `auto` makes the browser reuse the last real size so the scroll
-   position does not jump. */
+
 .day-card {
     content-visibility: auto;
     contain-intrinsic-size: auto 480px;
 }
 
-/* ---- group picker: replaces the native select, which stutters with 150
-   options and cannot be animated at all ---- */
+
 .group-picker { position: relative; flex-shrink: 0; }
 .group-trigger {
     display: inline-flex;
@@ -621,7 +584,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     background: #ffffff;
     border: 1px solid rgba(100, 116, 139, 0.28);
     box-shadow: 0 18px 44px -16px rgba(15, 23, 42, 0.35);
-    /* closed state: no display:none, otherwise nothing can transition */
+    
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -664,10 +627,10 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     max-height: min(58vh, 26rem);
     overflow-y: auto;
     overscroll-behavior: contain;
-    /* momentum scrolling on touch, smooth for the programmatic jump */
+    
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
-    /* список не влияет на layout/paint снаружи: открытие панели дешевле */
+    
     contain: content;
     touch-action: pan-y;
 }
@@ -686,7 +649,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     border-radius: calc(var(--radius-sm) - 0.25rem);
     cursor: pointer;
     transition: background-color .12s ease;
-    /* 150+ строк: невидимые элементы не считают layout и не рисуются */
+    
     content-visibility: auto;
     contain-intrinsic-size: auto 34px;
 }
@@ -701,9 +664,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     color: #c084fc;
 }
 .group-opt .g-emoji { flex-shrink: 0; }
-/* On phones the picker is narrow (three header icons sit next to it),
-   so a right-aligned 15rem panel used to hang off the left edge.
-   Anchor it to the picker's left and cap it to the viewport. */
+
 @media (max-width: 639px) {
     .group-panel {
         left: 0;
@@ -738,7 +699,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     font-variant-numeric: tabular-nums;
 }
 
-/* ---- picker: groups / teachers ---- */
+
 .picker-modes {
     display: flex;
     gap: 0.2rem;
@@ -780,7 +741,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     opacity: 1;
 }
 
-/* group chips on a teacher's lesson card */
+
 .teacher-group-link {
     font: inherit;
     font-size: var(--fs-meta);
@@ -820,7 +781,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     color: #ffffff !important;
 }
 
-/* teacher names on a group's lesson card are links to that teacher */
+
 .teacher-links { display: inline; }
 .teacher-link {
     font: inherit;
@@ -843,9 +804,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     color: #ffffff !important;
 }
 
-/* ---- click ripple on the day tabs ----
-   origin is the pointer position, transform+opacity only, so it stays on
-   the compositor and never triggers layout */
+
 .day-tab {
     position: relative;
     overflow: hidden;
@@ -865,7 +824,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
 }
 
-/* ---- day header: pill chips ---- */
+
 .day-count {
     opacity: .55;
     font-weight: 700;
@@ -897,7 +856,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
 }
 .day-share:hover { background: rgb(168 85 247 / 0.18); }
 
-/* symmetric padding, truly centred ink (Chrome 133+ / Safari 18.4+) */
+
 @supports (text-box: trim-both cap alphabetic) {
     .chip, .chip-sm,
     .day-count, .day-icon-btn, .day-share, .meta-item.is-room {
@@ -908,7 +867,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     .day-icon-btn { padding: 0; }
 }
 
-/* ---- quick access to pinned groups ---- */
+
 .quick-bar{
     display: flex;
     flex-wrap: wrap;
@@ -918,7 +877,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
 }
 .quick-bar:empty { display: none; }
 
-/* ---- staleness indicator ---- */
+
 .stale-dot{
     flex: 0 0 auto;
     width: .6em; height: .6em;
@@ -935,7 +894,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     }
 }
 
-/* ---- "what's happening now" bar ---- */
+
 .now-bar{
     display: flex;
     flex-wrap: wrap;
@@ -1010,7 +969,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
 .pin-btn[aria-pressed="true"] { border-color: var(--t-accent, #a855f7); color: var(--t-accent, #a855f7); }
 .pin-btn:disabled { opacity: .4; cursor: default; }
 
-/* ---- search ---- */
+
 .search-wrap{
     display: flex;
     align-items: center;
@@ -1046,9 +1005,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     gap: var(--gap-micro);
     margin-bottom: var(--gap-soft);
 }
-/* A broad query ("Химия") matches hundreds of lessons. Left to grow,
-   the list pushed the day tabs and the schedule thousands of pixels
-   down; cap it and let the results scroll on their own. */
+
 #search-results:not([hidden]) {
     max-height: min(58vh, 30rem);
     overflow-y: auto;
@@ -1068,7 +1025,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
 }
 .search-hit b { font-weight: 800; }
 .search-hit .muted { opacity: .65; }
-/* wrapping row: chips keep their natural width, never stretch */
+
 .lesson-meta{
     display: flex;
     flex-wrap: wrap;
@@ -1082,20 +1039,13 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     gap: var(--gap-micro);
     flex: 1 0 100%;
 }
-/* every group with its own room gets its own line, even when both
-   would fit side by side on a wide card */
+
 .lesson-meta-row.is-multi-group {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.3rem;
 }
-/* ---- vertical centring inside pills ----
-   With line-height:1 the line box is 1em tall but the baseline sits at
-   ~0.8em and cap-height is only ~0.72em, so the ink lands ~0.06em
-   ABOVE the box centre -> equal padding looks like "more room below".
-   Modern fix: text-box trimming cuts the line box to cap-height /
-   alphabetic baseline, which makes symmetric padding truly symmetric.
-   Fallback for engines without text-box: shave 0.12em off the bottom. */
+
 .chip, .chip-sm,
 .day-count, .day-icon-btn, .day-share, .meta-item.is-room {
     line-height: 1;
@@ -1113,14 +1063,14 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
 .stack      { display: flex; flex-direction: column; gap: var(--gap-soft); }
 .row-wrap   { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-micro); }
 
-/* lessons inside one day share a row so cards line up evenly */
+
 #schedule-container .stack { flex: 1 1 auto; }
 #schedule-container .stack > .lesson-card { flex: 0 0 auto; }
 
-/* room button needs a real touch target even though padding is tight */
+
 .room-btn   { display: inline-flex; align-items: center; justify-content: center; }
 
-/* enlarge tap targets only on actual touch devices */
+
 @media (pointer: coarse) {
     .day-tab,
     .day-icon-btn,
@@ -1138,31 +1088,28 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     #settings-btn { min-width: var(--tap-min); }
 }
 
-/* empty / loading states */
+
 .state-box  { padding: calc(var(--pad-card) * 2.5); border-radius: var(--radius); }
 
-/* ---- hover effects only where a real pointer exists ---- */
+
 @media (hover: none) {
     .schedule-card:hover { transform: none !important; }
 }
 
-/* ---- keyboard / remote focus ---- */
+
 :focus-visible {
     outline: 3px solid var(--t-accent, #a855f7);
     outline-offset: 2px;
     border-radius: calc(var(--radius) - 0.3rem);
 }
 
-/* ---- phone landscape: vertical space is scarce ---- */
+
 @media (max-height: 520px) and (orientation: landscape) {
     :root { --pad-y: clamp(0.75rem, 0.5rem + 1vw, 1.5rem); }
     #days-tabs { margin-bottom: var(--gap-soft); }
 }
 
-/* ---- accessibility ----
-   Reduced motion shortens and softens the entrance but KEEPS the
-   top-to-bottom travel, because removing the movement entirely made
-   cards look like they were simply blinking in. */
+
 @media (prefers-reduced-motion: reduce) {
     .schedule-card {
         animation: fadeInUpSoft calc(0.42s * var(--anim-speed, 1)) ease-out backwards !important;
@@ -1180,11 +1127,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     }
     .now-bar .now-dot { animation: none !important; }
 }
-/* ---- lesson card colours driven by data-theme (no JS re-render needed) ----
-   The dark theme reads through bright borders on black, so it works
-   with flat fills. On a light page the same flat white cards on #f1f5f9
-   smear together - there the depth has to come from shadows and a
-   slightly stronger outline instead. */
+
 :where(html:not([data-style="hub"]))[data-theme="light"] body { background: #eef1f6; }
 :where(html:not([data-style="hub"]))[data-theme="light"] .lesson-card {
     background: #fdfdfe;
@@ -1212,7 +1155,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
 :where(html:not([data-style="hub"]))[data-theme="dark"] .lesson-card-current { border-left-color: #ffffff !important; }
 :where(html:not([data-style="hub"]))[data-theme="dark"] .lesson-card-passed  { border-left-color: rgba(255,255,255,0.4) !important; }
 
-/* the lesson in progress gets real emphasis, not just a blue stripe */
+
 :where(html:not([data-style="hub"]))[data-theme="light"] .lesson-card.lesson-card-current {
     border-color: #93c5fd;
     border-left-color: #2563eb !important;
@@ -1226,7 +1169,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 
-/* ---- light theme depth for the day cards, header and controls ---- */
+
 :where(html:not([data-style="hub"]))[data-theme="light"] .day-card {
     background: #ffffff;
     border-color: #d7e0ec;
@@ -1237,9 +1180,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
 :where(html:not([data-style="hub"]))[data-theme="light"] header {
     box-shadow: 0 1px 0 #e2e8f0, 0 6px 20px -12px rgba(15, 23, 42, 0.25);
 }
-/* pills need a fill as well as an outline to read on white.
-   :not([class*="bg-"]) keeps the coloured state pills
-   (Сегодня/Завтра/Послезавтра and замены) untouched. */
+
 :where(html:not([data-style="hub"]))[data-theme="light"] :is(.chip, .chip-sm, .day-count, .day-icon-btn, .meta-item.is-room):not([class*="bg-"]) {
     border-color: rgba(100, 116, 139, 0.42);
     background: rgba(241, 245, 249, 0.9);
@@ -1276,9 +1217,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     background: rgba(255, 255, 255, 0.6);
 }
 :where(html:not([data-style="hub"]))[data-theme="light"] .day-tab:not(.day-tab-active):hover { background: #ffffff; }
-/* the active tab must keep its blue fill - the rule above is more
-   specific than Tailwind's .bg-blue-600 and used to win, leaving white
-   text on a white pill */
+
 :where(html:not([data-style="hub"]))[data-theme="light"] .day-tab.day-tab-active {
     background: #2563eb !important;
     color: #ffffff !important;
@@ -1286,7 +1225,7 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
     box-shadow: 0 2px 8px -2px rgba(37, 99, 235, 0.45);
 }
 
-/* forced state for exporting a day to image: no animation bleed, full size */
+
 .exporting, .exporting *:not(svg):not(svg *) {
     animation: none !important;
     transition: none !important;
@@ -1299,17 +1238,9 @@ html[data-style="hub"][data-theme] .days-tabs-sticky::after {
 }
 .exporting { opacity: 1 !important; }
 
-/* ============================================================
-   POLISH PASS
-   Finishing layer over the component styles: text contrast,
-   rhythm, states and small-screen density. Everything reads
-   through --t-* tokens, so all 11 presets keep their character.
-   ============================================================ */
 
-/* ---- 1. secondary text stays readable ----
-   --t-muted is already calibrated to ≈AA on every preset surface;
-   stacking .4-.65 opacity on top dropped it to 1.7-4:1 (measured).
-   Hierarchy now comes from size and weight, not from fading. */
+
+
 .lesson-num {
     opacity: 1;
     color: var(--t-muted, inherit);
@@ -1348,7 +1279,7 @@ footer #data-health,
 footer #data-time,
 footer p.opacity-40 { opacity: 1; }
 
-/* ---- 2. accent states follow the theme ---- */
+
 .schedule-card:hover {
     box-shadow: 0 10px 26px -14px color-mix(in srgb, var(--t-accent, #a855f7) 45%, transparent);
 }
@@ -1368,11 +1299,11 @@ footer p.opacity-40 { opacity: 1; }
     border-color: var(--t-accent-border, rgb(148 163 184 / .6));
 }
 
-/* ---- 3. lesson card rhythm ---- */
+
 .lesson-card { gap: calc(var(--gap-micro) * .85); }
 .lesson-card h4 { margin-block: .15em .4em; text-wrap: pretty; }
 .lesson-head { gap: calc(var(--gap-micro) * .85); }
-/* пустой день внутри карточки: тёплый muted вместо холодного slate */
+
 .day-card .stack > p.fs-meta { color: var(--t-muted, #94a3b8) !important; }
 .meta-item.is-room {
     padding-inline: .7em;
@@ -1384,16 +1315,14 @@ footer p.opacity-40 { opacity: 1; }
     text-decoration-thickness: 1px;
 }
 
-/* ---- 4. «сейчас идёт» ---- */
+
 .now-bar { row-gap: .35em; }
 .now-bar b { font-weight: 800; }
 @media (min-width: 640px) {
     .now-left { margin-left: auto; }
 }
 
-/* ---- 5. loading state: real spinner + shimmer skeleton ----
-   `border-3` is not a Tailwind class, so the spinner used to have
-   border-width: 0 and was invisible. */
+
 #schedule-container .state-box .animate-spin {
     border-width: 3px;
     border-style: solid;
@@ -1424,7 +1353,7 @@ footer p.opacity-40 { opacity: 1; }
 #schedule-container > .state-box:has(.animate-spin)::before { width: min(72%, 34rem); }
 #schedule-container > .state-box:has(.animate-spin)::after  { width: min(46%, 22rem); }
 
-/* ---- 6. error / offline state ---- */
+
 #schedule-container > .state-box.bg-red-50 {
     background: var(--t-danger-soft, #fef2f2) !important;
     border-color: var(--t-danger, #fca5a5) !important;
@@ -1445,17 +1374,17 @@ footer p.opacity-40 { opacity: 1; }
     filter: brightness(1.08);
 }
 
-/* ---- 7. footer ---- */
+
 footer p + p { margin-top: .3rem; }
 footer button { text-underline-offset: .25em; }
 
-/* ---- 8. toast ---- */
+
 .nkse-toast {
     max-width: min(92vw, 28rem);
     text-align: center;
 }
 
-/* ---- 9. settings drawer ---- */
+
 .settings-body { scrollbar-gutter: stable; }
 .settings-group { padding: .95rem; gap: .8rem; }
 .preset-grid { gap: .5rem; }
@@ -1468,7 +1397,7 @@ html[data-theme] #settings-panel .settings-reset {
 }
 html[data-theme] #settings-panel .settings-reset:hover { opacity: 1; }
 
-/* ---- 10. focus & press states ---- */
+
 .group-opt:focus-visible { outline-offset: -2px; }
 .settings-nav-chip:focus-visible { outline-offset: 1px; }
 .room-btn:focus-visible,
@@ -1483,7 +1412,7 @@ html[data-theme] #settings-panel .settings-reset:hover { opacity: 1; }
     .settings-nav-chip:active { transform: scale(.96); }
 }
 
-/* ---- 11. phone density ---- */
+
 @media (max-width: 639px) {
     header .shell { padding-block: .6rem; }
     .header-main { gap: .55rem .6rem; }
@@ -1496,7 +1425,7 @@ html[data-theme] #settings-panel .settings-reset:hover { opacity: 1; }
     footer.shell { padding-block: 1rem; }
 }
 
-/* ---- 12. motion preferences ---- */
+
 @media (prefers-reduced-motion: reduce) {
     #schedule-container > .state-box:has(.animate-spin)::before,
     #schedule-container > .state-box:has(.animate-spin)::after { animation: none; }
@@ -1508,7 +1437,7 @@ html[data-theme] #settings-panel .settings-reset:hover { opacity: 1; }
     .settings-nav-chip:active { transform: none; }
 }
 
-/* ---- 13. print: the hub themes need the paper treatment too ---- */
+
 @media print {
     html[data-style="hub"][data-theme][data-bg] body.app-body {
         background: #fff !important;
@@ -1536,7 +1465,7 @@ html[data-theme] #settings-panel .settings-reset:hover { opacity: 1; }
     html[data-style="hub"][data-theme] .day-card::after { display: none !important; }
 }
 
-/* ---- print: strip chrome, keep the schedule readable on paper ---- */
+
 @media print {
     @page { margin: 12mm; }
     html, body { background: #fff !important; color: #000 !important; }

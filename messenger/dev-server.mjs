@@ -1,14 +1,3 @@
-/*
- * pps messenger — local development server.
- *
- * Serves the repository statically and exposes /ws for chat, presence and
- * WebRTC signalling. This is a dev-only backend: users and history live in
- * memory and disappear on restart. Production must use a real service
- * (Supabase Realtime / Firebase RTDB) or the future pps relay.
- *
- *   node messenger/dev-server.mjs
- *   http://127.0.0.1:8091/messenger/
- */
 
 import http from 'node:http';
 import fs from 'node:fs';
@@ -41,7 +30,6 @@ const online = new Map();      // nickKey -> Set<ws>
 const history = new Map();     // "a|b" -> message[]
 const authHits = new Map();    // ip -> number[] (ms)
 
-/* ------------------------------------------------------------------ helpers */
 
 const nickKey = (nick) => nick.toLocaleLowerCase('ru');
 const now = () => Date.now();
@@ -119,7 +107,6 @@ function publicUser(user) {
     return { nick: user.nick, uid: user.uid, online: isOnline(user.nick) };
 }
 
-/* --------------------------------------------------------------- static --- */
 
 const server = http.createServer((req, res) => {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
@@ -154,7 +141,6 @@ const server = http.createServer((req, res) => {
     });
 });
 
-/* ------------------------------------------------------------------- ws --- */
 
 const wss = new WebSocketServer({ server, path: '/ws' });
 

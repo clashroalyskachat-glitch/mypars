@@ -1,14 +1,6 @@
-/*
- * Доска пожеланий - логика.
- *
- * Без зависимостей и сборки. Данные приходят из Google Apps Script
- * (тот же скрипт, что обслуживает библиотеку), поэтому текст пожеланий
- * всегда выводится через textContent: чужой HTML на страницу не попадает.
- */
 (function () {
     'use strict';
 
-    /* ------------------------------------------------------------- константы */
 
     var KINDS = [
         { id: 'idea', label: 'Идея' },
@@ -34,7 +26,6 @@
 
     var HEART_PATH = 'M12 20.4S3.8 15.2 3.8 9.6A4.4 4.4 0 0 1 12 6.9a4.4 4.4 0 0 1 8.2 2.7c0 5.6-8.2 10.8-8.2 10.8z';
 
-    /* ------------------------------------------------------------- элементы */
 
     var el = {
         topbar: document.getElementById('topbar'),
@@ -89,7 +80,6 @@
         reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     } catch (e) { reduced = false; }
 
-    /* ------------------------------------------------------------- утилиты */
 
     function readJSON(key, fallback) {
         try {
@@ -104,7 +94,7 @@
     function writeJSON(key, value) {
         try {
             localStorage.setItem(key, JSON.stringify(value));
-        } catch (e) { /* приватный режим - просто не запоминаем */ }
+        } catch (e) { }
     }
 
     function readString(key, fallback) {
@@ -209,7 +199,6 @@
             .trim();
     }
 
-    /* ------------------------------------------------------------- API */
 
     function api() {
         return String(window.WISHES_API || '').trim();
@@ -276,10 +265,6 @@
     function getWishes() {
         var url = api() + (api().indexOf('?') === -1 ? '?' : '&') + 'action=wishes';
 
-        /*
-         * Сначала обычный fetch: он короче, чем создание <script> для JSONP.
-         * Если вдруг не дадут прочитать ответ — JSONP как запасной путь.
-         */
         return fetchWithTimeout(url, { method: 'GET', redirect: 'follow' }, 15000)
             .then(function (response) {
                 if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -290,11 +275,6 @@
             });
     }
 
-    /*
-     * Отправка. Если браузер не дал прочитать ответ (CORS), повторяем
-     * «слепым» запросом: сервер проверяет дубли сам, поэтому лишнего
-     * пожелания не появится.
-     */
     function post(payload) {
         var options = {
             method: 'POST',
@@ -357,7 +337,6 @@
         writeJSON(KEYS.liked, list);
     }
 
-    /* ------------------------------------------------------------- данные */
 
     function normalizeWish(raw) {
         raw = raw || {};
@@ -391,11 +370,6 @@
         var cached = readJSON(KEYS.cache, null);
         var haveCache = !!(cached && Array.isArray(cached.wishes) && cached.wishes.length);
 
-        /*
-         * Копия из прошлого визита показывается сразу: страница полезная
-         * с первой секунды, а сеть потом просто обновляет список в фоне.
-         * Скелетон оставляем только для самого первого открытия.
-         */
         if (haveCache) {
             state.wishes = cached.wishes.map(normalizeWish);
             state.moderated = cached.moderated === true;
@@ -418,10 +392,6 @@
         }
 
         return getWishes().then(function (data) {
-            /*
-             * unknown_action значит, что на сервере всё ещё старая версия
-             * скрипта без доски. Это не «нет связи», и говорить так нельзя.
-             */
             if (data && data.ok === false && data.error === 'unknown_action') {
                 var stale = new Error('unknown_action');
                 stale.reason = 'unknown_action';
@@ -452,7 +422,6 @@
         });
     }
 
-    /* ------------------------------------------------------------- отрисовка */
 
     function visibleWishes() {
         var list = state.wishes.slice();
@@ -708,11 +677,6 @@
         setComposerOpen(open);
     }
 
-    /*
-     * Панель письма спрятана за кнопкой: главный экран — доска.
-     * Открытие показывает форму и ставит курсор, закрытие прячет её
-     * с короткой анимацией (при выключенных анимациях — сразу).
-     */
     function setComposerOpen(open) {
         if (!el.section || !el.addBtn) return;
         if (open === state.composerOpen) return;
@@ -756,7 +720,6 @@
         el.section.classList.add('is-closing');
         el.section.addEventListener('animationend', hide);
 
-        /* Запасной путь: если события анимации не будет, форма всё равно спрячется. */
         setTimeout(function () {
             if (!state.composerOpen && !el.section.hidden) hide();
         }, 340);
@@ -776,11 +739,6 @@
 
         if (el.emptyBtn) el.emptyBtn.disabled = blocked || auth;
 
-        /*
-         * Имя берётся из аккаунта, поле смысла не имеет — прячем,
-         * чтобы не путать: можно написать в него что угодно, всё
-         * равно ник подставит сервер.
-         */
         if (el.name && el.name.parentNode) {
             el.name.parentNode.hidden = state.authRequired;
         }
@@ -809,7 +767,6 @@
             : 'Пожелание появится сразу. Спам и реклама уходят на проверку.';
     }
 
-    /* ------------------------------------------------------------- лайки */
 
     function onLike(wish, button, count) {
         if (button.classList.contains('is-liked') || button.disabled) return;
@@ -848,7 +805,6 @@
             });
     }
 
-    /* ------------------------------------------------------------- форма */
 
     function syncCounter() {
         if (!el.text || !el.counter) return;
@@ -1024,7 +980,6 @@
         });
     }
 
-    /* ------------------------------------------------------------- тема */
 
     /* Общий ключ темы на меню, библиотеку и эту страницу. */
     var THEME_KEY = 'nkse-theme';
@@ -1073,7 +1028,6 @@
         });
     }
 
-    /* ------------------------------------------------------------- запуск */
 
     function init() {
         initTheme();

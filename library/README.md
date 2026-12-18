@@ -9,11 +9,11 @@ Drive, а читает их своя книжная читалка на pdf.js (
 (GitHub Pages) и на Firebase `nkselove-books` — читалка не грузит pdf.js и
 Drive, страницы открываются мгновенно. Новые книги, добавленные через
 админку/сайт, автоматически пакуются в AVIF шагом CI
-«Auto-pack new library books» (`toolchain_foundry/books-pages/autopack.mjs`) и
-уезжают в `mypars-books`; конвертер — C++ `toolchain_foundry/books-pages/pack.cpp`.
+«Auto-pack new library books» (`tools/books-pages/autopack.mjs`) и
+уезжают в `mypars-books`; конвертер — C++ `tools/books-pages/pack.cpp`.
 Если книги нет среди готовых (или браузер без AVIF и нет WebP-фолбэка),
 работает запасной путь: pdf.js + range-загрузка PDF с Drive через
-Cloudflare-прокси `toolchain_foundry/drive-proxy` (напрямую из браузера Drive
+Cloudflare-прокси `tools/drive-proxy` (напрямую из браузера Drive
 отвечает 403 на `Sec-Fetch-Site: cross-site`); у запросов есть таймауты.
 Кнопка **«Вырезать»** собирает выбранные страницы (например `5-16`) в
 отдельный PDF прямо на устройстве, без сервера.

@@ -1,10 +1,3 @@
-//! NKSE mobile shell.
-//!
-//! The UI is the exact site bundle inside the WebView; Rust owns the native
-//! shell, offline storage hooks and (later) update checks. Keeping the web UI
-//! identical is what makes the Android app feel like the site while staying
-//! light and fast.
-
 #[tauri::command]
 fn app_version() -> String {
     env!("CARGO_PKG_VERSION").to_string()

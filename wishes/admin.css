@@ -1,12 +1,6 @@
-/*
- * Админка НКСЭ - оформление.
- *
- * Та же кожа и латунь, что на остальных страницах, но сетка служебная:
- * ворота с паролем, вкладки, список строк с кнопками действий.
- * Анимируются только transform и opacity.
- */
 
-/* ------------------------------------------------------------------ токены */
+
+
 
 :root {
     color-scheme: dark;
@@ -67,7 +61,7 @@
         0 38px 66px -36px rgb(48 34 20 / .55);
 }
 
-/* ------------------------------------------------------------------ база */
+
 
 *,
 *::before,
@@ -125,7 +119,7 @@ svg { display: block; }
     margin-inline: auto;
 }
 
-/* ------------------------------------------------------------------ фон */
+
 
 .bg {
     position: fixed;
@@ -211,7 +205,7 @@ svg { display: block; }
 main,
 .toast { position: relative; z-index: 1; }
 
-/* ------------------------------------------------------------------ шапка */
+
 
 .topbar {
     position: sticky;
@@ -312,7 +306,7 @@ main,
     white-space: nowrap;
 }
 
-/* ------------------------------------------------------------------ кнопки */
+
 
 .btn {
     display: inline-flex;
@@ -391,7 +385,7 @@ main,
 
 .lock-btn svg { width: 15px; height: 15px; color: var(--brass); }
 
-/* ------------------------------------------------------------------ герой */
+
 
 .hero {
     padding-top: clamp(2.2rem, 5vw, 3.6rem);
@@ -451,7 +445,7 @@ main,
     color: var(--muted);
 }
 
-/* ------------------------------------------------------------------ ворота */
+
 
 .gate { padding-bottom: clamp(2rem, 5vw, 3.4rem); }
 
@@ -562,7 +556,7 @@ main,
     color: var(--danger);
 }
 
-/* ------------------------------------------------------------------ панель */
+
 
 .panel { padding-bottom: clamp(2.4rem, 5vw, 4rem); animation: rise .6s var(--ease) .05s both; }
 
@@ -641,7 +635,7 @@ main,
     font-variant-numeric: tabular-nums;
 }
 
-/* ------------------------------------------------------------------ список */
+
 
 .items { display: flex; flex-direction: column; gap: 12px; }
 
@@ -717,7 +711,7 @@ main,
     border-top: 1px dashed color-mix(in srgb, var(--line) 85%, transparent);
 }
 
-/* ---- ответ на пожелание ---- */
+
 
 .item-reply {
     margin-top: 12px;
@@ -746,7 +740,7 @@ main,
     overflow-wrap: anywhere;
 }
 
-/* ---- инлайн-редактор строки ---- */
+
 
 .item-edit {
     display: grid;
@@ -810,7 +804,7 @@ main,
     border-radius: 18px;
 }
 
-/* ------------------------------------------------------------------ тост */
+
 
 .toast {
     position: fixed;
@@ -841,7 +835,7 @@ main,
 
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
-/* ------------------------------------------------------------------ появление */
+
 
 .hero > *,
 .gate-card { animation: rise .9s var(--ease) backwards; }
@@ -855,7 +849,7 @@ main,
     to { opacity: 1; transform: none; }
 }
 
-/* ------------------------------------------------------------------ адаптив */
+
 
 @media (max-width: 620px) {
     .wrap { width: calc(100% - 1.6rem); }
@@ -881,7 +875,7 @@ main,
     .item-actions .btn { flex: 1 1 auto; }
 }
 
-/* ------------------------------------------------------------------ меньше движения */
+
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -895,7 +889,7 @@ main,
     .item { animation: none; }
 }
 
-/* IP/UA отправителя из журнала воркера (для разбора и передачи правоохранителям) */
+
 .item-ip {
     margin: 6px 0 0;
     font: 11px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace;

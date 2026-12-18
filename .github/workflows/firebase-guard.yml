@@ -43,7 +43,7 @@ jobs:
           path: hub-src
 
       - name: Compose Firebase layout
-        run: HUB_DIR=hub-src node toolchain_foundry/firebase_layout.mjs
+        run: HUB_DIR=hub-src node tools/firebase_layout.mjs
 
       - name: Check and heal
         env:

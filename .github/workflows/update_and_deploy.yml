@@ -8,7 +8,7 @@ on:
       - main
   schedule:
     # Основной планировщик — внешний Cloudflare Worker
-    # (toolchain_foundry/cron-worker): он дёргает workflow_dispatch точно
+    # (tools/cron-worker): он дёргает workflow_dispatch точно
     # каждые 15 минут. Собственный cron GitHub остаётся только как редкий
     # резерв на случай, если Worker умрёт: GitHub сильно задерживает
     # scheduled-запуски, и частый cron лишь мешает основным прогонам.
@@ -100,7 +100,7 @@ jobs:
       # остаётся закоммиченный library/books.json, сборка продолжается.
       - name: Update library books snapshot
         continue-on-error: true
-        run: node toolchain_foundry/fetch_books.mjs
+        run: node tools/fetch_books.mjs
 
       # Новые книги из общего списка автоматически пакуются в постраничные
       # AVIF и уходят в репозиторий mypars-books (GitHub Pages). Если новых
@@ -109,7 +109,7 @@ jobs:
         continue-on-error: true
         env:
           BOOKS_DEPLOY_KEY: ${{ secrets.BOOKS_DEPLOY_KEY }}
-        run: node toolchain_foundry/books-pages/autopack.mjs
+        run: node tools/books-pages/autopack.mjs
 
       # Builds src/ -> dist/. If this step fails, the deploy step below never
       # runs and GitHub Pages keeps serving the last good deployment.
@@ -119,7 +119,7 @@ jobs:
       # Refuses to publish a half-built die: shell wiring, bundle presence,
       # schedule.json validity, content hashes, service-worker precache.
       - name: Verify dist
-        run: node toolchain_foundry/smoke.mjs
+        run: node tools/smoke.mjs
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -172,7 +172,7 @@ jobs:
 
       - name: Compose Firebase layout
         if: github.event_name == 'workflow_dispatch'
-        run: HUB_DIR=hub-src node toolchain_foundry/firebase_layout.mjs
+        run: HUB_DIR=hub-src node tools/firebase_layout.mjs
 
       - name: Deploy to Firebase
         if: github.event_name == 'workflow_dispatch'

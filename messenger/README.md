@@ -52,7 +52,7 @@ sz-schedule/
   messenger/app.js        клиент: auth, поиск, чат, QR, WebRTC
   messenger/qrcode.js     генератор QR (qrcode-generator, MIT)
   messenger/dev-server.mjs  локальный WS + статика (только разработка)
-  toolchain_foundry/compiler.esbuild.mjs  копирует messenger/ в dist/
+  tools/compiler.esbuild.mjs  копирует messenger/ в dist/
 ```
 
 `npm run build` кладёт раздел в `dist/messenger/`; существующий GitHub Actions

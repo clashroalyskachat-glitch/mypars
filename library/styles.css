@@ -1,14 +1,6 @@
-/*
- * Библиотека - оформление.
- *
- * Тёмный кинематографичный стиль, как на стартовой: чёрная ткань,
- * кожа, латунь, тёплый свет и холодная сталь. Плёночное зерно и
- * виньетка добавляют глубину. Светлая тема - тёплая бумага.
- * Анимации только на transform/opacity - так они не заставляют браузер
- * пересчитывать раскладку и не дёргаются на телефоне.
- */
 
-/* ------------------------------------------------------------------ токены */
+
+
 
 :root {
     color-scheme: dark;
@@ -41,7 +33,7 @@
 
     --radius: 16px;
     --radius-lg: 22px;
-    /* Та же мягкая кривая, что на стартовой: без рывка в начале. */
+    
     --ease: cubic-bezier(.42, .04, .24, 1);
     --ease-slow: cubic-bezier(.33, .05, .2, 1);
     --fast: 300ms;
@@ -82,17 +74,13 @@
         0 38px 66px -36px rgb(48 34 20 / .55);
 }
 
-/* ------------------------------------------------------------------ база */
+
 
 *,
 *::before,
 *::after { box-sizing: border-box; }
 
-/*
- * Атрибут hidden должен побеждать любые display из классов:
- * .grid, .btn, .search-clear и .reader задают свой display и иначе
- * продолжали бы показываться.
- */
+
 [hidden] { display: none !important; }
 
 html {
@@ -131,13 +119,9 @@ img, svg { display: block; }
     border-radius: 6px;
 }
 
-/* ------------------------------------------------------------------ фон */
 
-/*
- * Фон живёт отдельным слоем: тёплое свечение справа сверху, холодное
- * слева снизу, виньетка и плёночное зерно. Так переключение темы не
- * перерисовывает всю страницу, а меняется только этот слой.
- */
+
+
 .bg {
     position: fixed;
     inset: 0;
@@ -203,7 +187,7 @@ img, svg { display: block; }
     background: radial-gradient(118% 96% at 50% 36%, transparent 46%, rgb(74 54 32 / .22) 100%);
 }
 
-/* плёночное зерно: ниже шапки, выше контента */
+
 .grain {
     position: fixed;
     inset: 0;
@@ -241,7 +225,7 @@ main,
     margin-inline: auto;
 }
 
-/* ------------------------------------------------------------------ шапка */
+
 
 .topbar {
     position: sticky;
@@ -276,7 +260,7 @@ main,
     min-width: 0;
 }
 
-/* Возврат в меню: стрелка + короткая подпись. */
+
 .back-btn {
     display: inline-flex;
     align-items: center;
@@ -379,7 +363,7 @@ main,
 
 .topbar-actions { display: flex; align-items: center; gap: 8px; }
 
-/* ------------------------------------------------------------------ кнопки */
+
 
 .btn {
     display: inline-flex;
@@ -453,7 +437,7 @@ main,
 [data-theme="dark"] .icon-sun { display: none; }
 [data-theme="dark"] .icon-moon { display: block; }
 
-/* ------------------------------------------------------------------ герой */
+
 
 .hero {
     padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(2.2rem, 4vw, 3.2rem);
@@ -547,7 +531,7 @@ main,
     }
 }
 
-/* ------------------------------------------------------------------ продолжить */
+
 
 .resume { padding-bottom: 2.2rem; }
 
@@ -566,7 +550,7 @@ main,
     box-shadow: var(--shadow-sm);
 }
 
-/* прошитая рамка, как на карточках стартовой */
+
 .resume-card::before {
     content: "";
     position: absolute;
@@ -626,7 +610,7 @@ main,
     text-overflow: ellipsis;
 }
 
-/* ------------------------------------------------------------------ контролы */
+
 
 .controls {
     display: flex;
@@ -767,7 +751,7 @@ main,
     color: var(--ink);
 }
 
-/* ------------------------------------------------------------------ сетка */
+
 
 .library { padding-bottom: 5rem; }
 
@@ -823,7 +807,7 @@ main,
         0 10px 24px -18px rgb(0 0 0 / .65);
 }
 
-/* корешок */
+
 .book-cover::before {
     content: "";
     position: absolute;
@@ -832,7 +816,7 @@ main,
     background: linear-gradient(90deg, rgb(0 0 0 / .42), rgb(255 255 255 / .08));
 }
 
-/* тиснение: тонкие дуги в углу */
+
 .book-cover::after {
     content: "";
     position: absolute;
@@ -995,7 +979,7 @@ main,
 
 .fav:active { transform: scale(.94); transition-duration: var(--press); }
 
-/* ------------------------------------------------------------------ пусто */
+
 
 .empty {
     text-align: center;
@@ -1025,7 +1009,7 @@ main,
 
 .empty p { color: var(--muted); margin-bottom: 20px; }
 
-/* ------------------------------------------------------------------ подвал */
+
 
 .footer {
     border-top: 1px solid var(--line);
@@ -1043,7 +1027,7 @@ main,
 
 .footer-year { font-variant-numeric: tabular-nums; }
 
-/* ------------------------------------------------------------------ читалка */
+
 
 .reader {
     position: fixed;
@@ -1178,7 +1162,7 @@ main,
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ------------------------------------------------------------------ диалог */
+
 
 .add-dialog {
     width: min(560px, calc(100vw - 2rem));
@@ -1276,7 +1260,7 @@ main,
     margin-top: 6px;
 }
 
-/* ------------------------------------------------------------------ тост */
+
 
 .toast {
     position: fixed;
@@ -1305,7 +1289,7 @@ main,
 
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
-/* ------------------------------------------------------------------ появление */
+
 
 .hero > * {
     animation: rise 1s var(--ease) backwards;
@@ -1321,7 +1305,7 @@ main,
     to { opacity: 1; transform: none; }
 }
 
-/* ------------------------------------------------------------------ адаптив */
+
 
 @media (max-width: 720px) {
     :root { --header-h: 60px; }
@@ -1389,17 +1373,12 @@ main,
     .add-actions { position: sticky; bottom: 0; }
 }
 
-/* ------------------------------------------------------------------ меньше движения */
+
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
 
-    /*
-     * Убираем только крупное декоративное движение: дрейф фона,
-     * пульсацию точки и появление героя. Мягкие переходы книг,
-     * кнопок и панели читалки оставляем: если гасить их полностью,
-     * интерфейс начинает «щёлкать» вместо плавной реакции.
-     */
+    
     .glow,
     .eyebrow::before,
     .dot,
@@ -1408,9 +1387,7 @@ main,
     }
 }
 
-/* =========================================================================
-   Книжная читалка (reader.js): разворот, листание, вырезание страниц
-   ========================================================================= */
+
 
 .rd {
     position: absolute;
@@ -1460,7 +1437,7 @@ main,
 .rd-book:not(.is-single) .rd-leaf-right { border-radius: 0 5px 5px 0; }
 .rd-book.is-single .rd-leaf { border-radius: 5px; }
 
-/* Корешок: лёгкая тень у сгиба разворота */
+
 .rd-leaf::after {
     content: "";
     position: absolute;
@@ -1488,7 +1465,7 @@ main,
 .rd-leaf.is-loading img { opacity: 0; }
 .rd-leaf img { opacity: 1; transition: opacity 180ms ease; }
 
-/* Скелетон, пока страница грузится */
+
 .rd-skeleton {
     position: absolute;
     inset: 0;
@@ -1506,8 +1483,7 @@ main,
     100% { background-position: -90% 0; }
 }
 
-/* Переворачиваемый лист (книжный переход): 2D-складка вокруг корешка,
-   один слой, две стороны, только композиторные transform/opacity. */
+
 .rd-flip {
     position: absolute;
     top: 0;
@@ -1555,7 +1531,7 @@ main,
     background: linear-gradient(to left, rgb(0 0 0 / .15), rgb(0 0 0 / .03) 7%, transparent 16%);
 }
 
-/* Страница не загрузилась — клик по ней повторяет попытку */
+
 .rd-leaf.is-error::before {
     content: "↻";
     position: absolute;
@@ -1569,10 +1545,9 @@ main,
     line-height: 1;
 }
 
-/* Переворот делает Web Animations API в reader.js (только opacity/translate,
-   без 3D и без пересчёта слоёв). */
 
-/* Нижняя панель управления */
+
+
 .rd-bar {
     position: absolute;
     left: 50%;
@@ -1679,7 +1654,7 @@ main,
 .rd-tool:focus-visible { outline: 2px solid #c99a63; outline-offset: 1px; }
 .rd-tool[aria-pressed="true"] { color: #e3bd8c; }
 
-/* Панель «Вырезать страницы» */
+
 .rd-cut {
     position: absolute;
     left: 50%;
@@ -1772,7 +1747,7 @@ main,
 
 .reader-retry { margin-top: 10px; }
 
-/* На телефоне панель компактнее */
+
 @media (max-width: 640px) {
     .rd-bar { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); gap: 2px; padding: 4px 6px; }
     .rd-count { font-size: .74rem; }
@@ -1793,8 +1768,7 @@ main,
 }
 
 
-/* Плавность на телефонах и слабых GPU: тяжёлые постоянные анимации фона
-   и размытия (backdrop-filter) убраны, свечение фона статично. */
+
 @media (max-width: 900px), (pointer: coarse) {
     .glow { animation: none !important; will-change: auto; }
     .rd-leaf {
@@ -1804,16 +1778,14 @@ main,
     }
 }
 
-/* =========================================================================
-   Полноэкранный режим читалки
-   ========================================================================= */
+
 
 .reader-fs { min-height: 36px; padding: 0 13px; font-size: .82rem; }
 .reader-fs .ico-collapse { display: none; }
 .reader-fs[aria-pressed="true"] .ico-expand { display: none; }
 .reader-fs[aria-pressed="true"] .ico-collapse { display: inline; }
 
-/* Панель читалки занимает весь экран (Fullscreen API или фолбэк для iOS) */
+
 .reader:fullscreen,
 .reader:-webkit-full-screen,
 .reader.is-pseudo-fs { padding: 0; }
@@ -1837,12 +1809,12 @@ main,
     .reader-fs-label { display: none; }
 }
 
-/* Кнопка полного экрана в нижней панели (доступна и в полноэкранном режиме) */
+
 .rd-fs-bar .ico-collapse { display: none; }
 .rd-fs-bar[aria-pressed="true"] .ico-expand { display: none; }
 .rd-fs-bar[aria-pressed="true"] .ico-collapse { display: inline; }
 
-/* В полноэкранном режиме шапка скрывается — книга занимает весь экран */
+
 .reader:fullscreen .reader-head,
 .reader:-webkit-full-screen .reader-head,
 .reader.is-pseudo-fs .reader-head { display: none; }

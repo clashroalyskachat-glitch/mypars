@@ -160,7 +160,6 @@
     /* Debug hook for local development; harmless in production. */
     window.__ppsState = state;
 
-    /* ------------------------------------------------------------- storage */
 
     function readJson(key, fallback) {
         try {
@@ -192,7 +191,6 @@
         writeJson(historyKey(nick), state.messages.get(nick));
     }
 
-    /* --------------------------------------------------------------- utils */
 
     const esc = (value) => String(value == null ? '' : value);
     const initial = (nick) => esc(nick).trim().charAt(0).toUpperCase() || '?';
@@ -381,7 +379,6 @@
         updatePeerCount();
     }
 
-    /* ----------------------------------------------------------- websocket */
 
     function connect() {
         if (!WS_URL) {
@@ -534,7 +531,6 @@
         return [...map.values()].sort((x, y) => x.ts - y.ts);
     }
 
-    /* --------------------------------------------------------------- chats */
 
     function saveChats() {
         writeJson(LS.chats, state.chats);
@@ -1452,7 +1448,6 @@
         renderChats();
     }
 
-    /* ------------------------------------------------------------ messages */
 
     function isEmojiOnly(text) {
         const value = String(text || '').trim();
@@ -1836,8 +1831,6 @@
         return 'bin';
     }
 
-    /* Direct upload to Supabase Storage: CDN delivery, no Apps Script.
-       Falls back to Drive automatically while the bucket is not created. */
     async function uploadToStorage(prepared) {
         if (!state.sb || !state.sbUid) throw new Error('no_sb');
         const ext = fileExtension(prepared.name, prepared.mime);
@@ -1944,8 +1937,6 @@
                 const result = await uploadOne(prepared);
                 return { prepared, result };
             };
-            /* Up to 3 files upload in parallel; more go sequentially to keep
-               memory sane on phones. */
             const uploaded = files.length <= 3
                 ? await Promise.all(files.map(uploadAll))
                 : await (async () => {
@@ -2164,7 +2155,6 @@
         }
     }
 
-    /* -------------------------------------------------------------- search */
 
     function onSearch() {
         clearTimeout(state.searchTimer);
@@ -2242,15 +2232,12 @@
         }
     }
 
-    /* ------------------------------------------------------------------ qr */
 
     function myLink() {
         if (!state.me) return '';
         return location.origin + location.pathname + '?add=' + encodeURIComponent(state.me.nick);
     }
 
-    /* Библиотека QR весит ~56 КБ и нужна только при открытии QR.
-       Не грузим её на старте мессенджера. */
     function loadQrLib() {
         if (window.qrcode) return Promise.resolve();
         if (state.qrLib) return state.qrLib;
@@ -2451,7 +2438,6 @@
         }
     }
 
-    /* --------------------------------------------------------------- calls */
 
     const ICE = {
         iceServers: [
@@ -2898,7 +2884,6 @@
         }
     }
 
-    /* --------------------------------------------------------------- events */
 
     function wire() {
         $('theme-btn').addEventListener('click', () => {
@@ -3311,7 +3296,6 @@
         initSettings();
     }
 
-    /* ------------------------------------------------------------- supabase */
 
     function loadSupabaseSdk() {
         if (window.PPS && window.PPS.createClient) return Promise.resolve();
@@ -3447,8 +3431,6 @@
             renderChats();
             $('settings-status').textContent = 'подключение…';
         }
-        /* Reuse the signed JWT while it is valid: returning users skip the
-           3-second Apps Script round trip on every app start. */
         if (cachedUser && session.token) {
             let cachedJwt = '';
             try { cachedJwt = localStorage.getItem('pps.sbJwt') || ''; } catch (e) { /* private mode */ }
@@ -3619,8 +3601,6 @@
                 }
                 handleIncomingRow(payload.row, payload.fromNick);
 
-                /* A pending broadcast that never gets a durable row (sender
-                   crashed, insert failed silently) must not stay forever. */
                 if (payload.pending && payload.row.client_id) {
                     schedulePendingCleanup(payload.fromNick, payload.row.client_id);
                 }
@@ -3695,8 +3675,6 @@
             .select('id,nick,last_seen')
             .ilike('nick', '%' + query + '%')
             .limit(20);
-        /* Пока запрос летел, строку могли стереть или изменить.
-           Устаревший ответ не должен возвращать список на экран. */
         if (seq !== state.searchSeq) return;
         const current = ($('search').value || '').trim();
         if (!current) {
@@ -3731,8 +3709,6 @@
             let uid = peer.uid || (chatRecord && chatRecord.uid) || null;
             let chatId = (chatRecord && chatRecord.chatId) || null;
 
-            /* A fresh uid from search wins over the cached one. If they differ,
-               the cached chat belongs to someone else: drop it. */
             if (peer.uid && chatRecord && chatRecord.uid && peer.uid !== chatRecord.uid) {
                 chatId = null;
                 chatRecord.chatId = null;
@@ -3797,8 +3773,6 @@
 
             let rows = await fetchRows(since);
 
-            /* No local base (new device or cleared cache): load the chat
-               fresh. If the cached chat is gone, rebuild it first. */
             if (since && !local.length) {
                 const { data, error } = await state.sb.rpc('create_direct_chat', { other_id: uid });
                 if (!error && data) {
@@ -4282,8 +4256,6 @@
     async function supabaseSend(message) {
         if (state.sbJwtExp) {
             const left = state.sbJwtExp - Date.now();
-            /* Never block a message on an Apps Script call: refresh in the
-               background while the current token is still valid. */
             if (left < 0) await refreshSupabaseToken();
             else if (left < 60 * 1000) refreshSupabaseToken().catch(() => {});
         }
@@ -4299,9 +4271,6 @@
         saveHistory(state.peer, loadHistory(state.peer));
         renderMessages();
 
-        /* Turbo path: the recipient sees the message over the already-open
-           socket while the durable row is being written. If the write fails,
-           message-failed removes it on the other side. */
         const relayed = relaySend(message);
         if (!relayed && state.peerUid) {
             sendUserEvent(state.peerUid, 'message', {
@@ -4636,7 +4605,6 @@
         location.reload();
     }
 
-    /* ----------------------------------------------------------------- boot */
 
     function boot() {
         wire();

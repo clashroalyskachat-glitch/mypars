@@ -1,19 +1,10 @@
-/*
- * Перетекающая подсветка активной вкладки в доке дней.
- *
- * Всё оформление — из theme.css. Здесь только сама капсула: она течёт
- * от старой вкладки к новой, вытягивается, а внутри неё движется блик,
- * как по расплавленному золоту.
- *
- * Пока капсула летит, у ВСЕХ вкладок убирается фон: над золотом остаётся
- * только текст, иначе чужие пилюли перекрывают поток.
- */
+
 
 #days-tabs {
     position: relative;
 }
 
-/* капсула живёт под подписями: текст вкладок всегда сверху */
+
 #days-tabs .dock-pill {
     position: absolute;
     left: 0;
@@ -25,7 +16,7 @@
     border: 1px solid color-mix(in srgb, var(--t-accent) 72%, #fff 18%);
 
     background-color: #b9863f;
-    /* фолбэк для браузеров без color-mix */
+    
     background-image: linear-gradient(
         100deg,
         #8a5a2b 0%,
@@ -37,8 +28,7 @@
         #e8c48c 86%,
         #8a5a2b 100%
     );
-    /* капсула красится в акцент темы: золото в НКСЭ, бирюза в неоне,
-       фиолетовый в уютной — поэтому анимация у каждой темы своя */
+    
     background-image: linear-gradient(
         100deg,
         color-mix(in srgb, var(--t-accent) 62%, #000) 0%,
@@ -60,16 +50,15 @@
 
     pointer-events: none;
     opacity: 0;
-    /* Мягкое появление/растворение капсулы — без резкого моргания. */
+    
     transition: opacity .12s linear;
-    /* Блик включаем только на время полёта капсулы (класс dock-moving).
-       Постоянная анимация градиента у невидимого элемента зря жгла кадры. */
+    
     will-change: auto;
 }
 
-/* ---- варианты анимации из настроек ---- */
 
-/* «Свечение»: не капсула, а мягкое пятно света, летящее к вкладке. */
+
+
 html[data-anim="glow"] #days-tabs .dock-pill {
     border-color: transparent;
     background-image: radial-gradient(
@@ -81,7 +70,7 @@ html[data-anim="glow"] #days-tabs .dock-pill {
 }
 html[data-anim="glow"] #days-tabs.dock-moving .dock-pill { animation: none; }
 
-/* «Мягкое»: спокойная заливка без блика. */
+
 html[data-anim="soft"] #days-tabs .dock-pill {
     background-image: none;
     background-color: var(--t-accent);
@@ -90,7 +79,7 @@ html[data-anim="soft"] #days-tabs .dock-pill {
 }
 html[data-anim="soft"] #days-tabs.dock-moving .dock-pill { animation: none; }
 
-/* «Без» — motion.js вообще не запускает полёт капсулы. */
+
 
 #days-tabs.dock-moving .dock-pill {
     will-change: left, width, transform;
@@ -107,14 +96,14 @@ html[data-anim="soft"] #days-tabs.dock-moving .dock-pill { animation: none; }
     z-index: 1;
 }
 
-/* «Вода»: пока капсула летит, вкладки чуть проседают и пружинят обратно. */
+
 #days-tabs.dock-moving .day-tab {
     transform: scaleY(.97);
     transition: transform .18s ease, color .18s ease;
 }
 #days-tabs.dock-moving .day-tab.day-tab-active { transform: scaleY(1); }
 
-/* Приземление: кольцо-рябь и мягкая пружина на целевой вкладке. */
+
 #days-tabs .day-tab.dock-landed::after {
     content: '';
     position: absolute;
@@ -137,12 +126,7 @@ html[data-anim="soft"] #days-tabs.dock-moving .dock-pill { animation: none; }
     100% { transform: scale(1); }
 }
 
-/*
- * Пока капсула летит, фон и рамки вкладок убираем полностью: иначе
- * сквозь золото просвечивают прямоугольные блоки вкладок. Текст остаётся
- * сверху и читается на золоте. После приземления класс снимается и
- * оформление возвращается.
- */
+
 html[data-theme] #days-tabs.dock-moving .day-tab,
 html[data-theme] #days-tabs.dock-moving .day-tab.day-tab-active {
     background-color: transparent !important;
@@ -151,7 +135,7 @@ html[data-theme] #days-tabs.dock-moving .day-tab.day-tab-active {
     box-shadow: none !important;
 }
 
-/* в полёте подписи чуть плотнее — чтобы читались на золоте */
+
 html[data-theme] #days-tabs.dock-moving .day-tab {
     color: color-mix(in srgb, var(--t-text) 88%, transparent) !important;
     text-shadow: 0 1px 2px rgb(60 35 10 / .45);
@@ -163,9 +147,7 @@ html[data-theme] #days-tabs.dock-moving .day-tab {
     }
 }
 
-/* ---- toast: расписание обновилось в фоне ----
-   Живёт вне #schedule-container, чтобы не влиять на Golden Master слепок.
-   Только transform/opacity: не вызывает layout и не мешает скроллу. */
+
 .nkse-toast {
     position: fixed;
     left: 50%;

@@ -1,18 +1,3 @@
-/*
- * Supabase JWT bridge for the existing Google Apps Script auth.
- *
- * Paste these functions into the Apps Script project that already serves
- * library/backend/Code.gs. Then add a Script Property:
- *
- *   SUPABASE_JWT_SECRET = <Project Settings -> API -> JWT Settings -> JWT Secret>
- *
- * Never put this secret into the browser or into the repository.
- *
- * The messenger calls:
- *   POST { board: "auth", op: "supabase", token: "<nkse-session token>" }
- * and receives:
- *   { ok: true, token: "<supabase jwt>", user: { nick, role } }
- */
 
 function supabaseJwt_(user) {
     var secret = PropertiesService.getScriptProperties().getProperty('SUPABASE_JWT_SECRET');
@@ -41,16 +26,3 @@ function b64url_(value) {
     return String(encoded).replace(/=+$/, '');
 }
 
-/*
- * Add this branch inside authDispatch_ before the register/login check:
- *
- *   if (op === 'supabase') {
- *       var session = authSession_(data.token);
- *       if (!session) return { ok: false, error: 'no_session' };
- *       return {
- *           ok: true,
- *           token: supabaseJwt_({ uid: session.uid, nick: session.nick }),
- *           user: { nick: session.nick, role: session.role }
- *       };
- *   }
- */

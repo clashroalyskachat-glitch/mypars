@@ -1,14 +1,3 @@
-/*
- * Админка НКСЭ - логика.
- *
- * Пароль никуда не записан: страница просто отправляет его на сервер,
- * а сервер сверяет со свойством скрипта (ADMIN_KEY в Script Properties).
- * Здесь ключ хранится только в localStorage по желанию пользователя.
- *
- * Два независимых «сервера»: пожелания живут в одном проекте Apps Script,
- * книги - в другом. Каждая вкладка ходит на свой адрес, поэтому можно
- * обновить один проект и пользоваться одной вкладкой, а второй - потом.
- */
 (function () {
     'use strict';
 
@@ -21,11 +10,6 @@
         question: 'Вопрос'
     };
 
-    /*
-     * Тексты ошибок - короткие и без технических подробностей:
-     * страницу видят посетители, а не только владелец.
-     * Чем именно это вызвано - написано в README репозитория.
-     */
     var REASONS = {
         bad_key: 'Неверный пароль.',
         no_key: 'Доступ не настроен.',
@@ -79,7 +63,6 @@
 
     var toastTimer = null;
 
-    /* ------------------------------------------------------------- мелочи */
 
     function readStore(key) {
         try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -145,7 +128,6 @@
         return error;
     }
 
-    /* ------------------------------------------------------------- API */
 
     function wishApi() {
         return String(window.WISHES_API || '').trim();
@@ -183,7 +165,6 @@
         return post(apiFor(target), payload);
     }
 
-    /* ------------------------------------------------------------- загрузка */
 
     function load(target) {
         state.pending = null;
@@ -207,7 +188,6 @@
         if (el.countBooks) el.countBooks.textContent = state.counts.books == null ? '—' : String(state.counts.books);
     }
 
-    /* ------------------------------------------------------------- отрисовка */
 
     function visibleItems() {
         var list = state.items[state.target] || [];
@@ -237,11 +217,6 @@
         return parts.join(' · ');
     }
 
-    /*
-     * Инлайн-редактор строки. Кнопка добавляет форму прямо в карточку,
-     * повторный клик её убирает. Поля приходят фабрикой: у каждой строки
-     * свой набор input'ов, иначе значения перепутаются.
-     */
     function editButton(item, fieldsFactory, label) {
         var btn = document.createElement('button');
         btn.type = 'button';
@@ -459,7 +434,6 @@
         setStatus(all.length + ' ' + noun + (hidden ? ' · скрыто ' + hidden : ''));
     }
 
-    /* ------------------------------------------------------------- действия */
 
     function run(payload, okText) {
         if (state.busy) return Promise.resolve();
@@ -538,7 +512,6 @@
         showGateError('');
     }
 
-    /* ------------------------------------------------------------- вкладки */
 
     function switchTab(target) {
         if (target === state.target) return;
@@ -556,7 +529,6 @@
         load(target).catch(handleError);
     }
 
-    /* ------------------------------------------------------------- вход */
 
     function unlock(event) {
         if (event) event.preventDefault();
@@ -582,11 +554,6 @@
             var data = error && error.data;
             setUnlockBusy(false);
 
-            /*
-             * Не наш пароль - закрываем и забываем сохранённый ключ,
-             * он больше не поможет. Сетевая ошибка - просто сообщаем:
-             * стёрть из-за плохой связи чужой пароль было бы глупо.
-             */
             if (isAuthError(data)) {
                 lockPanel(messageFor(data));
                 return;
@@ -601,7 +568,6 @@
         toast('Вы вышли');
     }
 
-    /* ------------------------------------------------------------- запуск */
 
     function init() {
         if (el.topbar) {

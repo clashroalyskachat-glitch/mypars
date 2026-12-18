@@ -1,12 +1,7 @@
-/*
- * Theme token layer + settings drawer.
- *
- * Loaded after app.css and the inline component styles, so these rules win.
- * Values come from theme.js as inline CSS variables on <html>.
- */
+
 
 :root {
-    /* fallbacks in case theme.js is unavailable */
+    
     --t-bg: #08080a;
     --t-surface: #0f1014;
     --t-surface-2: #16171d;
@@ -49,9 +44,7 @@
     --t-border-w: 1;
     --t-line-height: 1.45;
 
-    /* Текст на подложке из собственного акцента (чипы, бейджи):
-       в светлых темах чистый акцент на 14%-й заливке не дотягивает до AA,
-       поэтому там он затемняется. В тёмных остаётся как есть. */
+    
     --t-accent-on-soft: var(--t-accent);
     --t-warning-on-soft: var(--t-warning);
 }
@@ -68,7 +61,7 @@ html[data-theme="light"] {
     }
 }
 
-/* ---- typography / spacing / shape, based on the original responsive ramp ---- */
+
 
 :root {
     --fs-badge: calc(clamp(0.750rem, 0.42rem + 0.22vw, 1.000rem) * var(--t-text-scale, 1));
@@ -93,7 +86,7 @@ html[data-theme="light"] {
     --border-w: calc(var(--t-border-w, 1) * 1px);
 }
 
-/* ---- main surfaces ---- */
+
 
 html[data-theme] body.app-body {
     background-color: var(--t-bg) !important;
@@ -135,7 +128,7 @@ html[data-theme] .lesson-card h4 {
     line-height: var(--t-line-height, 1.42) !important;
 }
 
-/* display font: serif is used by the Akashi preset */
+
 html[data-theme] .brand-word,
 html[data-theme] h1,
 html[data-theme] .day-name,
@@ -144,7 +137,7 @@ html[data-theme] .settings-head h2 {
     font-family: var(--t-display-font, inherit);
 }
 
-/* optional glow around cards and the active day */
+
 html[data-glow="on"] #schedule-container > .day-card,
 html[data-glow="on"] .lesson-card {
     box-shadow: 0 0 calc(var(--t-glow, 0) * 1px) var(--t-accent-border) !important;
@@ -153,8 +146,7 @@ html[data-glow="on"] #days-tabs .day-tab-active {
     box-shadow: 0 0 calc(var(--t-glow, 0) * 1px) var(--t-accent-border) !important;
 }
 
-/* Акаши: снова сочный градиент, но без тени и фильтра — чтобы не ломалось
-   при масштабировании. «Э» — ровный красный акцент. */
+
 html[data-fx="akashi"] .brand-word {
     font-weight: 800;
     letter-spacing: .06em;
@@ -175,7 +167,7 @@ html[data-fx="akashi"] .brand-word .accent {
     filter: none !important;
 }
 
-/* Неон: то же самое, только акцент бирюзовый. */
+
 html[data-fx="neon"] .brand-word {
     font-weight: 800;
     letter-spacing: .02em;
@@ -204,7 +196,7 @@ html[data-fx="neon"] .brand-word .accent {
     opacity: .55;
     user-select: none;
 }
-/* ---- day tabs ---- */
+
 
 html[data-theme] #days-tabs {
     background-color: var(--t-tab-bg) !important;
@@ -225,7 +217,7 @@ html[data-theme] #days-tabs .day-tab.day-tab-active {
 
 html[data-theme] .tab-today-dot { background: currentColor; }
 
-/* ---- search, inputs, small controls ---- */
+
 
 html[data-theme] .search-input {
     background: transparent !important;
@@ -313,7 +305,7 @@ html[data-theme] .now-bar.is-free .now-dot {
     background: var(--t-muted);
 }
 
-/* ---- group / teacher picker ---- */
+
 
 html[data-theme] .group-panel {
     background: var(--t-surface-2) !important;
@@ -331,7 +323,7 @@ html[data-theme] .group-opt.is-cursor {
     background: var(--t-chip-bg) !important;
 }
 
-/* ---- accents and statuses ---- */
+
 
 html[data-theme] .brand-word .accent,
 html[data-theme] .lesson-num.is-active,
@@ -346,8 +338,7 @@ html[data-theme] .brand-word .accent {
         4px 6px 8px color-mix(in srgb, var(--t-accent) 40%, transparent) !important;
 }
 
-/* Глобальная 3D-тень выше перебивала настройку и вешала на «Э» объём.
-   Для минималистичных тем акцент — просто ровный цвет. */
+
 html[data-theme][data-fx="akashi"] .brand-word .accent {
     color: #ff2e4d !important;
     -webkit-text-fill-color: #ff2e4d;
@@ -403,7 +394,7 @@ html[data-theme] :focus-visible {
     outline-color: var(--t-accent);
 }
 
-/* ---- state boxes ---- */
+
 
 html[data-theme] .state-box {
     background: var(--t-surface) !important;
@@ -411,7 +402,7 @@ html[data-theme] .state-box {
     color: var(--t-text) !important;
 }
 
-/* ---- background image / gradient ---- */
+
 
 html[data-bg="image"] body.app-body,
 html[data-bg="gradient"] body.app-body {
@@ -422,7 +413,7 @@ html[data-bg="gradient"] body.app-body {
     background-attachment: scroll !important;
 }
 
-/* ---- motion preference ---- */
+
 
 html[data-motion="off"] *,
 html[data-motion="off"] *::before,
@@ -433,16 +424,14 @@ html[data-motion="off"] *::after {
     scroll-behavior: auto !important;
 }
 
-/* ---- theme toggle icon (the old dark: utilities never applied) ---- */
+
 
 #theme-toggle .theme-icon-sun { display: none; }
 #theme-toggle .theme-icon-moon { display: block; }
 html[data-theme="dark"] #theme-toggle .theme-icon-sun { display: block; }
 html[data-theme="dark"] #theme-toggle .theme-icon-moon { display: none; }
 
-/* ============================================================
-   settings drawer
-   ============================================================ */
+
 
 #settings-panel {
     position: fixed;
@@ -473,7 +462,7 @@ html[data-theme="dark"] #theme-toggle .theme-icon-moon { display: none; }
     color: var(--t-text);
     border-left: 1px solid var(--t-border);
     box-shadow: -22px 0 60px -30px rgba(0, 0, 0, 0.55);
-    /* выезд справа: только transform/opacity, без layout */
+    
     transform: translateX(100%);
     transition: transform .3s cubic-bezier(.22, .8, .24, 1);
     will-change: transform;
@@ -487,7 +476,7 @@ html[data-theme="dark"] #theme-toggle .theme-icon-moon { display: none; }
     .settings-drawer { transition: none; }
 }
 
-/* ---- разделы настроек: быстрый переход ---- */
+
 .settings-nav {
     flex: 0 0 auto;
     display: flex;
@@ -524,7 +513,7 @@ html[data-theme="dark"] #theme-toggle .theme-icon-moon { display: none; }
     border-color: var(--t-accent-border);
 }
 
-/* перебиваем глобальный «все кнопки тёмные» из старой темы */
+
 html[data-theme] #settings-panel .settings-nav-chip {
     background: transparent !important;
     border: 1px solid transparent !important;
@@ -628,7 +617,7 @@ html[data-theme] #settings-panel .settings-nav-chip.is-active {
 }
 .settings-ico svg { display: block; }
 
-/* чтобы раздел не прятался под липкой строкой вкладок */
+
 .settings-group { scroll-margin-top: .6rem; }
 
 .settings-hint {
@@ -820,8 +809,7 @@ html[data-theme] #settings-panel input[type="number"] {
     color: var(--t-accent-contrast);
 }
 
-/* The old dark-theme rule paints every button white-on-black with
-   !important. Settings controls need their own specific overrides. */
+
 html[data-theme] #settings-panel .settings-btn {
     background: var(--t-chip-bg) !important;
     border: 1px solid var(--t-soft-border) !important;
@@ -890,8 +878,7 @@ html[data-theme] #settings-panel .preset-card.is-active {
     box-shadow: 0 0 0 1px var(--t-accent) inset;
 }
 
-/* Мини-превью темы: фон + карточка пары + акцентная полоса + строки текста.
-   Сразу видно характер темы, а не белый кружок. */
+
 .preset-preview {
     position: relative;
     display: block;
@@ -1106,18 +1093,9 @@ html[data-theme] #settings-panel .preset-card.is-active {
     }
 }
 
-/* ============================================================
-   Основная тема «НКСЭ» — тот же материал, что в главном меню и
-   библиотеке: чёрная ткань, кожа, тёплая латунь, плёночное зерно.
-   Работает только при data-style="hub" (пресеты «НКСЭ Тёмная» и
-   «НКСЭ Светлая»), поэтому остальные темы выглядят как раньше.
 
-   Каждый селектор начинается с html[data-style="hub"][data-theme],
-   чтобы гарантированно перебивать прежние правила темы (они идут
-   с !important и почти такой же специфичностью).
-   ============================================================ */
 
-/* ------------------------------------------- 1. материал и токены */
+
 
 html[data-style="hub"][data-theme] {
     --hub-ease: cubic-bezier(.42, .04, .24, 1);
@@ -1149,7 +1127,7 @@ html[data-style="hub"][data-theme] {
         var(--hub-inset),
         0 18px 34px -28px rgba(0, 0, 0, .9);
 
-    /* палитра левого края пар: латунь, сталь, кожа, шалфей, медь, золото */
+    
     --hub-a1: #c99a63;
     --hub-a2: #8fa8cf;
     --hub-a3: #b07a45;
@@ -1187,13 +1165,11 @@ html[data-style="hub"][data-theme="light"] {
     --hub-a6: #9d7434;
 }
 
-/* ------------------------------------------------ 2. полотно света */
+
 
 html[data-style="hub"][data-theme][data-bg="none"] body.app-body {
     background-color: var(--t-bg) !important;
-    /* Спокойный графит: нейтральная основа, очень мягкий тёплый свет
-       сверху и такой же мягкий холодный — снизу. Без тяжёлой виньетки,
-       чтобы фон не выглядел грязным пятном. */
+    
     background-image:
         radial-gradient(120% 70% at 50% -18%, rgba(255, 246, 232, .055), transparent 62%),
         radial-gradient(90% 65% at 88% 0%, rgba(201, 154, 99, .12), transparent 58%),
@@ -1204,7 +1180,7 @@ html[data-style="hub"][data-theme][data-bg="none"] body.app-body {
 }
 
 html[data-style="hub"][data-theme="light"][data-bg="none"] body.app-body {
-    /* Светлая тема: чистая тёплая бумага, без жёлтых разводов. */
+    
     background-image:
         radial-gradient(120% 70% at 50% -18%, rgba(255, 255, 255, .60), transparent 60%),
         radial-gradient(90% 65% at 88% 0%, rgba(214, 166, 110, .16), transparent 58%),
@@ -1212,7 +1188,7 @@ html[data-style="hub"][data-theme="light"][data-bg="none"] body.app-body {
         linear-gradient(178deg, #f6f2ea 0%, #f0ebe2 52%, #eae4d9 100%) !important;
 }
 
-/* медленный тёплый отсвет поверх полотна — как на стартовой странице */
+
 html[data-style="hub"][data-theme][data-bg="none"] body.app-body::before {
     content: "";
     position: fixed;
@@ -1233,17 +1209,14 @@ html[data-style="hub"][data-theme][data-bg="none"] body.app-body::before {
     }
 }
 
-/* контент над отсветом */
+
 html[data-style="hub"][data-theme] main.shell,
 html[data-style="hub"][data-theme] footer.shell {
     position: relative;
     z-index: 1;
 }
 
-/* плёночное зерно поверх всего полотна.
-   Раньше здесь был mix-blend-mode: overlay/multiply — браузер пересмешивал
-   весь экран на каждом кадре скролла. Зерно осталось тем же, но теперь это
-   обычный полупрозрачный слой: дешевле и без «дрожания» фона. */
+
 html[data-style="hub"][data-theme]::after {
     content: "";
     position: fixed;
@@ -1259,7 +1232,7 @@ html[data-style="hub"][data-theme="light"]::after {
     opacity: .035;
 }
 
-/* ---------------------------------------------------- 3. шапка */
+
 
 html[data-style="hub"][data-theme] header {
     background: var(--t-header-bg) !important;
@@ -1277,7 +1250,7 @@ html[data-style="hub"][data-theme="light"] header {
         0 18px 38px -34px rgba(74, 51, 28, .5);
 }
 
-/* НКСЭ — латунный градиент, как в главном меню */
+
 html[data-style="hub"][data-theme] .brand-word,
 html[data-style="hub"][data-theme] .brand-word .accent {
     color: transparent !important;
@@ -1316,7 +1289,7 @@ html[data-style="hub"][data-theme] #last-updated {
     font-weight: 500;
 }
 
-/* -------------------------------------------------- 4. таб-полоса */
+
 
 html[data-style="hub"][data-theme] .days-tabs-sticky {
     background: color-mix(in srgb, var(--t-bg) 74%, transparent);
@@ -1367,16 +1340,13 @@ html[data-style="hub"][data-theme] #days-tabs .day-tab.day-tab-active {
         0 0 0 1px color-mix(in srgb, var(--t-accent) 22%, transparent) !important;
 }
 
-/* Активная вкладка не «тускнеет» после полёта капсулы: по золотому стилю
-   по ней медленно течёт тот же блик, что и у капсулы. */
+
 html[data-anim="gold"][data-motion="on"] #days-tabs .day-tab-active {
     background-size: 200% 100% !important;
     animation: tab-shimmer 7s linear infinite;
 }
 
-/* Светлая тема: широкий металлический градиент под белым текстом давал
-   на светлом конце ~2:1. Сужаем диапазон до тёмной латуни — белая подпись
-   держит AA на всём протяжении заливки. */
+
 html[data-style="hub"][data-theme="light"] #days-tabs .day-tab.day-tab-active {
     background: linear-gradient(
         168deg,
@@ -1385,9 +1355,7 @@ html[data-style="hub"][data-theme="light"] #days-tabs .day-tab.day-tab-active {
     ) !important;
 }
 
-/* Подпись активной вкладки должна держать AA и на очень насыщенных
-   акцентах (красный «Акаши» давал 3.96:1). Заливка чуть притемняется,
-   оттенок и градиент темы остаются. */
+
 html[data-theme] #days-tabs .day-tab.day-tab-active {
     background-color: color-mix(in srgb, var(--t-tab-active-bg, var(--t-accent)) 88%, #000) !important;
 }
@@ -1407,10 +1375,9 @@ html[data-style="hub"][data-theme] #days-tabs .day-tab-active .tab-today-dot {
     box-shadow: none;
 }
 
-/* ------------------------------------------------- 5. карточки дней */
 
-/* Один выбранный день больше не центрируется и не сужается до 47rem:
-   он занимает обычную ячейку сетки, как в остальных темах. */
+
+
 
 html[data-style="hub"][data-theme] .day-card {
     position: relative;
@@ -1435,7 +1402,7 @@ html[data-style="hub"][data-theme] .day-card {
     }
 }
 
-/* прошитая кожаная рамка, как на карточках главного меню */
+
 html[data-style="hub"][data-theme] .day-card::after {
     content: "";
     position: absolute;
@@ -1449,7 +1416,7 @@ html[data-style="hub"][data-theme] .day-card::after {
 
 html[data-style="hub"][data-theme] .day-card:hover::after { opacity: 1; }
 
-/* «сегодня» — карточка дня с тёплым латунным ореолом */
+
 html[data-style="hub"][data-theme] .day-card:has(h3 .animate-pulse) {
     border-color: var(--hub-line-strong) !important;
     background-image:
@@ -1477,7 +1444,7 @@ html[data-style="hub"][data-theme="light"] .day-card:has(h3 .animate-pulse) {
         0 26px 50px -34px rgba(74, 51, 28, .46) !important;
 }
 
-/* заголовок дня: латунная нить вместо серой линии */
+
 html[data-style="hub"][data-theme] .day-head {
     border-bottom-color: transparent !important;
     background-image: linear-gradient(90deg, var(--hub-line-strong), transparent 82%);
@@ -1551,7 +1518,7 @@ html[data-style="hub"][data-theme] .day-icon-btn.is-ok {
     background: color-mix(in srgb, var(--t-success) 14%, transparent) !important;
 }
 
-/* ------------------------------------------------- 6. карточки пар */
+
 
 html[data-style="hub"][data-theme] .lesson-card {
     position: relative;
@@ -1597,7 +1564,7 @@ html[data-style="hub"][data-theme] .stack > .lesson-card:nth-child(6n)   { --hub
     }
 }
 
-/* латунная нить по верхнему краю карточки — «отблеск» материала */
+
 html[data-style="hub"][data-theme] .lesson-card::before {
     content: "";
     position: absolute;
@@ -1748,7 +1715,7 @@ html[data-style="hub"][data-theme] .meta-item.is-room:hover {
     transform: translateY(-1px);
 }
 
-/* ------------------------------------ 7. управление и поиск */
+
 
 html[data-style="hub"][data-theme] .header-select,
 html[data-style="hub"][data-theme] .group-trigger {
@@ -1850,7 +1817,7 @@ html[data-style="hub"][data-theme] .quick-btn.quick-back {
     background: var(--t-accent-soft) !important;
 }
 
-/* «идёт сейчас» — тонкая латунная строка с пульсом */
+
 html[data-style="hub"][data-theme] .now-bar {
     background: var(--hub-glass) !important;
     border: 1px solid var(--hub-line) !important;
@@ -1884,7 +1851,7 @@ html[data-style="hub"][data-theme] .stale-dot {
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--t-warning) 14%, transparent);
 }
 
-/* ------------------------------------------------- 8. выпадашки */
+
 
 html[data-style="hub"][data-theme] .group-panel {
     background: color-mix(in srgb, var(--t-surface) 94%, transparent) !important;
@@ -1939,7 +1906,7 @@ html[data-style="hub"][data-theme] #group-panel .picker-mode.is-active {
 
 html[data-style="hub"][data-theme] .group-opt .opt-count { opacity: .6; color: var(--t-muted); }
 
-/* ---------------------------------------------- 9. состояния */
+
 
 html[data-style="hub"][data-theme] .state-box {
     background: var(--hub-glass-soft) !important;
@@ -1976,7 +1943,7 @@ html[data-style="hub"][data-theme] .search-hit:hover {
 
 html[data-style="hub"][data-theme] .search-hit .muted { color: var(--t-muted); opacity: 1; }
 
-/* -------------------------------------------------- 10. подвал */
+
 
 html[data-style="hub"][data-theme] footer.shell {
     background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--t-bg) 72%, transparent) 70%) !important;
@@ -2001,7 +1968,7 @@ html[data-style="hub"][data-theme] footer button {
 
 html[data-style="hub"][data-theme] footer button:hover { color: var(--t-accent) !important; }
 
-/* -------------------------------------------------- 11. фокус */
+
 
 html[data-style="hub"][data-theme] :focus-visible {
     outline: 2px solid var(--t-accent) !important;
@@ -2010,9 +1977,7 @@ html[data-style="hub"][data-theme] :focus-visible {
 }
 
 
-/* ---- переключатель экосистемы "Меню" ----
-   Стоит после бренда, а не перед ним: первая точка чтения остаётся за НКСЭ.
-   Капсула с подписью — понятно, что делает, и не читается как "назад". */
+
 .menu-pill {
     display: inline-flex;
     align-items: center;
@@ -2049,14 +2014,13 @@ html[data-style="hub"][data-theme] :focus-visible {
 @media (prefers-reduced-motion: reduce) {
     .menu-pill { transition: none; }
 }
-/* На телефоне "Меню" должно остаться в одной строке с брендом, а не уезжать
-   на отдельный ряд: бренд больше не растягивается на всю ширину. */
+
 @media (max-width: 639px) {
     .header-brand { flex: 0 1 auto; }
     .menu-pill { margin-left: auto; }
 }
 
-/* ---- вертикальная панель на ПК: слева или справа ---- */
+
 @media (min-width: 900px) {
     html[data-nav="left"] body.app-body { padding-left: 86px; }
     html[data-nav="right"] body.app-body { padding-right: 86px; }
@@ -2148,6 +2112,6 @@ html[data-style="hub"][data-theme] :focus-visible {
         bottom: 0;
     }
 
-    /* шапка больше не занимает верх — вкладки дней липнут к верху окна */
+    
     html[data-nav] { --header-h: 0px !important; }
 }

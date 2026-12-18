@@ -1,8 +1,3 @@
-/**
- * Собирает app-frontend из полного layout сайта (меню + расписание + чаты +
- * библиотека) и добавляет офлайн-индикатор. Сайт не меняется: копия живёт
- * только внутри приложения.
- */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,8 +18,6 @@ if (!fs.existsSync(path.join(SRC, 'index.html'))) {
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(SRC, OUT, { recursive: true });
 
-// Полный layout берём из firebase-dist, но само расписание — из свежего dist:
-// так в приложении самые последние бандлы, темы и анимации, а не снимок
 // прошлого деплоя.
 if (hasFull) {
     fs.cpSync(DIST, path.join(OUT, 'mypars'), { recursive: true });
@@ -146,11 +139,6 @@ const MESSENGER_CARD = `
         </a>
 `;
 
-/**
- * Вырез камеры. Android-оболочка измеряет его и вызывает
- * window.__nkseApplyCutout(top, left, right, bottom) в dp. Значения живые:
- * при повороте, складывании и смене ориентации они приходят заново.
- */
 const CUTOUT_HEAD = `
 <style id="nkse-cutout-style">
 :root {

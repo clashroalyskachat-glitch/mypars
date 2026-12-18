@@ -1,13 +1,3 @@
-/*
- * pps edge relay — Cloudflare Worker + Durable Object.
- *
- * Purpose: deliver a message to the other participant at the nearest
- * Cloudflare edge instead of waiting for a round trip to the Supabase region.
- * Supabase stays the source of truth: the client still writes the durable row.
- *
- * Security: every WebSocket must carry a valid Supabase JWT (HS256).
- * The JWT secret is stored as a Worker secret, never in this file.
- */
 
 function b64url(value) {
     const pad = value.length % 4 === 0 ? '' : '='.repeat(4 - (value.length % 4));
@@ -18,11 +8,6 @@ function b64url(value) {
     return bytes;
 }
 
-/*
- * Validate the token through Supabase itself instead of storing the JWT
- * secret in the Worker. PostgREST accepts only tokens signed by the project,
- * so a 200/206 from a protected table means the token is genuine.
- */
 async function validateToken(token, env) {
     if (!token || !env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) return null;
 

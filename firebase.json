@@ -27,7 +27,7 @@
       }
     ],
     "predeploy": [
-      "node toolchain_foundry/predeploy.mjs"
+      "node tools/predeploy.mjs"
     ]
   }
 }

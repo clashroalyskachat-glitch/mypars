@@ -1,8 +1,3 @@
-/*
- * Dev smoke test for messenger/dev-server.mjs.
- * Run the dev server first, then:
- *   node messenger/dev-smoke.mjs
- */
 
 const URL = process.env.PPS_WS || 'ws://127.0.0.1:8091/ws';
 

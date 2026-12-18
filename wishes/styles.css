@@ -1,15 +1,6 @@
-/*
- * Доска пожеланий НКСЭ - оформление.
- *
- * Та же семья, что меню и библиотека: тёмная кожа, латунь, тёплый свет.
- * Сама доска - кожаное полотно с прошитой рамкой и латунными винтами,
- * пожелания - бумажные записки на кнопках. Светлая тема - тёплая бумага.
- *
- * Анимируются только transform и opacity: так браузер не пересчитывает
- * раскладку и на телефоне ничего не дёргается.
- */
 
-/* ------------------------------------------------------------------ токены */
+
+
 
 :root {
     color-scheme: dark;
@@ -29,13 +20,13 @@
 
     --danger: #e0796f;
 
-    /* доска */
+    
     --board-1: #35220f;
     --board-2: #25170c;
     --board-3: #1c1107;
     --board-line: #553a23;
 
-    /* записка */
+    
     --slip: #1a140d;
     --slip-2: #241d14;
     --slip-line: #3b3023;
@@ -105,7 +96,7 @@
         0 38px 66px -36px rgb(48 34 20 / .55);
 }
 
-/* ------------------------------------------------------------------ база */
+
 
 *,
 *::before,
@@ -163,7 +154,7 @@ svg { display: block; }
     margin-inline: auto;
 }
 
-/* ------------------------------------------------------------------ фон */
+
 
 .bg {
     position: fixed;
@@ -252,7 +243,7 @@ main,
     z-index: 1;
 }
 
-/* ------------------------------------------------------------------ шапка */
+
 
 .topbar {
     position: sticky;
@@ -387,7 +378,7 @@ main,
 [data-theme="dark"] .icon-sun { display: none; }
 [data-theme="dark"] .icon-moon { display: block; }
 
-/* ------------------------------------------------------------------ герой */
+
 
 .hero {
     padding-top: clamp(2.4rem, 5.5vw, 4.2rem);
@@ -469,7 +460,7 @@ main,
     opacity: .8;
 }
 
-/* ------------------------------------------------------------------ кнопки */
+
 
 .btn {
     display: inline-flex;
@@ -512,12 +503,9 @@ main,
 [data-theme="light"] .btn-solid { color: #fff6ea; }
 [data-theme="light"] .btn-solid:hover { background: color-mix(in srgb, var(--brass) 84%, #000); }
 
-/* ------------------------------------------------------------------ форма */
 
-/*
- * Форма не занимает место, пока её не открыли: главный экран — доска.
- * Кнопка над доской разворачивает панель и прячет её обратно.
- */
+
+
 .composer-section {
     padding-bottom: clamp(1.4rem, 3vw, 2.2rem);
     animation: rise .5s var(--ease) both;
@@ -542,7 +530,7 @@ main,
     box-shadow: var(--shadow-md);
 }
 
-/* прошитая кожаная рамка, как на карточках меню */
+
 .stitch {
     position: absolute;
     inset: 9px;
@@ -712,7 +700,7 @@ main,
     background: color-mix(in srgb, var(--paper) 60%, transparent);
 }
 
-/* ловушка: уводим за экран, человек её не видит и не может заполнить */
+
 .trap {
     position: absolute;
     left: -9999px;
@@ -739,7 +727,7 @@ main,
     max-width: 48ch;
 }
 
-/* ------------------------------------------------------------------ фильтры */
+
 
 .board-tools {
     display: flex;
@@ -764,7 +752,7 @@ main,
     flex-wrap: wrap;
 }
 
-/* кнопка «Добавить пожелание»: форма спрятана, пока её не открыли */
+
 .add-btn {
     min-height: 36px;
     padding: 0 17px;
@@ -849,7 +837,7 @@ main,
     color: var(--ink);
 }
 
-/* ------------------------------------------------------------------ доска */
+
 
 .board-section { padding-bottom: clamp(2.4rem, 5vw, 4rem); }
 
@@ -876,7 +864,7 @@ main,
         0 36px 70px -44px rgb(48 34 20 / .55);
 }
 
-/* шов по краю полотна */
+
 .board::before {
     content: "";
     position: absolute;
@@ -887,7 +875,7 @@ main,
     pointer-events: none;
 }
 
-/* зерно кожи поверх полотна */
+
 .board::after {
     content: "";
     position: absolute;
@@ -905,7 +893,7 @@ main,
     opacity: .16;
 }
 
-/* латунные винты по углам, ровно на шве */
+
 .rivet {
     position: absolute;
     z-index: 3;
@@ -942,7 +930,7 @@ main,
         inset 0 -1px 2px rgb(0 0 0 / .2);
 }
 
-/* ------------------------------------------------------------------ записки */
+
 
 .notes {
     position: relative;
@@ -968,7 +956,7 @@ main,
     animation-delay: var(--delay, 0ms);
 }
 
-/* кнопка, которой записка приколота */
+
 .note::before {
     content: "";
     position: absolute;
@@ -1040,7 +1028,7 @@ main,
     font-variant-numeric: tabular-nums;
 }
 
-/* Ответ колледжа на пожелание: отдельная плашка под текстом. */
+
 .note-reply {
     position: relative;
     z-index: 1;
@@ -1145,7 +1133,7 @@ main,
     50% { transform: scale(1.35); }
 }
 
-/* цвета кнопок по типу пожелания */
+
 .note[data-kind="idea"],
 .kind[data-kind="idea"],
 .filter[data-kind="idea"] { --pin: #c99a63; }
@@ -1179,7 +1167,7 @@ main,
 [data-theme="light"] .kind[data-kind="question"],
 [data-theme="light"] .filter[data-kind="question"] { --pin: #a5595c; }
 
-/* ------------------------------------------------------------------ загрузка */
+
 
 .board-loading {
     position: relative;
@@ -1208,7 +1196,7 @@ main,
     to { background-position: -60% 0; }
 }
 
-/* ------------------------------------------------------------------ пусто */
+
 
 .board-empty {
     position: relative;
@@ -1249,7 +1237,7 @@ main,
 
 .board-empty .btn { margin-top: 12px; }
 
-/* ------------------------------------------------------------------ подвал */
+
 
 .footer {
     padding: 26px 0 34px;
@@ -1281,7 +1269,7 @@ main,
 
 .footer-links a:hover { color: var(--brass); }
 
-/* ------------------------------------------------------------------ аккаунт */
+
 
 .topbar-right {
     display: flex;
@@ -1342,7 +1330,7 @@ main,
 
 .auth-exit:active { transform: scale(.93); }
 
-/* ------------------------------------------------------------ диалог входа */
+
 
 .auth-dialog {
     width: min(430px, calc(100vw - 2rem));
@@ -1486,7 +1474,7 @@ main,
     text-align: center;
 }
 
-/* ------------------------------------------------------------------ тост */
+
 
 .toast {
     position: fixed;
@@ -1517,7 +1505,7 @@ main,
 
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
-/* ------------------------------------------------------------------ появление */
+
 
 .hero > *,
 .board-tools,
@@ -1537,7 +1525,7 @@ main,
     to { opacity: 1; transform: none; }
 }
 
-/* ------------------------------------------------------------------ адаптив */
+
 
 @media (max-width: 900px) {
     .notes { columns: 2; }
@@ -1608,7 +1596,7 @@ main,
     .filter { font-size: .74rem; padding: 0 10px; }
 }
 
-/* ------------------------------------------------------------------ меньше движения */
+
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -1630,8 +1618,8 @@ main,
     .note:hover { transition: border-color .3s var(--ease), box-shadow .3s var(--ease); }
 }
 
-/* Ответ анонимным «аудиторам» на LLM — короткая записка над доской */
-.audit-reply {
+
+.memo {
     display: flex;
     align-items: flex-start;
     gap: 12px;
@@ -1646,16 +1634,16 @@ main,
     font-size: 13px;
     line-height: 1.5;
 }
-.audit-reply p { margin: 0; color: var(--muted); }
-.audit-reply strong { color: var(--brass-soft); }
-.audit-reply code {
+.memo p { margin: 0; color: var(--muted); }
+.memo strong { color: var(--brass-soft); }
+.memo code {
     padding: 1px 5px;
     border-radius: 5px;
     background: var(--card-2);
     color: var(--brass-soft);
     font: 12px ui-monospace, SFMono-Regular, Consolas, monospace;
 }
-.audit-reply-mark {
+.memo-mark {
     flex: none;
     display: grid;
     place-items: center;
@@ -1667,4 +1655,4 @@ main,
     font-weight: 800;
     font-size: 14px;
 }
-[data-theme="light"] .audit-reply { background: var(--slip-2); }
+[data-theme="light"] .memo { background: var(--slip-2); }
