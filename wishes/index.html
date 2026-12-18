@@ -193,10 +193,18 @@
     </section>
 
     <section class="wrap board-section">
-        <aside class="audit-reply" role="note" aria-label="Ответ анонимным аудиторам">
+        <aside class="audit-reply" role="note" aria-label="Записка" data-until="2026-12-26T18:32:30Z">
             <span class="audit-reply-mark" aria-hidden="true">!</span>
-            <p><strong>Аудит не засчитан.</strong> <code>alert(1)</code> — это просто текст, GitHub и так публичный, а лайки ты накрутил себе сам. Приходи с чем-то сложнее, вайбкодер с анлокнутой LLM.</p>
+            <p><code>alert(1)</code> — это просто текст, GitHub и так публичный, а лайки ты накрутил себе сам. Приходи с чем-то сложнее, вайбкодер с анлокнутой LLM.</p>
         </aside>
+        <script>
+            (function () {
+                var n = document.querySelector('.audit-reply');
+                if (!n) return;
+                var until = Date.parse(n.getAttribute('data-until') || '');
+                if (until && Date.now() >= until) n.remove();
+            })();
+        </script>
 
         <div class="board">
             <span class="rivet rivet-tl" aria-hidden="true"></span>
