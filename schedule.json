@@ -64,7 +64,7 @@
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "Математика",
+        "subject": "Инф-ка",
         "teacher": "Красноперова В И",
         "room": "А404",
         "substituted": true
@@ -11527,9 +11527,9 @@
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Обществоз-е",
-        "teacher": "Трикоз Е В",
-        "room": "А402",
+        "subject": "Инф-ка",
+        "teacher": "Красноперова В И",
+        "room": "А404",
         "substituted": true
       },
       {
