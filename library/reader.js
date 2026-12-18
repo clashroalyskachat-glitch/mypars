@@ -703,6 +703,39 @@ function layoutBook(session) {
 
 /* ------------------------------------------------------------------ показ */
 
+/* Заранее загружает и декодирует картинку, хранит ссылку в session.preloaded
+ * (LRU до 24 картинок), чтобы смена src на странице была мгновенной и без
+ * подвисаний на декодировании AVIF. */
+function preloadImage(session, url) {
+    const hit = session.preloaded.get(url);
+    if (hit) {
+        session.preloaded.delete(url);
+        session.preloaded.set(url, hit);
+        return hit.promise;
+    }
+    const img = new Image();
+    img.decoding = 'async';
+    const promise = new Promise((resolve, reject) => {
+        let done = false;
+        const ok = () => { if (!done) { done = true; resolve(img); } };
+        const bad = () => { if (!done) { done = true; reject(new Error('страница не загрузилась')); } };
+        img.onload = ok;
+        img.onerror = bad;
+        img.src = url;
+        if (img.decode) {
+            img.decode().then(ok, () => { if (img.complete && img.naturalWidth) ok(); });
+        }
+        setTimeout(() => { if (!done && img.complete && img.naturalWidth) ok(); }, 4000);
+    });
+    /* не оставляем необработанный reject, если картинку никто не ждёт */
+    promise.catch(() => {});
+    session.preloaded.set(url, { img, promise });
+    if (session.preloaded.size > 24) {
+        session.preloaded.delete(session.preloaded.keys().next().value);
+    }
+    return promise;
+}
+
 function setLeaf(session, side, pageNo, seq, jobs) {
     const leaf = side === 'left' ? ui.leafLeft : ui.leafRight;
     const img = side === 'left' ? ui.imgLeft : ui.imgRight;
@@ -717,25 +750,22 @@ function setLeaf(session, side, pageNo, seq, jobs) {
     leaf.hidden = false;
     const hadError = leaf.classList.contains('is-error');
     leaf.classList.remove('is-error');
-    const same = !hadError && img.dataset.page === String(pageNo) && img.getAttribute('src');
-    if (!same) {
-        leaf.classList.add('is-loading');
-        img.dataset.page = String(pageNo);
-        img.removeAttribute('src');
-    }
+    /* Старая страница остаётся на экране, пока новая не декодирована:
+       скелетон только если показывать пока нечего. */
+    if (!img.getAttribute('src') || hadError) leaf.classList.add('is-loading');
 
     const job = getPageUrl(session, pageNo)
         .then((url) => {
             if (session.closed || seq !== session.seq) return null;
-            return waitImage(leaf, img, url, pageNo).then((ok) => {
-                /* AVIF не открылся (старый браузер/битый файл) — переключаемся
-                 * на запасной WebP и перерисовываем разворот. */
-                if (!ok && !session.closed && session.staticObj && session.staticObj.fallback &&
-                    session.staticObj.ext !== session.staticObj.fallback && !session.fallbackRetry) {
-                    session.fallbackRetry = true;
-                    session.staticObj.ext = session.staticObj.fallback;
-                    showView(session, session.index, 0);
+            return preloadImage(session, url).then(() => {
+                if (session.closed || seq !== session.seq) return false;
+                leaf.classList.remove('is-loading', 'is-error');
+                if (img.dataset.page !== String(pageNo) || img.src !== url) {
+                    img.src = url;
+                    img.alt = 'Страница ' + pageNo;
+                    img.dataset.page = String(pageNo);
                 }
+                return true;
             });
         })
         .catch((err) => {
@@ -744,46 +774,42 @@ function setLeaf(session, side, pageNo, seq, jobs) {
             leaf.classList.remove('is-loading');
             leaf.classList.add('is-error');
             if (!session.shownOnce) fail(session, err);
+            /* AVIF не открылся (старый браузер/битый файл) — переключаемся
+             * на запасной WebP и перерисовываем разворот. */
+            if (session.staticObj && session.staticObj.fallback &&
+                session.staticObj.ext !== session.staticObj.fallback && !session.fallbackRetry) {
+                session.fallbackRetry = true;
+                session.staticObj.ext = session.staticObj.fallback;
+                session.preloaded.clear();
+                showView(session, session.index, 0);
+            }
         });
 
     jobs.push(job);
 }
 
-function waitImage(leaf, img, url, pageNo) {
-    return new Promise((resolve) => {
-        let settled = false;
-        const finish = (ok) => {
-            if (settled) return;
-            settled = true;
-            leaf.classList.remove('is-loading');
-            resolve(ok);
-        };
-        img.onload = () => finish(true);
-        img.onerror = () => {
-            leaf.classList.remove('is-loading');
-            leaf.classList.add('is-error');
-            finish(false);
-        };
-        img.alt = 'Страница ' + pageNo;
-        img.src = url;
-        if (img.decode) img.decode().then(() => finish(true), () => {});
-        setTimeout(() => finish(true), 4000);
-    });
-}
-
+/* Плавный переворот на Web Animations API: только opacity и translate3d —
+   композитору, без 3D-перспективы, пересчёта теней и принудительных reflow. */
 function pulseTurn(session, dir) {
     if (!ui || !dir) return;
-    const cls = dir > 0 ? 'turn-next' : 'turn-prev';
-    ui.book.classList.remove('turn-next', 'turn-prev');
-    /* перезапуск CSS-анимации */
-    void ui.book.offsetWidth;
-    ui.book.classList.add(cls);
-    const done = () => {
-        ui.book.classList.remove(cls);
-        ui.book.removeEventListener('animationend', done);
-    };
-    ui.book.addEventListener('animationend', done);
-    setTimeout(done, 500);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const book = ui.book;
+    if (typeof book.animate !== 'function') return;
+    try {
+        if (book.getAnimations) {
+            for (const a of book.getAnimations()) {
+                try { a.cancel(); } catch (e) {}
+            }
+        }
+        const from = dir > 0 ? 'translate3d(2.2%, 0, 0)' : 'translate3d(-2.2%, 0, 0)';
+        book.animate(
+            [
+                { opacity: 0.45, transform: from },
+                { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+            ],
+            { duration: 210, easing: 'cubic-bezier(.22,.61,.36,1)' }
+        );
+    } catch (e) { /* очень старый браузер — просто без анимации */ }
 }
 
 function showView(session, idx, dir) {
@@ -885,15 +911,12 @@ async function prefetchAround(session) {
     if (!next) return;
 
     if (session.staticObj) {
-        /* Готовые AVIF/WebP: браузер и SW кэшируют их сами. Просим заранее
-         * следующий разворот, а через секунду — и после него. */
+        /* Готовые AVIF/WebP: декодируем в Image и держим ссылку в кэше,
+         * чтобы при перелистывании картинка уже была готова к показу. */
         const loadView = (v) => {
             if (!v) return;
             for (const p of [v.left, v.right]) {
-                if (p) {
-                    const im = new Image();
-                    im.src = staticPageUrl(session, p);
-                }
+                if (p) preloadImage(session, staticPageUrl(session, p)).catch(() => {});
             }
         };
         loadView(next);
@@ -1168,6 +1191,7 @@ function createSession(book) {
         prefetchTimer: null,
         prefetch2Timer: null,
         fallbackRetry: false,
+        preloaded: new Map(),
         abortController: null
     };
 }
@@ -1366,6 +1390,7 @@ export function close() {
             try { URL.revokeObjectURL(entry.url); } catch (e) {}
         }
         session.images.clear();
+        if (session.preloaded) session.preloaded.clear();
     }
     if (ui) {
         ui.rd.hidden = true;
@@ -1376,7 +1401,9 @@ export function close() {
         ui.imgRight.removeAttribute('src');
         delete ui.imgLeft.dataset.page;
         delete ui.imgRight.dataset.page;
-        ui.book.classList.remove('turn-next', 'turn-prev');
+        if (ui.book.getAnimations) {
+            for (const a of ui.book.getAnimations()) { try { a.cancel(); } catch (e) {} }
+        }
     }
 }
 
