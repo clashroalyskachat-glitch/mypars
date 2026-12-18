@@ -1593,7 +1593,17 @@ function loadImageEl(url, cors) {
 /* Страница готовой книги (WebP) → JPEG через canvas: для сборки вырезанного PDF.
  * CORS с GitHub Pages (*) позволяет читать canvas без «порчи». */
 async function staticPageToJpeg(session, pageNo) {
-    const img = await loadImageEl(staticPageUrl(session, pageNo), true);
+    const url = staticPageUrl(session, pageNo);
+    let img;
+    try {
+        img = await loadImageEl(url, true);
+    } catch (e) {
+        /* Если в старом кэше Service Worker лежит opaque-ответ (картинка
+         * грузилась обычным <img> без CORS), CORS-запрос к тому же URL
+         * упрётся в него. Пробуем уникальный URL — гарантированно мимо кэша. */
+        const sep = url.indexOf('?') === -1 ? '?' : '&';
+        img = await loadImageEl(url + sep + 'cb=' + Date.now(), true);
+    }
     const nw = img.naturalWidth || 1191;
     const nh = img.naturalHeight || 1592;
     const k = Math.min(1, CUT_LONG / Math.max(nw, nh));

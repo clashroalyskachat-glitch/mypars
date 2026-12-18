@@ -14,7 +14,7 @@
  *   - картинки страниц книг - cache-first, index.json - network-first.
  */
 
-var VERSION = 'library-v22';
+var VERSION = 'library-v23';
 
 /* Имя НЕ начинается с 'library-': activate удаляет только старые оболочки. */
 var BOOKS_CACHE = 'books-pages-v2';
@@ -23,10 +23,10 @@ var BOOKS_CACHE = 'books-pages-v2';
 var SHELL = [
     './',
     './index.html',
-    './styles.css?v=13',
-    './app.js?v=13',
-    './reader.js?v=13',
-    './books.js?v=13',
+    './styles.css?v=14',
+    './app.js?v=14',
+    './reader.js?v=14',
+    './books.js?v=14',
     './icon.svg',
     './icon-180.png',
     './icon-192.png',
@@ -78,9 +78,20 @@ function put(cacheName, request, response) {
 }
 
 /* Сначала кэш: для ?v=-файлов он всегда актуален, пока не сменилась версия. */
-function cacheFirst(request, cacheName) {
+function cacheFirst(request, cacheName, allowOpaque) {
     return caches.match(request).then(function (cached) {
-        if (cached) return cached;
+        if (cached) {
+            /* Opaque-ответ (картинка грузилась как <img> без CORS) нельзя
+             * вернуть на CORS-запрос (вырезание страниц через canvas) —
+             * браузер посчитает его сетевым сбоем. Идём в сеть. */
+            if (request.mode === 'cors' && cached.type === 'opaque') {
+                return fetch(request).then(function (response) {
+                    if (isCacheable(response)) put(cacheName, request, response);
+                    return response;
+                });
+            }
+            return cached;
+        }
         return fetch(request).then(function (response) {
             if (isCacheable(response)) put(cacheName, request, response);
             return response;
