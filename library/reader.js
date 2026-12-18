@@ -20,7 +20,7 @@ const DRIVE_URL = (id) => {
      * шлёт Sec-Fetch-Site: cross-site, Google такие запросы режет. Поэтому
      * файл идёт через свой Cloudflare-воркер (toolchain_foundry/drive-proxy):
      * он ходит к Drive серверной стороной и возвращает CORS-заголовки. */
-    return 'https://nkse-drive-proxy.legendaveka777.workers.dev/?id=' + encodeURIComponent(id);
+    return 'https://nkse-drive-proxy.legendaveka777.workers.dev/?v=1&id=' + encodeURIComponent(id);
 };
 
 const CHUNK = 524288;               /* размер куска Range-запроса: 512 КБ — на один
@@ -169,9 +169,20 @@ function fetchChunk(session, url, begin, end) {
     return job;
 }
 
-/* Заранее тянем в параллель кусок в начале и хвост файла (оглавление PDF
- * лежит в конце): pdf.js всё равно попросит их первыми, а так они едут
- * одновременно, а не друг за другом. Лишние ~1 МБ на большую книгу. */
+function pumpSeq(session, url, length) {
+    const total = Math.ceil(length / CHUNK);
+    const maxIdx = total - 2;          /* последний — хвост, он уже тянется отдельно */
+    while (session.seqPrefetch <= session.seqTarget && session.seqPrefetch <= maxIdx) {
+        const idx = session.seqPrefetch++;
+        const begin = idx * CHUNK;
+        const end = Math.min(begin + CHUNK, length);
+        fetchChunk(session, url, begin, end).catch(() => {});
+    }
+}
+
+/* Заранее тянем в параллель начало, первые два куска и хвост файла
+ * (оглавление PDF лежит в конце). Дальше читалка сама держит впереди ещё
+ * два куска — см. requestDataRange. Так листание не ждёт сеть. */
 function warmChunks(session, url, length) {
     const ranges = [];
     const tailStart = Math.floor(Math.max(0, length - 1) / CHUNK) * CHUNK;
@@ -184,6 +195,9 @@ function warmChunks(session, url, length) {
         if (e <= b) continue;
         fetchChunk(session, url, b, e).catch(() => {});
     }
+    session.seqPrefetch = 1;
+    session.seqTarget = Math.min(2, Math.max(0, Math.ceil(length / CHUNK) - 2));
+    pumpSeq(session, url, length);
 }
 
 function makeTransport(session, url, length) {
@@ -206,6 +220,21 @@ function makeTransport(session, url, length) {
         requestDataRange(begin, end) {
             if (this.aborted) return;
             end = Math.min(end, length);
+
+            /* Читатель пошёл по страницам подряд — держим впереди ещё два
+             * куска (≈8–12 страниц), они качаются параллельно. */
+            const seqMax = Math.ceil(length / CHUNK) - 2;
+            if (seqMax >= 1) {
+                const c = Math.floor(begin / CHUNK);
+                if (c >= session.seqTarget - 1 && c <= session.seqTarget + 1 && c <= seqMax) {
+                    const nextTarget = Math.min(seqMax, Math.max(session.seqTarget, c + 2));
+                    if (nextTarget > session.seqTarget) {
+                        session.seqTarget = nextTarget;
+                        pumpSeq(session, url, length);
+                    }
+                }
+            }
+
             const cached = session.chunkCache.get(begin + '-' + end);
             if (cached) {
                 Promise.resolve().then(() => {
@@ -981,6 +1010,8 @@ function createSession(book) {
         pending: new Map(),
         chunkCache: new Map(),
         chunkInflight: new Map(),
+        seqPrefetch: 1,
+        seqTarget: 0,
         renderChain: Promise.resolve(),
         prefetchTimer: null,
         abortController: null

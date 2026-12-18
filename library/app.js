@@ -785,7 +785,7 @@
     var readerModule = null;
     function loadReaderModule() {
         if (!readerModule) {
-            readerModule = import('./reader.js?v=3').catch(function (err) {
+            readerModule = import('./reader.js?v=4').catch(function (err) {
                 readerModule = null;
                 throw err;
             });

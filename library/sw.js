@@ -10,16 +10,16 @@
  * из-за этого исправления читалки не доезжали до пользователей.
  */
 
-var VERSION = 'library-v11';
+var VERSION = 'library-v12';
 
 /* Версии ?v= должны совпадать с index.html и import в app.js. */
 var SHELL = [
     './',
     './index.html',
-    './styles.css?v=3',
-    './app.js?v=3',
-    './reader.js?v=3',
-    './books.js?v=3',
+    './styles.css?v=4',
+    './app.js?v=4',
+    './reader.js?v=4',
+    './books.js?v=4',
     './icon.svg',
     './icon-180.png',
     './icon-192.png',
