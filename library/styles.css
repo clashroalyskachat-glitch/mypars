@@ -1506,6 +1506,55 @@ main,
     100% { background-position: -90% 0; }
 }
 
+/* Переворачиваемый лист (книжный переход): 2D-складка вокруг корешка,
+   один слой, две стороны, только композиторные transform/opacity. */
+.rd-flip {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+}
+.rd-flip[hidden] { display: none; }
+
+.rd-flip-leaf {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-origin: left center;
+    will-change: transform, opacity;
+}
+
+.rd-flip-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #fff;
+}
+.rd-flip-face[hidden] { display: none; }
+.rd-flip-face img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #fff;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+.rd-flip-face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to right, rgb(0 0 0 / .15), rgb(0 0 0 / .03) 7%, transparent 16%);
+}
+.rd-flip-back::after {
+    background: linear-gradient(to left, rgb(0 0 0 / .15), rgb(0 0 0 / .03) 7%, transparent 16%);
+}
+
 /* Страница не загрузилась — клик по ней повторяет попытку */
 .rd-leaf.is-error::before {
     content: "↻";
@@ -1567,14 +1616,41 @@ main,
 .rd-nav:focus-visible { outline: 2px solid #c99a63; outline-offset: 1px; }
 .rd-nav:disabled { opacity: .35; cursor: default; }
 
-.rd-count {
-    min-width: 88px;
+.rd-pager {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 0 2px;
+}
+
+.rd-page {
+    width: calc(3ch + 16px);
+    height: 30px;
     padding: 0 4px;
-    text-align: center;
-    font-size: .82rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: .84rem;
     font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    transition: border-color 180ms ease, background-color 180ms ease;
+}
+.rd-page:hover { border-color: rgb(201 154 99 / .28); }
+.rd-page:focus {
+    border-color: #c99a63;
+    background: rgb(201 154 99 / .12);
+}
+
+.rd-count {
+    font-size: .8rem;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    opacity: .7;
 }
 
 .rd-sep {
@@ -1699,7 +1775,8 @@ main,
 /* На телефоне панель компактнее */
 @media (max-width: 640px) {
     .rd-bar { bottom: 8px; gap: 2px; padding: 4px 6px; }
-    .rd-count { min-width: 72px; font-size: .78rem; }
+    .rd-count { font-size: .74rem; }
+    .rd-page { width: calc(3ch + 12px); font-size: .8rem; height: 28px; }
     .rd-tool { padding: 0 9px; font-size: .76rem; }
     .rd-nav { width: 32px; height: 32px; }
     .rd-sep { margin: 0 2px; }

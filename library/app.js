@@ -824,7 +824,7 @@
     var readerModule = null;
     function loadReaderModule() {
         if (!readerModule) {
-            readerModule = import('./reader.js?v=9').catch(function (err) {
+            readerModule = import('./reader.js?v=10').catch(function (err) {
                 readerModule = null;
                 throw err;
             });
@@ -1274,7 +1274,7 @@
 
         if (event.key === 'Tab' && !el.reader.hidden) {
             var focusables = Array.prototype.filter.call(
-                el.readerPanel.querySelectorAll('a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'),
+                el.readerPanel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'),
                 function (node) {
                     return node.offsetParent !== null || node.tagName === 'IFRAME';
                 }

@@ -524,9 +524,14 @@ function ensureUi() {
         leafRight: $('rd-leaf-right'),
         imgLeft: $('rd-img-left'),
         imgRight: $('rd-img-right'),
+        flip: $('rd-flip'),
+        flipLeaf: $('rd-flip-leaf'),
+        flipFrontImg: $('rd-flip-front-img'),
+        flipBackImg: $('rd-flip-back-img'),
         prev: $('rd-prev'),
         next: $('rd-next'),
         count: $('rd-count'),
+        pageInput: $('rd-page'),
         spreadBtn: $('rd-spread'),
         cutBtn: $('rd-cut-btn'),
         cut: $('rd-cut'),
@@ -543,6 +548,30 @@ function ensureUi() {
     ui.prev.addEventListener('click', (e) => { e.stopPropagation(); turn(-1); });
     ui.next.addEventListener('click', (e) => { e.stopPropagation(); turn(1); });
     ui.spreadBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleSpread(); });
+
+    /* Поле «страница» внизу: набрал номер → Enter/ушёл с поля — переход. */
+    if (ui.pageInput) {
+        ui.pageInput.addEventListener('focus', () => {
+            try { ui.pageInput.select(); } catch (e) {}
+        });
+        ui.pageInput.addEventListener('input', () => {
+            const clean = ui.pageInput.value.replace(/[^\d]/g, '').slice(0, 4);
+            if (clean !== ui.pageInput.value) ui.pageInput.value = clean;
+        });
+        ui.pageInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                jumpToPageInput();
+                try { ui.pageInput.blur(); } catch (err) {}
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                e.stopPropagation();
+                if (current) updateCounter(current);
+                try { ui.pageInput.blur(); } catch (err) {}
+            }
+        });
+        ui.pageInput.addEventListener('blur', () => { jumpToPageInput(); });
+    }
 
     ui.leafLeft.addEventListener('click', (e) => { if (ui.leafLeft.classList.contains('is-error')) { e.stopPropagation(); retryView(); } });
     ui.leafRight.addEventListener('click', (e) => { if (ui.leafRight.classList.contains('is-error')) { e.stopPropagation(); retryView(); } });
@@ -647,13 +676,33 @@ function updateCounter(session) {
     if (!view) return;
     const total = session.numPages || 0;
     const pages = [view.left, view.right].filter(Boolean);
-    const label = pages.length > 1 ? pages[0] + '–' + pages[1] : String(pages[0] || 1);
-    ui.count.textContent = label + ' / ' + total;
+    if (ui.pageInput) {
+        const value = String(pages[0] || 1);
+        if (document.activeElement !== ui.pageInput || ui.pageInput.value !== value) {
+            ui.pageInput.value = value;
+            ui.pageInput.maxLength = String(total || 1).length + 1;
+            ui.pageInput.disabled = !total;
+        }
+    }
+    ui.count.textContent = '/ ' + total;
     ui.prev.disabled = session.index <= 0;
     ui.next.disabled = session.index >= session.views.length - 1;
     const spread = session.mode === 'spread';
     ui.spreadBtn.textContent = spread ? 'Одна страница' : 'Разворот';
     ui.spreadBtn.setAttribute('aria-pressed', spread ? 'true' : 'false');
+}
+
+function jumpToPageInput() {
+    const session = current;
+    if (!session || session.closed || !session.numPages || !ui.pageInput) return;
+    let n = parseInt(String(ui.pageInput.value).replace(/[^\d]/g, ''), 10);
+    if (!isFinite(n)) { updateCounter(session); return; }
+    n = Math.max(1, Math.min(session.numPages, n));
+    const idx = findViewIndex(session.views, n);
+    if (idx === session.index) { updateCounter(session); return; }
+    const dir = idx > session.index ? 1 : -1;
+    finishFlipNow(session);
+    showView(session, idx, dir);
 }
 
 function showLoading(session, text, note) {
@@ -788,8 +837,8 @@ function setLeaf(session, side, pageNo, seq, jobs) {
     jobs.push(job);
 }
 
-/* Плавный переворот на Web Animations API: только opacity и translate3d —
-   композитору, без 3D-перспективы, пересчёта теней и принудительных reflow. */
+/* Плавный переворот для одиночной страницы/краевых разворотов на Web
+   Animations API: opacity и translate3d, мягкая кривая сайта. */
 function pulseTurn(session, dir) {
     if (!ui || !dir) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -801,28 +850,171 @@ function pulseTurn(session, dir) {
                 try { a.cancel(); } catch (e) {}
             }
         }
-        const from = dir > 0 ? 'translate3d(2.2%, 0, 0)' : 'translate3d(-2.2%, 0, 0)';
+        const single = session.mode !== 'spread';
+        const from = dir > 0
+            ? (single ? 'translate3d(7%, 0, 0)' : 'translate3d(2.4%, 0, 0)')
+            : (single ? 'translate3d(-7%, 0, 0)' : 'translate3d(-2.4%, 0, 0)');
         book.animate(
             [
-                { opacity: 0.45, transform: from },
+                { opacity: 0.35, transform: from },
                 { opacity: 1, transform: 'translate3d(0, 0, 0)' }
             ],
-            { duration: 210, easing: 'cubic-bezier(.22,.61,.36,1)' }
+            { duration: single ? 360 : 300, easing: 'cubic-bezier(.33, .05, .2, 1)' }
         );
     } catch (e) { /* очень старый браузер — просто без анимации */ }
 }
 
+/* Может ли текущий переход быть настоящим книжным переворотом (два полных
+   разворота со страницами слева и справа). */
+function canFlip(session, prevView, nextView, dir) {
+    if (!session.staticObj || !dir) return false;
+    if (!ui || !ui.flip || !ui.flipLeaf || typeof ui.flipLeaf.animate !== 'function') return false;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    if (!prevView || !nextView) return false;
+    return !!(prevView.left && prevView.right && nextView.left && nextView.right);
+}
+
+function setLeafImage(img, url, pageNo) {
+    if (img.src !== url) img.src = url;
+    img.dataset.page = String(pageNo);
+    img.alt = 'Страница ' + pageNo;
+}
+
+function finishFlipNow(session) {
+    const fl = session && session.flip;
+    if (!fl) return;
+    session.flip = null;
+    try { if (fl.anim) fl.anim.cancel(); } catch (e) {}
+    try { fl.finalize(); } catch (e) {}
+    if (ui && ui.flipLeaf && ui.flipLeaf.getAnimations) {
+        for (const a of ui.flipLeaf.getAnimations()) { try { a.cancel(); } catch (e) {} }
+    }
+    if (ui && ui.flip) ui.flip.hidden = true;
+}
+
+/*
+ * Настоящий переворот листа (spread). Под листом лежит уже новый разворот:
+ * «внешняя» его страница показана сразу, а внутренняя нарисована на обороте
+ * переворачиваемого листа. После анимации лист убирается, и под ним уже
+ * ровно то, что должно остаться.
+ */
+async function flipSpread(session, prevView, nextView, seq, dir) {
+    const fwd = dir > 0;
+    const frontPage = fwd ? prevView.right : prevView.left;
+    const backPage = fwd ? nextView.left : nextView.right;
+    const underPage = fwd ? nextView.right : nextView.left;
+
+    let urls;
+    try {
+        urls = await Promise.all([
+            getPageUrl(session, frontPage),
+            getPageUrl(session, backPage),
+            getPageUrl(session, underPage)
+        ]);
+        if (session.closed || seq !== session.seq) return;
+        await Promise.all(urls.map((u) => preloadImage(session, u)));
+    } catch (err) {
+        if (session.closed || seq !== session.seq) return;
+        /* не смогли подготовить переворот — показываем разворот обычным путём */
+        showView(session, session.index, 0);
+        return;
+    }
+    if (session.closed || seq !== session.seq) return;
+    const [frontUrl, backUrl, underUrl] = urls;
+
+    if (fwd) setLeafImage(ui.imgRight, underUrl, underPage);
+    else setLeafImage(ui.imgLeft, underUrl, underPage);
+
+    const showFace = (front) => {
+        ui.flipFrontImg.parentNode.hidden = !front;
+        ui.flipBackImg.parentNode.hidden = front;
+    };
+    ui.flipFrontImg.src = frontUrl;
+    ui.flipBackImg.src = backUrl;
+    ui.flip.hidden = false;
+
+    let done = false;
+    const finalize = () => {
+        if (done) return;
+        done = true;
+        if (fwd) setLeafImage(ui.imgLeft, backUrl, backPage);
+        else setLeafImage(ui.imgRight, backUrl, backPage);
+        ui.flip.hidden = true;
+    };
+    const record = { finalize, anim: null };
+    session.flip = record;
+
+    /* Две фазы 2D-складки вокруг корешка: страница «закрывается» к центру
+     * (scaleX 1→0), затем её оборот «раскрывается» уже на другой половине
+     * (scaleX 0→1) с мягким замедлением. Только transform/opacity — быстро
+     * даже на слабых телефонах. */
+    let anim = null;
+    try {
+        showFace(true);
+        ui.flip.style.left = fwd ? '50%' : '0';
+        ui.flipLeaf.style.transformOrigin = fwd ? 'left center' : 'right center';
+        anim = ui.flipLeaf.animate(
+            [
+                { transform: 'scaleX(1)', opacity: 1 },
+                { transform: 'scaleX(0)', opacity: 0.9 }
+            ],
+            { duration: 190, easing: 'cubic-bezier(.42, 0, .58, 1)', fill: 'forwards' }
+        );
+        record.anim = anim;
+        await anim.finished;
+    } catch (e) { /* отменили */ }
+
+    if (session.flip !== record) {
+        finalize();
+        return;
+    }
+    try {
+        showFace(false);
+        ui.flip.style.left = fwd ? '0' : '50%';
+        ui.flipLeaf.style.transformOrigin = fwd ? 'right center' : 'left center';
+        const anim2 = ui.flipLeaf.animate(
+            [
+                { transform: 'scaleX(0)', opacity: 0.9 },
+                { transform: 'scaleX(1)', opacity: 1 }
+            ],
+            { duration: 250, easing: 'cubic-bezier(.22, .61, .36, 1)', fill: 'forwards' }
+        );
+        record.anim = anim2;
+        await anim2.finished;
+    } catch (e) { /* отменили */ }
+
+    if (session.flip === record) {
+        session.flip = null;
+        finalize();
+        try { if (record.anim) record.anim.cancel(); } catch (e) {}
+    } else {
+        finalize();
+    }
+}
+
 function showView(session, idx, dir) {
     if (!session.views.length) return Promise.resolve();
+    const prevIndex = session.index;
+    const prevView = session.views[prevIndex];
     const seq = ++session.seq;
     idx = Math.max(0, Math.min(session.views.length - 1, idx));
-    session.index = idx;
     const view = session.views[idx];
     if (!view) return Promise.resolve();
+
+    if (session.flip) finishFlipNow(session);
+    session.index = idx;
 
     saveProgress(session, firstPageOf(view));
     updateCounter(session);
     layoutBook(session);
+
+    if (prevIndex !== idx && canFlip(session, prevView, view, dir)) {
+        return flipSpread(session, prevView, view, seq, dir).then(() => {
+            if (session.closed || seq !== session.seq) return;
+            if (!session.shownOnce) revealReader(session);
+            schedulePrefetch(session);
+        });
+    }
 
     const jobs = [];
     setLeaf(session, 'left', view.left, seq, jobs);
@@ -1192,6 +1384,7 @@ function createSession(book) {
         prefetch2Timer: null,
         fallbackRetry: false,
         preloaded: new Map(),
+        flip: null,
         abortController: null
     };
 }
@@ -1381,6 +1574,7 @@ export function close() {
     current = null;
     if (session) {
         session.closed = true;
+        try { finishFlipNow(session); } catch (e) {}
         clearTimeout(session.prefetchTimer);
         clearTimeout(session.prefetch2Timer);
         if (ui && ui.cutSeq) ui.cutSeq += 1;
@@ -1404,6 +1598,11 @@ export function close() {
         if (ui.book.getAnimations) {
             for (const a of ui.book.getAnimations()) { try { a.cancel(); } catch (e) {} }
         }
+        if (ui.flip) ui.flip.hidden = true;
+        if (ui.flipLeaf && ui.flipLeaf.getAnimations) {
+            for (const a of ui.flipLeaf.getAnimations()) { try { a.cancel(); } catch (e) {} }
+        }
+        if (ui.pageInput) ui.pageInput.disabled = false;
     }
 }
 

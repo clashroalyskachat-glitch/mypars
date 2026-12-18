@@ -17,7 +17,7 @@
     <link rel="apple-touch-icon" href="icon-180.png">
     <link rel="preconnect" href="https://drive.google.com">
     <link rel="dns-prefetch" href="https://drive.google.com">
-    <link rel="stylesheet" href="styles.css?v=9">
+    <link rel="stylesheet" href="styles.css?v=10">
 
     <script>
         /*
@@ -222,6 +222,13 @@
                             <img id="rd-img-right" alt="" draggable="false" decoding="async">
                             <span class="rd-skeleton" aria-hidden="true"></span>
                         </figure>
+                        <!-- Переворачиваемый лист для плавного книжного перехода (spread) -->
+                        <div class="rd-flip" id="rd-flip" hidden aria-hidden="true">
+                            <div class="rd-flip-leaf" id="rd-flip-leaf">
+                                <div class="rd-flip-face rd-flip-front"><img id="rd-flip-front-img" alt="" draggable="false" decoding="async"></div>
+                                <div class="rd-flip-face rd-flip-back"><img id="rd-flip-back-img" alt="" draggable="false" decoding="async"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -229,7 +236,10 @@
                     <button class="rd-nav" id="rd-prev" type="button" aria-label="Предыдущая страница" title="Назад (←)">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
                     </button>
-                    <span class="rd-count" id="rd-count" aria-live="polite">1 / 1</span>
+                    <span class="rd-pager">
+                        <input class="rd-page" id="rd-page" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" aria-label="Номер страницы" title="Введи номер страницы и Enter" value="1">
+                        <span class="rd-count" id="rd-count" aria-live="polite">/ 1</span>
+                    </span>
                     <button class="rd-nav" id="rd-next" type="button" aria-label="Следующая страница" title="Вперёд (→)">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                     </button>
@@ -317,7 +327,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="books.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="books.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
