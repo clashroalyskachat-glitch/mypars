@@ -2,7 +2,7 @@
  * Service worker: офлайн-оболочка библиотеки.
  *
  * Книги лежат в Google Drive, страницы книг - на статических зеркалах;
- * их кэшируем отдельно и надолго (books-pages-v1), это не оболочка сайта
+ * их кэшируем отдельно и надолго (books-pages-v2), это не оболочка сайта
  * и её не надо сносить при обновлении.
  *
  * Стратегии:
@@ -14,10 +14,10 @@
  *   - картинки страниц книг - cache-first, index.json - network-first.
  */
 
-var VERSION = 'library-v20';
+var VERSION = 'library-v21';
 
 /* Имя НЕ начинается с 'library-': activate удаляет только старые оболочки. */
-var BOOKS_CACHE = 'books-pages-v1';
+var BOOKS_CACHE = 'books-pages-v2';
 
 /* Версии ?v= должны совпадать с index.html и import в app.js. */
 var SHELL = [
@@ -56,6 +56,8 @@ self.addEventListener('activate', function (event) {
                     // Только свои старые версии: раньше здесь удалялись кэши
                     // расписания (nkse-*) на том же origin.
                     if (key.indexOf('library-') === 0 && key !== VERSION) return caches.delete(key);
+                    // Старые кэши страниц книг (например, 1000px до пересборки в 1200px).
+                    if (key.indexOf('books-pages-') === 0 && key !== BOOKS_CACHE) return caches.delete(key);
                     return null;
                 }));
             })
