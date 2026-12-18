@@ -1860,3 +1860,5 @@ main,
     height: 100vh;
     height: 100dvh;
 }
+
+.rd-copy-bar.is-busy { opacity: .45; pointer-events: none; }

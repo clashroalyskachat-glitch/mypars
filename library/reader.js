@@ -519,6 +519,7 @@ function ensureUi() {
         retry: $('reader-retry'),
         fsBtn: $('reader-fullscreen'),
         fsBarBtn: $('rd-fs-bar'),
+        copyBtn: $('rd-copy-text'),
         rd: $('rd'),
         stage: $('rd-stage'),
         book: $('rd-book'),
@@ -552,6 +553,7 @@ function ensureUi() {
     ui.spreadBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleSpread(); });
     if (ui.fsBtn) ui.fsBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleFullscreen(); });
     if (ui.fsBarBtn) ui.fsBarBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleFullscreen(); });
+    if (ui.copyBtn) ui.copyBtn.addEventListener('click', (e) => { e.stopPropagation(); copyCurrentText(); });
     document.addEventListener('fullscreenchange', onFsChange);
     document.addEventListener('webkitfullscreenchange', onFsChange);
 
@@ -610,16 +612,38 @@ function ensureUi() {
         if (current) runCut(current);
     });
 
-    /* Клик по левому/правому краю страницы листает. */
+    /* Клик по странице/краю листает. По обложке (одинокий лист) и по любой
+       одиночной странице клик вперёд, только узкая левая полоса — назад. */
     let suppressClickUntil = 0;
     ui.stage.addEventListener('click', (e) => {
         if (!current || current.closed) return;
         if (Date.now() < suppressClickUntil) return;
         if (e.target.closest && e.target.closest('button, a, input, .rd-cut')) return;
-        const rect = ui.stage.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width;
-        if (x > 0.62) turn(1);
-        else if (x < 0.38) turn(-1);
+        const session = current;
+        const view = session.views[session.index];
+        if (!view) return;
+        const rect = ui.book.getBoundingClientRect();
+        const x = e.clientX;
+        const y = e.clientY;
+        const inside = x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+        let dir = 0;
+        if (inside) {
+            const rel = (x - rect.left) / Math.max(1, rect.width);
+            const leaves = visibleLeafCount(view);
+            if (leaves === 1) dir = rel < 0.28 ? -1 : 1;
+            else dir = rel < 0.5 ? -1 : 1;
+        } else {
+            const sr = ui.stage.getBoundingClientRect();
+            const sx = (x - sr.left) / Math.max(1, sr.width);
+            dir = sx < 0.5 ? -1 : 1;
+        }
+        const last = session.views.length - 1;
+        if (dir > 0) {
+            if (session.index < last) turn(1);
+        } else {
+            if (session.index > 0) turn(-1);
+            else turn(1);   /* с обложки/первой страницы клик всё равно вперёд */
+        }
     });
 
     /* Свайпы на телефоне. */
@@ -957,6 +981,123 @@ function setLeaf(session, side, pageNo, seq, jobs) {
     jobs.push(job);
 }
 
+/* ------------------------------------------------- копирование текста страниц */
+
+function textPageUrl(session, pageNo) {
+    const st = session.staticObj;
+    const base = st.dir + 'txt/' + String(pageNo).padStart(st.digits, '0') + '.txt';
+    return st.rev ? base + '?r=' + encodeURIComponent(st.rev) : base;
+}
+
+function loadPageText(session, pageNo) {
+    if (!session.textPromises) {
+        session.textPromises = new Map();
+        session.textReady = new Map();
+    }
+    if (session.textPromises.has(pageNo)) return session.textPromises.get(pageNo);
+    let p;
+    if (session.staticObj) {
+        p = fetch(textPageUrl(session, pageNo), { priority: 'low' })
+            .then((r) => (r.ok ? r.text() : ''))
+            .catch(() => '');
+    } else if (session.pdf) {
+        p = Promise.resolve()
+            .then(() => session.docPromise)
+            .then(() => session.pdf.getPage(pageNo))
+            .then((page) => page.getTextContent())
+            .then((tc) => {
+                let out = '';
+                for (const it of tc.items) {
+                    if (!it.str) continue;
+                    out += it.str + (it.hasEOL ? '\n' : ' ');
+                }
+                return out;
+            })
+            .catch(() => '');
+    } else {
+        p = Promise.resolve('');
+    }
+    const promise = p.then((raw) => {
+        const text = String(raw || '').trim();
+        session.textReady.set(pageNo, text);
+        return text;
+    });
+    session.textPromises.set(pageNo, promise);
+    return promise;
+}
+
+function legacyCopy(text) {
+    try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+    } catch (e) {
+        return false;
+    }
+}
+
+function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+            return navigator.clipboard.writeText(text).then(() => true, () => legacyCopy(text));
+        } catch (e) { /* fallthrough */ }
+    }
+    return Promise.resolve(legacyCopy(text));
+}
+
+let readerToastTimer = null;
+function readerToast(text) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add('is-visible');
+    clearTimeout(readerToastTimer);
+    readerToastTimer = setTimeout(() => el.classList.remove('is-visible'), 2200);
+}
+
+function copyCurrentText() {
+    const session = current;
+    if (!session || session.closed || !session.views.length) return;
+    const view = session.views[session.index];
+    if (!view) return;
+    const pages = [view.left, view.right].filter(Boolean);
+    if (!session.textReady) { session.textPromises = new Map(); session.textReady = new Map(); }
+
+    const label = pages.length > 1 ? 'Текст страниц ' + pages[0] + '–' + pages[pages.length - 1] + ' скопирован' : 'Текст страницы ' + pages[0] + ' скопирован';
+
+    /* Если текст уже подгружен — копируем синхронно в жесте клика (важно для
+       Safari/iOS: clipboard.writeText требует пользовательского жеста). */
+    const ready = pages.every((p) => session.textReady.has(p));
+    const finish = (text) => {
+        if (!text) {
+            readerToast('На этой странице нет текстового слоя (скан)');
+            return;
+        }
+        copyToClipboard(text).then((ok) => {
+            readerToast(ok ? label : 'Не удалось скопировать текст');
+        });
+    };
+    if (ready) {
+        finish(pages.map((p) => session.textReady.get(p)).filter(Boolean).join('\n\n').trim());
+        return;
+    }
+    if (ui.copyBtn) ui.copyBtn.classList.add('is-busy');
+    Promise.all(pages.map((p) => loadPageText(session, p))).then((list) => {
+        if (ui.copyBtn) ui.copyBtn.classList.remove('is-busy');
+        finish(list.filter(Boolean).join('\n\n').trim());
+    }).catch(() => {
+        if (ui.copyBtn) ui.copyBtn.classList.remove('is-busy');
+        readerToast('Не удалось загрузить текст');
+    });
+}
+
 /* Плавный переворот для одиночной страницы/краевых разворотов на Web
    Animations API: opacity и translate3d, мягкая кривая сайта. */
 function pulseTurn(session, dir) {
@@ -1127,6 +1268,7 @@ function showView(session, idx, dir) {
     saveProgress(session, firstPageOf(view));
     updateCounter(session);
     layoutBook(session);
+    for (const p of [view.left, view.right]) if (p) loadPageText(session, p).catch(() => {});
 
     if (prevIndex !== idx && canFlip(session, prevView, view, dir)) {
         return flipSpread(session, prevView, view, seq, dir).then(() => {
@@ -1228,7 +1370,10 @@ async function prefetchAround(session) {
         const loadView = (v) => {
             if (!v) return;
             for (const p of [v.left, v.right]) {
-                if (p) preloadImage(session, staticPageUrl(session, p)).catch(() => {});
+                if (p) {
+                    preloadImage(session, staticPageUrl(session, p)).catch(() => {});
+                    loadPageText(session, p).catch(() => {});
+                }
             }
         };
         loadView(next);
@@ -1720,6 +1865,8 @@ export function close() {
         }
         session.images.clear();
         if (session.preloaded) session.preloaded.clear();
+        if (session.textPromises) session.textPromises.clear();
+        if (session.textReady) session.textReady.clear();
     }
     if (ui) {
         ui.rd.hidden = true;

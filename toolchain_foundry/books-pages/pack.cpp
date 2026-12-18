@@ -29,6 +29,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <iterator>
 #include <string>
 #include <unistd.h>
 #include <vector>
@@ -190,6 +191,40 @@ int main(int argc, char** argv) {
             totalWebp += fs::file_size(dstW);
         }
         fs::remove(page);
+    }
+
+    /* Текстовый слой страниц (для кнопки «копировать текст»): pdftotext -layout
+     * в один файл с разделителем \f, затем по файлу txt/NNN.txt на страницу.
+     * У сканов без OCR текст пустой — у читалки тогда честное сообщение. */
+    {
+        const fs::path allTxt = tmp / "all.txt";
+        const std::string tcmd = "pdftotext -layout " + shQuote(pdf) + " " + shQuote(allTxt.string()) + " 2>/dev/null";
+        std::string all;
+        if (std::system(tcmd.c_str()) == 0 && fs::exists(allTxt)) {
+            std::ifstream tf(allTxt, std::ios::binary);
+            all.assign(std::istreambuf_iterator<char>(tf), std::istreambuf_iterator<char>());
+        }
+        const fs::path txtDir = outDir / "txt";
+        fs::create_directories(txtDir);
+        size_t start = 0;
+        for (int pno = 1; pno <= index; pno++) {
+            std::string page;
+            if (all.empty()) {
+                page = "";
+            } else {
+                size_t pos = all.find('\f', start);
+                page = all.substr(start, pos == std::string::npos ? std::string::npos : pos - start);
+                if (pos != std::string::npos) start = pos + 1;
+                else start = all.size();
+            }
+            size_t a = page.find_first_not_of(" \t\r\n");
+            size_t b = page.find_last_not_of(" \t\r\n");
+            page = (a == std::string::npos) ? std::string() : page.substr(a, b - a + 1);
+            char tn[32];
+            std::snprintf(tn, sizeof(tn), "txt/%03d.txt", pno);
+            std::ofstream tf(outDir / tn, std::ios::binary);
+            tf << page << "\n";
+        }
     }
 
     fs::remove_all(tmp);
