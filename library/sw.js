@@ -5,13 +5,14 @@
  * здесь только сам сайт. Поэтому запросы к drive.google.com не трогаем.
  */
 
-var VERSION = 'library-v8';
+var VERSION = 'library-v9';
 
 var SHELL = [
     './',
     './index.html',
     './styles.css',
     './app.js',
+    './reader.js',
     './books.js',
     './icon.svg',
     './icon-180.png',

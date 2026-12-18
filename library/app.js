@@ -53,7 +53,6 @@
         readerDelete: document.getElementById('reader-delete'),
         readerClose: document.getElementById('reader-close'),
         readerLoading: document.getElementById('reader-loading'),
-        frame: document.getElementById('reader-frame'),
 
         dialog: document.getElementById('add-dialog'),
         form: document.getElementById('add-form'),
@@ -94,7 +93,6 @@
     if (!Array.isArray(state.favorites)) state.favorites = [];
     if (!state.last || typeof state.last !== 'object' || !state.last.id) state.last = null;
 
-    var loadTimer = null;
     var closeTimer = null;
     var renderFrame = null;
     var renderFallback = null;
@@ -782,11 +780,17 @@
 
     /* ------------------------------------------------------------- читалка */
 
-    function finishLoading() {
-        clearTimeout(loadTimer);
-        loadTimer = null;
-        el.readerLoading.classList.add('is-hidden');
-        el.frame.classList.add('is-ready');
+    /* Книжная читалка (pdf.js) лежит отдельным модулем и грузится только
+       при первом открытии книги - сама страница библиотеки без неё легче. */
+    var readerModule = null;
+    function loadReaderModule() {
+        if (!readerModule) {
+            readerModule = import('./reader.js').catch(function (err) {
+                readerModule = null;
+                throw err;
+            });
+        }
+        return readerModule;
     }
 
     function openReader(id, trigger) {
@@ -806,15 +810,10 @@
         el.readerOpen.href = viewUrl(book.driveId);
         el.readerDelete.hidden = !book.local;
 
-        el.frame.classList.remove('is-ready');
         el.readerLoading.classList.remove('is-hidden');
-        clearTimeout(loadTimer);
-        loadTimer = setTimeout(finishLoading, 12000);
 
         el.reader.hidden = false;
         document.body.classList.add('no-scroll');
-
-        el.frame.src = previewUrl(book.driveId);
 
         requestAnimationFrame(function () {
             el.reader.classList.add('is-open');
@@ -824,6 +823,18 @@
 
         state.last = { id: book.id, at: Date.now() };
         writeJSON(KEYS.last, state.last);
+
+        var opened = book.id;
+        loadReaderModule().then(function (mod) {
+            if (state.activeId !== opened) return;
+            return mod.open(book);
+        }).catch(function () {
+            if (state.activeId !== opened) return;
+            var text = document.getElementById('reader-loading-text');
+            var note = document.getElementById('reader-loading-note');
+            if (text) text.textContent = 'Не удалось открыть читалку';
+            if (note) note.textContent = 'Обнови страницу или открой книгу «В Drive».';
+        });
 
         setTimeout(function () {
             if (!el.reader.hidden) el.readerClose.focus();
@@ -839,13 +850,12 @@
 
         setHash(window.location.pathname + window.location.search);
 
-        clearTimeout(loadTimer);
-        loadTimer = null;
+        if (readerModule) {
+            readerModule.then(function (mod) { mod.close(); }).catch(function () {});
+        }
 
         closeTimer = setTimeout(function () {
             el.reader.hidden = true;
-            el.frame.classList.remove('is-ready');
-            el.frame.removeAttribute('src');
             el.readerLoading.classList.remove('is-hidden');
             closeTimer = null;
         }, 520);
@@ -858,11 +868,6 @@
 
         scheduleRender();
     }
-
-    el.frame.addEventListener('load', function () {
-        if (el.reader.hidden || !state.activeId) return;
-        setTimeout(finishLoading, 350);
-    });
 
     el.readerClose.addEventListener('click', closeReader);
 

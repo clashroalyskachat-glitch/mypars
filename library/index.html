@@ -202,13 +202,56 @@
             </div>
         </header>
 
-        <div class="reader-stage">
+        <div class="reader-stage" id="reader-stage">
             <div class="reader-loading" id="reader-loading">
                 <span class="spinner" aria-hidden="true"></span>
-                <p>Открываем книгу…</p>
-                <p class="reader-loading-note">Если долго не открывается, нажми «В Drive».</p>
+                <p id="reader-loading-text">Открываем книгу…</p>
+                <p class="reader-loading-note" id="reader-loading-note">Если долго не открывается, нажми «В Drive».</p>
+                <button class="btn btn-quiet reader-retry" id="reader-retry" type="button" hidden>Повторить</button>
             </div>
-            <iframe id="reader-frame" title="Чтение книги" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
+
+            <!-- Книжная читалка: страницы рисует pdf.js, см. reader.js -->
+            <div class="rd" id="rd" hidden>
+                <div class="rd-stage" id="rd-stage">
+                    <div class="rd-book" id="rd-book" aria-live="off">
+                        <figure class="rd-leaf rd-leaf-left" id="rd-leaf-left" hidden>
+                            <img id="rd-img-left" alt="" draggable="false" decoding="async">
+                            <span class="rd-skeleton" aria-hidden="true"></span>
+                        </figure>
+                        <figure class="rd-leaf rd-leaf-right" id="rd-leaf-right" hidden>
+                            <img id="rd-img-right" alt="" draggable="false" decoding="async">
+                            <span class="rd-skeleton" aria-hidden="true"></span>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="rd-bar" role="toolbar" aria-label="Управление читалкой">
+                    <button class="rd-nav" id="rd-prev" type="button" aria-label="Предыдущая страница" title="Назад (←)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                    </button>
+                    <span class="rd-count" id="rd-count" aria-live="polite">1 / 1</span>
+                    <button class="rd-nav" id="rd-next" type="button" aria-label="Следующая страница" title="Вперёд (→)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                    <span class="rd-sep" aria-hidden="true"></span>
+                    <button class="rd-tool" id="rd-spread" type="button" title="Книжный разворот или одна страница">Разворот</button>
+                    <button class="rd-tool" id="rd-cut-btn" type="button" title="Вырезать страницы в отдельный PDF">Вырезать</button>
+                </div>
+
+                <form class="rd-cut" id="rd-cut" hidden>
+                    <p class="rd-cut-title">Вырезать страницы в отдельный PDF</p>
+                    <div class="rd-cut-row">
+                        <input class="rd-cut-input" id="rd-cut-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="например, 5-16" aria-label="Номера страниц">
+                        <button class="btn btn-solid rd-cut-go" id="rd-cut-go" type="submit">Скачать PDF</button>
+                        <button class="rd-tool" id="rd-cut-cancel" type="button">Отмена</button>
+                    </div>
+                    <p class="rd-cut-hint" id="rd-cut-hint">Номера как в книге: 5-16 или списком 5,7,9-12. Всё происходит на устройстве.</p>
+                    <div class="rd-cut-progress" id="rd-cut-progress" hidden>
+                        <span class="rd-cut-track"><span class="rd-cut-bar" id="rd-cut-bar"></span></span>
+                        <span class="rd-cut-status" id="rd-cut-status">Готовим…</span>
+                    </div>
+                </form>
+            </div>
         </div>
     </section>
 </div>
