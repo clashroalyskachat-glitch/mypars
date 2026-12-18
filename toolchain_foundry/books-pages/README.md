@@ -1,7 +1,8 @@
-# books-pages — конвертер книг в постраничные WebP
+# books-pages — конвертер книг в постраничные AVIF + WebP
 
-Утилита на C++ (`pack.cpp`, libwebp + poppler) готовит книгу для быстрой
-читалки библиотеки: PDF → `001.webp … NNN.webp` + `index.json`.
+Утилита на C++ (`pack.cpp`, libavif + libwebp + poppler) готовит книгу для
+быстрой читалки библиотеки: PDF → `001.avif…` (основной, в 2–2.5 раза легче
+JPEG) + `001.webp…` (запасной для старых браузеров) + `index.json`.
 
 Зачем: обычный сценарий читает PDF с Google Drive кусками через прокси — это
 зависит от сети и Google. Готовые страницы же лежат статикой (репозиторий
@@ -12,14 +13,15 @@
 
 ```bash
 cd toolchain_foundry/books-pages
-g++ -O2 -std=c++17 -o bookpack pack.cpp -lwebp
-./bookpack book.pdf /tmp/out 72        # 72 — качество WebP
+g++ -O2 -std=c++17 -o bookpack pack.cpp $(pkg-config --cflags --libs libwebp libavif)
+./bookpack book.pdf /tmp/out 1000 48 45
+#                        ширина  WebP  AVIF качество
 ```
 
-Нужны: `g++`, `libwebp-dev`, `poppler-utils` (`pdftoppm`).
+Нужны: `g++`, `libwebp-dev`, `libavif-dev`, `poppler-utils` (`pdftoppm`).
 
-Скорость: книга на 303 страницы (68 МБ) пакуется ~35 секунд; средний вес
-страницы 190 КБ при 144 dpi (1191×1592).
+Скорость: книга на 303 страницы (68 МБ) пакуется ~1 минуту; средний вес
+страницы — 84 КБ AVIF (1000×1337) + 120 КБ WebP; вся книга 25 МБ AVIF.
 
 ## Куда положить результат
 
