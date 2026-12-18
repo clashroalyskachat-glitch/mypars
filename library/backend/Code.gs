@@ -52,7 +52,8 @@ var WISH_REPLY_MAX = 800;      /* ответ администратора на �
 var WISH_MAX_VOTERS = 300;     /* сколько голосов помним в одной строке */
 
 var WISH_PROXY_TAG = '40092c2d20ac2449d74d1084525d802e';
-var WISH_IP_MAX = 3;                            /* сообщений с одного IP за окно */
+var WISH_IP_MAX = 3;                            /* попыток с одного IP до блокировки */
+var WISH_DAILY_PER_IP = 1;                     /* сообщений с одного IP в сутки */
 var WISH_IP_WINDOW_MS = 24 * 60 * 60 * 1000;    /* окно — сутки */
 var WISH_IP_BLOCK_MS = 5 * 24 * 60 * 60 * 1000; /* блокировка — 5 дней */
 var WISH_LOG_SHEET = 'Журнал пожеланий';
@@ -564,16 +565,19 @@ function wishAdd_(data) {
         };
     }
 
-    if (wishIpRecentCount_(meta.ip) >= WISH_IP_MAX) {
-        var until = wishBlockIp_(meta.ip, 'autospam: > ' + WISH_IP_MAX + ' messages / 24h');
-        wishLog_(meta, name, kind, text, '', 'blocked_trigger');
-        return {
-            ok: false,
-            error: 'ip_blocked',
-            blocked_until: Utilities.formatDate(new Date(until), timezone_(), 'yyyy-MM-dd')
-        };
+    if (wishIpRecentCount_(meta.ip) >= WISH_DAILY_PER_IP) {
+        if (wishIpAttempts_(meta.ip) >= WISH_IP_MAX) {
+            var until = wishBlockIp_(meta.ip, 'autospam: > ' + WISH_IP_MAX + ' attempts / 24h');
+            wishLog_(meta, name, kind, text, '', 'blocked_trigger');
+            return {
+                ok: false,
+                error: 'ip_blocked',
+                blocked_until: Utilities.formatDate(new Date(until), timezone_(), 'yyyy-MM-dd')
+            };
+        }
+        wishLog_(meta, name, kind, text, '', 'daily_limit');
+        return { ok: false, error: 'too_many' };
     }
-
     var sheet = wishSheet_();
     var values = sheet.getDataRange().getValues();
     var index = headerIndex_(values[0] || []);
@@ -833,10 +837,11 @@ function wishIpBlocked_(ip) {
     return until > now ? until : 0;
 }
 
-function wishBlockIp_(ip, reason) {
+function wishBlockIp_(ip, reason, durationMs) {
     var sheet = wishAuxSheet_(WISH_BLOCK_SHEET, WISH_BLOCK_HEADERS);
     var values = sheet.getDataRange().getValues();
-    var until = new Date(new Date().getTime() + WISH_IP_BLOCK_MS);
+    var span = Number(durationMs) > 0 ? Number(durationMs) : WISH_IP_BLOCK_MS;
+    var until = new Date(new Date().getTime() + span);
     var now = new Date();
 
     for (var row = 1; row < values.length; row++) {
@@ -848,6 +853,22 @@ function wishBlockIp_(ip, reason) {
 
     sheet.appendRow([wishSafe_(ip, 64), until, now, wishSafe_(reason, 120)]);
     return until.getTime();
+}
+
+function wishIpAttempts_(ip) {
+    if (!ip) return 0;
+    var sheet = wishAuxSheet_(WISH_LOG_SHEET, WISH_LOG_HEADERS);
+    var values = sheet.getDataRange().getValues();
+    if (values.length < 2) return 0;
+    var cutoff = new Date().getTime() - WISH_IP_WINDOW_MS;
+    var count = 0;
+    for (var row = 1; row < values.length; row++) {
+        if (String(values[row][1]).trim() !== ip) continue;
+        var t = values[row][0];
+        var ms = Object.prototype.toString.call(t) === '[object Date]' ? t.getTime() : Number(t);
+        if (ms && ms >= cutoff) count += 1;
+    }
+    return count;
 }
 
 function wishIpRecentCount_(ip) {
@@ -951,8 +972,12 @@ function authDispatch_(data) {
 
     if (op === 'me') {
         var session = authSession_(data.token);
-        if (!session) return { ok: false, error: 'no_session' };
-        return { ok: true, user: { nick: session.nick, role: session.role } };
+        if (session) return { ok: true, user: { nick: session.nick, role: session.role } };
+        var rawSession = authSessionRaw_(data.token);
+        if (rawSession && rawSession.role === 'blocked') {
+            return { ok: false, error: 'blocked', ban_note: authBanNote_(rawSession.uid) };
+        }
+        return { ok: false, error: 'no_session' };
     }
 
     if (op === 'supabase') {
@@ -1110,7 +1135,7 @@ function authLogin_(nick, pass) {
     var user = authFindUser_(sheet, nick.toLowerCase());
 
     if (!user) return { ok: false, error: 'wrong_pass' };
-    if (user.role === 'blocked') return { ok: false, error: 'blocked' };
+    if (user.role === 'blocked') return { ok: false, error: 'blocked', ban_note: authBanNote_(user.id) };
 
     var now = new Date().getTime();
     var lockedUntil = user.lockuntil instanceof Date ? user.lockuntil.getTime() : 0;
@@ -1618,7 +1643,7 @@ function authIssue_(uid, nick, role) {    var token = authRandom_(64);
     return { ok: true, token: token, user: { nick: nick, role: role } };
 }
 
-function authSession_(token) {
+function authSessionRaw_(token) {
     var value = String(token == null ? '' : token);
     if (!TOKEN_RE.test(value)) return null;
 
@@ -1644,6 +1669,36 @@ function authSession_(token) {
     }
 
     return null;
+}
+
+function authSession_(token) {
+    var session = authSessionRaw_(token);
+    if (!session || session.role === 'blocked') return null;
+    return session;
+}
+
+function authBanNote_(uid) {
+    try {
+        var raw = PropertiesService.getScriptProperties().getProperty('BAN_NOTE_' + uid);
+        if (!raw) return '';
+        return Utilities.newBlob(Utilities.base64Decode(raw)).getDataAsString();
+    } catch (e) {
+        return '';
+    }
+}
+
+function authMarkSessionsBlocked_(uid) {
+    var value = String(uid || '');
+    if (!value) return;
+    var sheet = authOpen_(AUTH_SESS_SHEET);
+    var values = sheet.getDataRange().getValues();
+    if (values.length < 2) return;
+    var index = headerIndex_(values[0]);
+    for (var row = 2; row <= values.length; row++) {
+        if (clean_(values[row - 1][index.uid]) === value) {
+            sheet.getRange(row, index.role + 1).setValue('blocked');
+        }
+    }
 }
 
 function authLogout_(token) {
@@ -1818,14 +1873,30 @@ function adminDispatch_(data) {
         if (!foundUser) return { ok: false, error: 'not_found' };
         var newRole = op === 'ban_user' ? 'blocked' : 'user';
         usersSheet.getRange(foundUser.row, foundUser.index.role + 1).setValue(newRole);
-        if (op === 'ban_user') authDropSessions_(foundUser.id);
+        if (op === 'ban_user') authMarkSessionsBlocked_(foundUser.id);
         return { ok: true, user: { id: foundUser.id, nick: foundUser.nick, role: newRole } };
+    }
+
+    if (op === 'set_ban_note') {
+        var noteNick = String(data.nick || '').trim();
+        if (!noteNick) return { ok: false, error: 'bad_nick' };
+        var noteUser = authFindUser_(authOpen_(AUTH_USERS_SHEET), noteNick.toLowerCase());
+        if (!noteUser) return { ok: false, error: 'not_found' };
+        var noteText = String(data.text || '').slice(0, 400);
+        var props = PropertiesService.getScriptProperties();
+        if (noteText) {
+            props.setProperty('BAN_NOTE_' + noteUser.id, Utilities.base64Encode(Utilities.newBlob(noteText).getBytes()));
+        } else {
+            props.deleteProperty('BAN_NOTE_' + noteUser.id);
+        }
+        return { ok: true, nick: noteUser.nick };
     }
 
     if (op === 'block_ip') {
         var ip = String(data.ip || '').replace(/[^0-9a-fA-F:.]/g, '');
         if (!ip) return { ok: false, error: 'bad_ip' };
-        var until = wishBlockIp_(ip, 'manual: ' + String(data.reason || 'spam').slice(0, 80));
+        var span = data.permanent ? 100 * 365 * 24 * 60 * 60 * 1000 : 0;
+        var until = wishBlockIp_(ip, 'manual: ' + String(data.reason || 'spam').slice(0, 80), span);
         return { ok: true, ip: ip, blocked_until: new Date(until).toISOString() };
     }
 

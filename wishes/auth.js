@@ -64,6 +64,7 @@
     }
 
     function messageFor(data) {
+        if (data && data.ban_note) return String(data.ban_note);
         var error = data && data.error;
         var text = ERRORS[error] || 'Ошибка входа.';
 
@@ -121,16 +122,15 @@
         emit();
     }
 
+    function showBlockedWindow(note) {
+        try { window.alert(String(note)); } catch (e) { /* ignore */ }
+    }
+
     function restore() {
         var saved = readSession();
         state.token = saved.token;
         state.user = saved.user;
         render();
-
-        if (state.token && state.user) {
-            emit();
-            return Promise.resolve();
-        }
 
         if (!state.token) {
             emit();
@@ -142,6 +142,7 @@
                 state.user = data.user;
                 writeSession();
             } else {
+                if (data && data.error === 'blocked' && data.ban_note) showBlockedWindow(data.ban_note);
                 setUser('', null);
                 return;
             }
@@ -180,6 +181,7 @@
             return data;
         }).catch(function (error) {
             showError(messageFor(error));
+            if (error && error.error === 'blocked' && error.ban_note) showBlockedWindow(error.ban_note);
             throw error;
         }).then(function (data) {
             state.busy = false;
