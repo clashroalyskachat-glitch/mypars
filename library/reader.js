@@ -25,6 +25,18 @@ const DRIVE_URL = (id) => {
 
 const CHUNK = 524288;               /* размер куска Range-запроса: 512 КБ — на один
                                      * запрос меньше на каждый разворот, чем 64/256 КБ */
+const HEAD_TIMEOUT = 8000;
+const RANGE_TIMEOUT = 14000;
+
+/* Постраничные картинки заранее сконвертированных книг: отдельный репозиторий
+ * mypars-books на GitHub Pages и зеркало на Firebase Hosting (nkselove-books),
+ * оба с CORS *. Манифесты запрашиваются параллельно с обоих — что ответит
+ * первым, с того и грузим. Если для книги страниц нет, работает старый путь
+ * через pdf.js + Drive. */
+const BOOKS_BASES = [
+    'https://nkselove-books.web.app/',
+    'https://clashroalyskachat-glitch.github.io/mypars-books/'
+];
 const TARGET_LONG = 1600;           /* длинная сторона картинки страницы, px */
 const CUT_LONG = 1800;              /* то же для вырезаемых страниц */
 const JPEG_Q = 0.86;
@@ -139,7 +151,16 @@ async function loadPdfJs() {
 /* -------------------------------------------------- Range-загрузка с Drive */
 
 async function getContentLength(url) {
-    const res = await fetch(url, { method: 'HEAD' });
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), HEAD_TIMEOUT);
+    let res;
+    try {
+        res = await fetch(url, { method: 'HEAD', signal: ctrl.signal });
+    } catch (e) {
+        throw new Error(e && e.name === 'AbortError' ? 'таймаут соединения' : 'нет соединения');
+    } finally {
+        clearTimeout(timer);
+    }
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const len = Number(res.headers.get('content-length') || 0);
     if (!len) throw new Error('drive: нет размера файла');
@@ -275,8 +296,13 @@ async function fetchRange(session, url, begin, end) {
     let lastErr = null;
     for (let attempt = 0; attempt < RANGE_RETRIES; attempt++) {
         if (session.closed) throw closedError();
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), RANGE_TIMEOUT);
         try {
-            const res = await fetch(url, { headers: { Range: `bytes=${begin}-${end - 1}` } });
+            const res = await fetch(url, {
+                headers: { Range: `bytes=${begin}-${end - 1}` },
+                signal: ctrl.signal
+            });
             if (res.status !== 206 && res.status !== 200) throw new Error('HTTP ' + res.status);
             let buf = await res.arrayBuffer();
             if (buf.byteLength > want) buf = buf.slice(0, want);
@@ -284,8 +310,10 @@ async function fetchRange(session, url, begin, end) {
             return buf;
         } catch (e) {
             if (e && e.closed) throw e;
-            lastErr = e;
+            lastErr = e && e.name === 'AbortError' ? new Error('таймаут соединения') : e;
             if (attempt < RANGE_RETRIES - 1) await delay(RETRY_DELAY * (attempt + 1));
+        } finally {
+            clearTimeout(timer);
         }
     }
     throw lastErr || new Error('Range request failed');
@@ -327,8 +355,43 @@ async function renderPageBlob(session, pageNo) {
     return out.blob;
 }
 
+function staticPageUrl(session, pageNo) {
+    const st = session.staticObj;
+    return st.dir + String(pageNo).padStart(st.digits, '0') + '.' + st.ext;
+}
+
+async function fetchJsonTimeout(url, ms) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        if (!res.ok) return null;
+        return await res.json();
+    } catch (e) {
+        return null;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+async function findStatic(session) {
+    const bases = window.NKSE_BOOKS_BASE ? [window.NKSE_BOOKS_BASE] : BOOKS_BASES;
+    const tries = bases.map(async (base) => {
+        const dir = base + 'pages/' + encodeURIComponent(session.driveId) + '/';
+        const m = await fetchJsonTimeout(dir + 'index.json', 4000);
+        if (m && Number(m.pages) > 0 && m.ext) return { dir, manifest: m };
+        throw new Error('нет манифеста');
+    });
+    try {
+        return await Promise.any(tries);
+    } catch (e) {
+        return null;
+    }
+}
+
 function getPageUrl(session, pageNo) {
     if (session.closed) return Promise.reject(closedError());
+    if (session.staticObj) return Promise.resolve(staticPageUrl(session, pageNo));
 
     const mem = session.images.get(pageNo);
     if (mem) {
@@ -635,8 +698,9 @@ function setLeaf(session, side, pageNo, seq, jobs) {
     }
 
     leaf.hidden = false;
+    const hadError = leaf.classList.contains('is-error');
     leaf.classList.remove('is-error');
-    const same = img.dataset.page === String(pageNo) && img.getAttribute('src');
+    const same = !hadError && img.dataset.page === String(pageNo) && img.getAttribute('src');
     if (!same) {
         leaf.classList.add('is-loading');
         img.dataset.page = String(pageNo);
@@ -777,8 +841,8 @@ function schedulePrefetch(session) {
      * подвешивал листание (каждый кадр — canvas 1600px + JPEG). */
     session.prefetchTimer = setTimeout(() => {
         const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 0));
-        idle(() => prefetchAround(session), { timeout: 1200 });
-    }, 380);
+        idle(() => prefetchAround(session), { timeout: 500 });
+    }, 180);
 }
 
 function skipPrefetch() {
@@ -789,13 +853,26 @@ function skipPrefetch() {
 }
 
 async function prefetchAround(session) {
-    if (session.closed || !session.pdf || skipPrefetch()) return;
-    const targets = [];
+    if (session.closed || skipPrefetch()) return;
     const next = session.views[session.index + 1];
-    if (next) {
+    if (!next) return;
+
+    if (session.staticObj) {
+        /* Готовые WebP: браузер кэширует их сам, достаточно попросить
+         * загрузить следующий разворот заранее. */
         for (const p of [next.left, next.right]) {
-            if (p && !session.images.has(p) && !session.pending.has(p)) targets.push(p);
+            if (p) {
+                const im = new Image();
+                im.src = staticPageUrl(session, p);
+            }
         }
+        return;
+    }
+
+    if (!session.pdf) return;
+    const targets = [];
+    for (const p of [next.left, next.right]) {
+        if (p && !session.images.has(p) && !session.pending.has(p)) targets.push(p);
     }
     for (let i = 0; i < targets.length; i += 1) {
         if (session.closed) return;
@@ -894,7 +971,7 @@ function sanitizeFileName(name) {
 }
 
 async function runCut(session) {
-    if (!session || session.closed || !session.pdf) {
+    if (!session || session.closed || (!session.pdf && !session.staticObj)) {
         ui.cutHint.textContent = 'Книга ещё не готова — подожди пару секунд.';
         return;
     }
@@ -919,7 +996,9 @@ async function runCut(session) {
         for (let i = 0; i < pages.length; i += 1) {
             if (seq !== ui.cutSeq || session.closed) return;
             ui.cutStatus.textContent = 'Страница ' + pages[i] + ' (' + (i + 1) + ' из ' + total + ')';
-            const out = await renderCanvasToBlob(session, pages[i], CUT_LONG, CUT_JPEG_Q);
+            const out = session.staticObj
+                ? await staticPageToJpeg(session, pages[i])
+                : await renderCanvasToBlob(session, pages[i], CUT_LONG, CUT_JPEG_Q);
             const jpeg = new Uint8Array(await out.blob.arrayBuffer());
             rendered.push({
                 jpeg,
@@ -982,6 +1061,41 @@ function jpegSize(u8) {
 }
 
 /* ------------------------------------------------------------ запуск/сброс */
+
+function loadImageEl(url, cors) {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        if (cors) img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('страница не загрузилась'));
+        img.src = url;
+    });
+}
+
+/* Страница готовой книги (WebP) → JPEG через canvas: для сборки вырезанного PDF.
+ * CORS с GitHub Pages (*) позволяет читать canvas без «порчи». */
+async function staticPageToJpeg(session, pageNo) {
+    const img = await loadImageEl(staticPageUrl(session, pageNo), true);
+    const nw = img.naturalWidth || 1191;
+    const nh = img.naturalHeight || 1592;
+    const k = Math.min(1, CUT_LONG / Math.max(nw, nh));
+    const w = Math.max(1, Math.round(nw * k));
+    const h = Math.max(1, Math.round(nh * k));
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+    const blob = await new Promise((resolve, reject) => {
+        canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('canvas.toBlob'))), 'image/jpeg', CUT_JPEG_Q);
+    });
+    canvas.width = 0;
+    canvas.height = 0;
+    const dpi = session.staticObj.dpi || 144;
+    return { blob, ptW: nw * 72 / dpi, ptH: nh * 72 / dpi };
+}
 
 function createSession(book) {
     const driveId = String(book.driveId || '').trim();
@@ -1059,6 +1173,31 @@ async function start(session) {
     session.docError = null;
 
     showLoading(session, 'Открываем книгу…');
+
+    /* Быстрый путь: страницы книги заранее сконвертированы в WebP и лежат
+     * на отдельном статическом хостинге (репо mypars-books). pdf.js, Drive
+     * и прокси тут вообще не нужны. */
+    const found = await findStatic(session);
+    if (session.closed) return;
+    if (found) {
+        const manifest = found.manifest;
+        session.staticObj = {
+            dir: found.dir,
+            pages: Number(manifest.pages),
+            ext: String(manifest.ext).replace(/[^a-z0-9]/gi, '') || 'webp',
+            w: Number(manifest.w) || 1191,
+            h: Number(manifest.h) || 1592,
+            dpi: Number(manifest.dpi) || 144,
+            digits: Number(manifest.digits) || 3
+        };
+        session.numPages = session.staticObj.pages;
+        session.aspect = session.staticObj.w / session.staticObj.h;
+        session.mode = chooseMode(session);
+        session.views = buildViews(session.mode, session.numPages);
+        const saved = readProgress(session.driveId);
+        await showView(session, findViewIndex(session.views, saved), 0);
+        return;
+    }
 
     const metaPromise = idbGet(DB_META, metaKey(session.driveId));
     session.metaPromise = metaPromise;
