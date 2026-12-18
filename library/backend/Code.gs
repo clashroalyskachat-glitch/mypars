@@ -1829,6 +1829,19 @@ function adminDispatch_(data) {
         return { ok: true, ip: ip, blocked_until: new Date(until).toISOString() };
     }
 
+    if (op === 'unblock_ip') {
+        var unblockIp = String(data.ip || '').replace(/[^0-9a-fA-F:.]/g, '');
+        if (!unblockIp) return { ok: false, error: 'bad_ip' };
+        var blockSheet = wishAuxSheet_(WISH_BLOCK_SHEET, WISH_BLOCK_HEADERS);
+        var blockValues = blockSheet.getDataRange().getValues();
+        for (var br = 1; br < blockValues.length; br++) {
+            if (String(blockValues[br][0]).trim() === unblockIp) {
+                blockSheet.getRange(br + 1, 2, 1, 3).setValues([[new Date(0), new Date(), 'unblocked']]);
+            }
+        }
+        return { ok: true, ip: unblockIp };
+    }
+
     if (op === 'list') {
         return { ok: true, items: target === 'books' ? adminListBooks_() : adminListWishes_() };
     }
