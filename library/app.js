@@ -785,7 +785,7 @@
     var readerModule = null;
     function loadReaderModule() {
         if (!readerModule) {
-            readerModule = import('./reader.js').catch(function (err) {
+            readerModule = import('./reader.js?v=3').catch(function (err) {
                 readerModule = null;
                 throw err;
             });
@@ -1301,7 +1301,7 @@
         if (!('serviceWorker' in navigator)) return;
         if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
         window.addEventListener('load', function () {
-            navigator.serviceWorker.register('sw.js').catch(function () { /* офлайн-кэш не критичен */ });
+            navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () { /* офлайн-кэш не критичен */ });
         });
     }
 

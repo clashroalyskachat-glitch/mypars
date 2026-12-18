@@ -3,17 +3,23 @@
  *
  * Книги лежат в Google Drive, их кэшировать бессмысленно и нельзя -
  * здесь только сам сайт. Поэтому запросы к drive.google.com не трогаем.
+ *
+ * Стратегия для файлов оболочки — сначала сеть, кэш только как запасной
+ * путь офлайн. Раньше было наоборот (кэш первым с фоновым обновлением), и
+ * после деплоя браузер до следующего визита отдавал старые app.js/reader.js;
+ * из-за этого исправления читалки не доезжали до пользователей.
  */
 
-var VERSION = 'library-v10';
+var VERSION = 'library-v11';
 
+/* Версии ?v= должны совпадать с index.html и import в app.js. */
 var SHELL = [
     './',
     './index.html',
-    './styles.css',
-    './app.js',
-    './reader.js',
-    './books.js',
+    './styles.css?v=3',
+    './app.js?v=3',
+    './reader.js?v=3',
+    './books.js?v=3',
     './icon.svg',
     './icon-180.png',
     './icon-192.png',
@@ -25,7 +31,12 @@ var SHELL = [
 self.addEventListener('install', function (event) {
     event.waitUntil(
         caches.open(VERSION)
-            .then(function (cache) { return cache.addAll(SHELL); })
+            .then(function (cache) {
+                /* каждый файл отдельно: один 404 не должен отменять весь precache */
+                return Promise.all(SHELL.map(function (path) {
+                    return cache.add(path).catch(function () {});
+                }));
+            })
             .then(function () { return self.skipWaiting(); })
     );
 });
@@ -52,43 +63,30 @@ self.addEventListener('fetch', function (event) {
     var url = new URL(request.url);
     if (url.origin !== self.location.origin) return;
 
-    /* Страницы: сначала сеть, чтобы обновления прилетали сразу. */
-    if (request.mode === 'navigate') {
-        event.respondWith(
-            fetch(request)
-                .then(function (response) {
-                    var copy = response.clone();
-                    caches.open(VERSION).then(function (cache) {
-                        cache.put('./index.html', copy);
-                    });
-                    return response;
-                })
-                .catch(function () {
-                    return caches.match('./index.html').then(function (cached) {
-                        return cached || caches.match('./');
-                    });
-                })
-        );
-        return;
+    function fallback() {
+        return caches.match(request).then(function (cached) {
+            if (cached) return cached;
+            if (request.mode === 'navigate') {
+                return caches.match('./index.html').then(function (page) {
+                    return page || caches.match('./');
+                });
+            }
+            return Response.error();
+        });
     }
 
-    /* Остальное: отдаём из кэша, параллельно обновляем. */
+    /* Сначала сеть: обновления прилетают сразу. Кэш — только если сети нет. */
     event.respondWith(
-        caches.match(request).then(function (cached) {
-            var network = fetch(request).then(function (response) {
+        fetch(request)
+            .then(function (response) {
                 if (response && response.ok) {
                     var copy = response.clone();
                     caches.open(VERSION).then(function (cache) {
-                        cache.put(request, copy);
+                        cache.put(request, copy).catch(function () {});
                     });
                 }
                 return response;
-            }).catch(function () {
-                return cached;
-            });
-
-            return cached || network;
-        })
+            })
+            .catch(fallback)
     );
 });
-
