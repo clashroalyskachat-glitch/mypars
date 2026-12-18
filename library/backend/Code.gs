@@ -93,6 +93,18 @@ var WISH_MAX_ITEMS = 400;      /* сколько последних отдаём
 var WISH_REPLY_MAX = 800;      /* ответ администратора на пожелание */
 var WISH_MAX_VOTERS = 300;     /* сколько голосов помним в одной строке */
 
+/* IP-журнал и антиспам доски пожеланий.
+ * IP/UA приходят только от Cloudflare-воркера nkse-wishes-proxy:
+ * напрямую из браузера их не подделать (без proxy_tag запрос отклоняется). */
+var WISH_PROXY_TAG = '40092c2d20ac2449d74d1084525d802e';
+var WISH_IP_MAX = 3;                            /* сообщений с одного IP за окно */
+var WISH_IP_WINDOW_MS = 24 * 60 * 60 * 1000;    /* окно — сутки */
+var WISH_IP_BLOCK_MS = 5 * 24 * 60 * 60 * 1000; /* блокировка — 5 дней */
+var WISH_LOG_SHEET = 'Журнал пожеланий';
+var WISH_BLOCK_SHEET = 'Блокировки IP';
+var WISH_LOG_HEADERS = ['time', 'ip', 'country', 'city', 'asn', 'user_agent', 'name', 'kind', 'text', 'wish_id', 'status'];
+var WISH_BLOCK_HEADERS = ['ip', 'blocked_until', 'created', 'reason'];
+
 var WISH_HEADERS = [
     'id',
     'text',
@@ -575,6 +587,12 @@ function wishDispatch_(data) {
 
 
 function wishAdd_(data) {
+    /* Без метаданных от нашего воркера пожелания не принимаем. */
+    var meta = wishClientMeta_(data);
+    if (meta.tag !== WISH_PROXY_TAG || !meta.ip) {
+        return { ok: false, error: 'proxy_required' };
+    }
+
     /*
      * Писать можно только под своим ником: сервер подставляет имя из
      * сессии, присланное с клиента игнорирует — иначе легко писать
@@ -588,12 +606,35 @@ function wishAdd_(data) {
     }
 
     var text = limit_(data.text, WISH_MAX_LEN);
-    if (text.length < 3) return { ok: false, error: 'bad_text' };
-
     var kind = String(data.kind || 'idea');
     if (WISH_KINDS.indexOf(kind) === -1) kind = 'idea';
-
     var name = session ? session.nick : limit_(data.name, WISH_MAX_NAME);
+
+    if (text.length < 3) {
+        wishLog_(meta, name, kind, text, '', 'bad_text');
+        return { ok: false, error: 'bad_text' };
+    }
+
+    var blockedUntil = wishIpBlocked_(meta.ip);
+    if (blockedUntil) {
+        wishLog_(meta, name, kind, text, '', 'blocked');
+        return {
+            ok: false,
+            error: 'ip_blocked',
+            blocked_until: Utilities.formatDate(new Date(blockedUntil), timezone_(), 'yyyy-MM-dd')
+        };
+    }
+
+    if (wishIpRecentCount_(meta.ip) >= WISH_IP_MAX) {
+        var until = wishBlockIp_(meta.ip, 'autospam: > ' + WISH_IP_MAX + ' messages / 24h');
+        wishLog_(meta, name, kind, text, '', 'blocked_trigger');
+        return {
+            ok: false,
+            error: 'ip_blocked',
+            blocked_until: Utilities.formatDate(new Date(until), timezone_(), 'yyyy-MM-dd')
+        };
+    }
+
     var sheet = wishSheet_();
     var values = sheet.getDataRange().getValues();
     var index = headerIndex_(values[0] || []);
@@ -602,12 +643,16 @@ function wishAdd_(data) {
     var normalized = wishNormalize_(text);
     for (var row = 1; row < values.length; row++) {
         if (wishNormalize_(values[row][index.text]) === normalized) {
+            wishLog_(meta, name, kind, text, clean_(values[row][index.id]), 'duplicate');
             return { ok: true, duplicate: true, moderated: !WISH_AUTO_APPROVE };
         }
     }
 
     var recent = countRecent_(sheet);
-    if (recent.day >= WISH_MAX_PER_DAY) return { ok: false, error: 'too_many' };
+    if (recent.day >= WISH_MAX_PER_DAY) {
+        wishLog_(meta, name, kind, text, '', 'too_many');
+        return { ok: false, error: 'too_many' };
+    }
 
     /*
      * Сразу публикуем только спокойный поток без ссылок. Всё подозрительное
@@ -637,6 +682,7 @@ function wishAdd_(data) {
         instant,
         new Date()
     ]);
+    wishLog_(meta, name, kind, text, id, instant ? 'ok' : 'pending');
 
     if (!instant) return { ok: true, pending: true, moderated: true };
 
@@ -795,6 +841,114 @@ function wishPrepare_(ss) {
     return sheet;
 }
 
+
+/* ------------------------------------------------------------------ IP-журнал */
+
+function wishClientMeta_(data) {
+    return {
+        ip: String(data && data.client_ip != null ? data.client_ip : '').replace(/[^0-9a-fA-F:.]/g, '').slice(0, 64),
+        ua: limit_(data && data.client_ua != null ? data.client_ua : '', 400),
+        country: limit_(data && data.client_country != null ? data.client_country : '', 8),
+        city: limit_(data && data.client_city != null ? data.client_city : '', 80),
+        asn: limit_(data && data.client_asn != null ? data.client_asn : '', 32),
+        tag: String(data && data.proxy_tag != null ? data.proxy_tag : '')
+    };
+}
+
+function wishAuxSheet_(name, headers) {
+    var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+    if (!id) throw new Error('Сначала запусти setup()');
+
+    var ss = SpreadsheetApp.openById(id);
+    var sheet = ss.getSheetByName(name);
+
+    if (!sheet || sheet.getLastRow() === 0) {
+        if (!sheet) sheet = ss.insertSheet(name);
+        sheet.appendRow(headers);
+        sheet.getRange(1, 1, 1, headers.length)
+            .setFontWeight('bold')
+            .setBackground('#1a1208')
+            .setFontColor('#e3bd8c');
+        sheet.setFrozenRows(1);
+    }
+
+    return sheet;
+}
+
+/* Append-only журнал: пишем каждую попытку отправки пожелания (включая
+ * отклонённые) — по нему можно передать IP/UA/текст/время правоохранителям. */
+function wishLog_(meta, name, kind, text, wishId, status) {
+    try {
+        var sheet = wishAuxSheet_(WISH_LOG_SHEET, WISH_LOG_HEADERS);
+        sheet.appendRow([
+            new Date(),
+            wishSafe_(meta.ip, 64),
+            wishSafe_(meta.country, 8),
+            wishSafe_(meta.city, 80),
+            wishSafe_(meta.asn, 32),
+            wishSafe_(meta.ua, 400),
+            wishSafe_(name, WISH_MAX_NAME),
+            kind,
+            wishSafe_(text, WISH_MAX_LEN),
+            wishSafe_(wishId || '', 40),
+            status
+        ]);
+    } catch (e) { /* журнал не должен ломать отправку */ }
+}
+
+function wishIpBlocked_(ip) {
+    if (!ip) return 0;
+    var sheet = wishAuxSheet_(WISH_BLOCK_SHEET, WISH_BLOCK_HEADERS);
+    var values = sheet.getDataRange().getValues();
+    if (values.length < 2) return 0;
+
+    var now = new Date().getTime();
+    var until = 0;
+    for (var row = 1; row < values.length; row++) {
+        if (String(values[row][0]).trim() !== ip) continue;
+        var value = values[row][1];
+        var ms = Object.prototype.toString.call(value) === '[object Date]' ? value.getTime() : Number(value);
+        if (ms && ms > until) until = ms;
+    }
+
+    return until > now ? until : 0;
+}
+
+function wishBlockIp_(ip, reason) {
+    var sheet = wishAuxSheet_(WISH_BLOCK_SHEET, WISH_BLOCK_HEADERS);
+    var values = sheet.getDataRange().getValues();
+    var until = new Date(new Date().getTime() + WISH_IP_BLOCK_MS);
+    var now = new Date();
+
+    for (var row = 1; row < values.length; row++) {
+        if (String(values[row][0]).trim() === ip) {
+            sheet.getRange(row + 1, 2, 1, 3).setValues([[until, now, wishSafe_(reason, 120)]]);
+            return until.getTime();
+        }
+    }
+
+    sheet.appendRow([wishSafe_(ip, 64), until, now, wishSafe_(reason, 120)]);
+    return until.getTime();
+}
+
+function wishIpRecentCount_(ip) {
+    if (!ip) return 0;
+    var sheet = wishAuxSheet_(WISH_LOG_SHEET, WISH_LOG_HEADERS);
+    var values = sheet.getDataRange().getValues();
+    if (values.length < 2) return 0;
+
+    var cutoff = new Date().getTime() - WISH_IP_WINDOW_MS;
+    var count = 0;
+    for (var row = 1; row < values.length; row++) {
+        if (String(values[row][1]).trim() !== ip) continue;
+        var status = String(values[row][10] || '');
+        if (status !== 'ok' && status !== 'pending') continue;
+        var value = values[row][0];
+        var ms = Object.prototype.toString.call(value) === '[object Date]' ? value.getTime() : Number(value);
+        if (ms && ms >= cutoff) count += 1;
+    }
+    return count;
+}
 
 /* ------------------------------------------------------------------ защита */
 
@@ -1836,6 +1990,24 @@ function adminListWishes_() {
     var values = sheet.getDataRange().getValues();
     if (values.length < 2) return [];
 
+    /* IP/UA из append-only журнала (последняя запись по id пожелания). */
+    var ipMap = {};
+    try {
+        var logSheet = wishAuxSheet_(WISH_LOG_SHEET, WISH_LOG_HEADERS);
+        var logValues = logSheet.getDataRange().getValues();
+        for (var lr = 1; lr < logValues.length; lr++) {
+            var lid = clean_(logValues[lr][9]);
+            if (!lid) continue;
+            ipMap[lid] = {
+                ip: clean_(logValues[lr][1]),
+                country: clean_(logValues[lr][2]),
+                city: clean_(logValues[lr][3]),
+                asn: clean_(logValues[lr][4]),
+                ua: clean_(logValues[lr][5])
+            };
+        }
+    } catch (e) { /* журнала ещё нет — старые пожелания без IP */ }
+
     var index = headerIndex_(values[0]);
     var items = [];
 
@@ -1843,17 +2015,24 @@ function adminListWishes_() {
         var line = values[row];
         var text = clean_(line[index.text]);
         if (!text && !clean_(line[index.id])) continue;
+        var wishId = clean_(line[index.id]);
+        var meta = ipMap[wishId] || {};
 
         items.push({
             row: row + 1,
-            id: clean_(line[index.id]),
+            id: wishId,
             text: text.slice(0, WISH_MAX_LEN),
             name: clean_(line[index.name]),
             kind: clean_(line[index.kind]),
             likes: Math.max(0, Number(line[index.likes]) || 0),
             reply: index.reply != null ? clean_(line[index.reply]).slice(0, WISH_REPLY_MAX) : '',
             approved: isApproved_(line[index.approved]),
-            added: dateText_(line[index.added])
+            added: dateText_(line[index.added]),
+            ip: meta.ip || '',
+            country: meta.country || '',
+            city: meta.city || '',
+            asn: meta.asn || '',
+            ua: meta.ua || ''
         });
     }
 

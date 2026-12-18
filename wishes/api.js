@@ -5,10 +5,9 @@
  * Библиотека осталась на своём старом адресе в books.js — два проекта
  * не мешают друг другу.
  *
- * Адрес вида
- *     https://script.google.com/macros/s/.../exec
- * меняется только если пересоздать развёртывание. Пустая строка выключает
- * отправку: доска станет только для чтения.
+ * Запросы идут через Cloudflare-воркер nkse-wishes-proxy: он добавляет
+ * реальный IP/User-Agent (их Google Apps Script не видит) и пересылает
+ * в Apps Script. Пустая строка выключает отправку: доска станет только для чтения.
  */
 
-window.WISHES_API = 'https://script.google.com/macros/s/AKfycbyLgfwIeyM6irptQU_4I3giVfX2AO0wPCnkGtMRa_GrKBHGdUu9n23u0YEnOA7WtG1z/exec';
+window.WISHES_API = 'https://nkse-wishes-proxy.legendaveka777.workers.dev/';

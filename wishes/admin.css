@@ -894,3 +894,12 @@ main,
     .panel,
     .item { animation: none; }
 }
+
+/* IP/UA отправителя из журнала воркера (для разбора и передачи правоохранителям) */
+.item-ip {
+    margin: 6px 0 0;
+    font: 11px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace;
+    color: var(--muted, #91887f);
+    word-break: break-word;
+    user-select: text;
+}

@@ -355,6 +355,17 @@
             : (item.text || '');
         box.appendChild(text);
 
+        if (state.target === 'wishes' && item.ip) {
+            var ipLine = document.createElement('div');
+            ipLine.className = 'item-ip';
+            var ipParts = ['IP: ' + item.ip];
+            if (item.country) ipParts.push(item.country + (item.city ? ' / ' + item.city : ''));
+            if (item.asn) ipParts.push('AS' + item.asn);
+            if (item.ua) ipParts.push(item.ua);
+            ipLine.textContent = ipParts.join(' · ');
+            box.appendChild(ipLine);
+        }
+
         if (state.target === 'wishes' && item.reply) {
             var reply = document.createElement('div');
             reply.className = 'item-reply';

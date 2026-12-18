@@ -1,0 +1,7 @@
+name = "nkse-wishes-proxy"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# Прокси доски пожеланий: добавляет реальный IP клиента (CF-Connecting-IP),
+# User-Agent и гео-метаданные Cloudflare к запросам board:"wishes" и
+# пересылает их в Apps Script. Приложениям остальной сайт не затрагивает.

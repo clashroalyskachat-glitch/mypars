@@ -310,6 +310,7 @@
             if (!data || data.ok !== true) {
                 var error = new Error(data && data.error ? data.error : 'server');
                 error.reason = data && data.error ? data.error : 'server';
+                error.blockedUntil = data && data.blocked_until ? String(data.blocked_until) : '';
                 error.fatal = true;
                 throw error;
             }
@@ -999,6 +1000,11 @@
 
             if (reason === 'too_many') {
                 toast('Сегодня лимит пожеланий исчерпан — попробуй завтра');
+            } else if (reason === 'ip_blocked') {
+                var until = error && error.blockedUntil ? ' до ' + error.blockedUntil : '';
+                toast('Отправка заблокирована на 5 дней' + until + ': слишком много сообщений с твоего IP');
+            } else if (reason === 'proxy_required') {
+                toast('Обнови страницу (Ctrl+Shift+R) и попробуй ещё раз');
             } else if (reason === 'bad_text') {
                 toast('Слишком короткое пожелание');
             } else if (reason === 'no_session') {
