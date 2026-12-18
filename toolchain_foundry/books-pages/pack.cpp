@@ -174,21 +174,31 @@ int main(int argc, char** argv) {
         char name[32];
         std::snprintf(name, sizeof(name), "%03d", ++index);
         const fs::path dstA = outDir / (std::string(name) + ".avif");
-        const fs::path dstW = outDir / (std::string(name) + ".webp");
-        if (!encodeAvif(img, dstA, avifQ) || !encodeWebp(img, dstW, webpQ)) {
+        if (!encodeAvif(img, dstA, avifQ)) {
             std::cerr << "bookpack: encode failed for " << page << "\n";
             fs::remove_all(tmp);
             return 1;
         }
         totalAvif += fs::file_size(dstA);
-        totalWebp += fs::file_size(dstW);
+        if (webpQ > 0) {
+            const fs::path dstW = outDir / (std::string(name) + ".webp");
+            if (!encodeWebp(img, dstW, webpQ)) {
+                std::cerr << "bookpack: webp encode failed for " << page << "\n";
+                fs::remove_all(tmp);
+                return 1;
+            }
+            totalWebp += fs::file_size(dstW);
+        }
+        fs::remove(page);
     }
 
     fs::remove_all(tmp);
 
     std::ofstream manifest(outDir / "index.json");
     manifest << "{\"v\":2,\"rev\":2,\"pages\":" << index << ",\"w\":" << w << ",\"h\":" << h
-             << ",\"dpi\":144,\"ext\":\"avif\",\"fallback\":\"webp\"}";
+             << ",\"dpi\":144,\"ext\":\"avif\"";
+    if (webpQ > 0) manifest << ",\"fallback\":\"webp\"";
+    manifest << "}";
     manifest.close();
 
     std::cout << "bookpack: " << index << " pages, AVIF " << (totalAvif / 1024 / 1024)

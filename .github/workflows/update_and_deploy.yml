@@ -102,6 +102,15 @@ jobs:
         continue-on-error: true
         run: node toolchain_foundry/fetch_books.mjs
 
+      # Новые книги из общего списка автоматически пакуются в постраничные
+      # AVIF и уходят в репозиторий mypars-books (GitHub Pages). Если новых
+      # книг нет — шаг завершается за секунду, ничего не устанавливая.
+      - name: Auto-pack new library books
+        continue-on-error: true
+        env:
+          BOOKS_DEPLOY_KEY: ${{ secrets.BOOKS_DEPLOY_KEY }}
+        run: node toolchain_foundry/books-pages/autopack.mjs
+
       # Builds src/ -> dist/. If this step fails, the deploy step below never
       # runs and GitHub Pages keeps serving the last good deployment.
       - name: Build dist

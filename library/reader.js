@@ -730,7 +730,7 @@ function setLeaf(session, side, pageNo, seq, jobs) {
             return waitImage(leaf, img, url, pageNo).then((ok) => {
                 /* AVIF не открылся (старый браузер/битый файл) — переключаемся
                  * на запасной WebP и перерисовываем разворот. */
-                if (!ok && !session.closed && session.staticObj &&
+                if (!ok && !session.closed && session.staticObj && session.staticObj.fallback &&
                     session.staticObj.ext !== session.staticObj.fallback && !session.fallbackRetry) {
                     session.fallbackRetry = true;
                     session.staticObj.ext = session.staticObj.fallback;
@@ -1223,29 +1223,37 @@ async function start(session) {
         const manifest = found.manifest;
         const cleanExt = (v, d) => String(v || d).replace(/[^a-z0-9]/gi, '') || d;
         let ext = cleanExt(manifest.ext, 'webp');
-        const fallback = cleanExt(manifest.fallback, 'webp');
+        const fallback = manifest.fallback ? cleanExt(manifest.fallback, '') : '';
+        let usable = true;
         if (ext === 'avif') {
             const ok = await supportsAvif();
-            if (!ok) ext = fallback;
+            if (!ok) {
+                /* Старый браузер без AVIF: если есть WebP — берём его,
+                   иначе идём обычным путём через pdf.js. */
+                if (fallback) ext = fallback;
+                else usable = false;
+            }
         }
-        session.staticObj = {
-            dir: found.dir,
-            pages: Number(manifest.pages),
-            ext,
-            fallback,
-            rev: manifest.rev != null ? String(manifest.rev) : '',
-            w: Number(manifest.w) || 1000,
-            h: Number(manifest.h) || 1337,
-            dpi: Number(manifest.dpi) || 144,
-            digits: Number(manifest.digits) || 3
-        };
-        session.numPages = session.staticObj.pages;
-        session.aspect = session.staticObj.w / session.staticObj.h;
-        session.mode = chooseMode(session);
-        session.views = buildViews(session.mode, session.numPages);
-        const saved = readProgress(session.driveId);
-        await showView(session, findViewIndex(session.views, saved), 0);
-        return;
+        if (usable) {
+            session.staticObj = {
+                dir: found.dir,
+                pages: Number(manifest.pages),
+                ext,
+                fallback,
+                rev: manifest.rev != null ? String(manifest.rev) : '',
+                w: Number(manifest.w) || 1000,
+                h: Number(manifest.h) || 1337,
+                dpi: Number(manifest.dpi) || 144,
+                digits: Number(manifest.digits) || 3
+            };
+            session.numPages = session.staticObj.pages;
+            session.aspect = session.staticObj.w / session.staticObj.h;
+            session.mode = chooseMode(session);
+            session.views = buildViews(session.mode, session.numPages);
+            const saved = readProgress(session.driveId);
+            await showView(session, findViewIndex(session.views, saved), 0);
+            return;
+        }
     }
 
     const metaPromise = idbGet(DB_META, metaKey(session.driveId));

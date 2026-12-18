@@ -2,7 +2,16 @@
 
 Утилита на C++ (`pack.cpp`, libavif + libwebp + poppler) готовит книгу для
 быстрой читалки библиотеки: PDF → `001.avif…` (основной, в 2–2.5 раза легче
-JPEG) + `001.webp…` (запасной для старых браузеров) + `index.json`.
+JPEG) + `001.webp…` (запасной для старых браузеров, если качество WebP > 0)
++ `index.json`.
+
+`autopack.mjs` — автоматика для CI (шаг «Auto-pack new library books» в
+`update_and_deploy.yml`): находит в `library/books.json` книги, для которых в
+`mypars-books` ещё нет `pages/<driveId>/index.json`, скачивает PDF с Drive,
+собирает `bookpack`, пакует и коммитит новую папку в `mypars-books`
+(SSH-ключ `BOOKS_DEPLOY_KEY`). Дальше GitHub Pages сам публикует страницы.
+То есть книга, добавленная через админку/сайт, через ~15 минут (следующий
+запуск workflow) читается уже мгновенно, без pdf.js.
 
 Зачем: обычный сценарий читает PDF с Google Drive кусками через прокси — это
 зависит от сети и Google. Готовые страницы же лежат статикой (репозиторий
