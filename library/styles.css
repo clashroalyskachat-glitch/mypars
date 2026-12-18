@@ -1864,22 +1864,13 @@ main,
 .rd-copy-bar.is-busy { opacity: .45; pointer-events: none; }
 
 
-/* ALTCHA-капча в форме добавления книги */
-.add-captcha {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin: 2px 0 14px;
-}
-.add-captcha-label {
-    font-size: .74rem;
-    font-weight: 700;
-    letter-spacing: .06em;
-    text-transform: uppercase;
+.add-auth-note {
+    font-size: .8rem;
     color: var(--muted);
+    margin: 0 0 14px;
 }
-.add-captcha altcha-widget {
-    display: block;
-    max-width: 100%;
-    color-scheme: light dark;
+.add-auth-note a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }

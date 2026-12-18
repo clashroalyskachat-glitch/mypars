@@ -19,5 +19,5 @@ npx wrangler deploy --config toolchain_foundry/wishes-proxy/wrangler.toml
 
 Адрес: `https://nkse-wishes-proxy.legendaveka777.workers.dev`
 
-Секрет `PROXY_TAG` в `src/index.js` совпадает с `WISH_PROXY_TAG` в
+`PROXY_TAG` в `src/index.js` совпадает с `WISH_PROXY_TAG` в
 `library/backend/Code.gs` — при смене обновить оба и передеплоить Apps Script.

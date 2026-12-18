@@ -55,10 +55,24 @@
  */
 
 var SHEET_NAME = 'Книги';
-var AUTO_APPROVE = true;
+var AUTO_APPROVE = false;
 
 var BURST_PER_HOUR = 6;
 var MAX_PER_DAY = 40;
+
+/* Книги: добавление только после входа + белый список символов и стоп-слова. */
+var BOOK_REQUIRE_AUTH = true;
+var BOOK_FIELD_RE = /^[A-Za-zА-Яа-яЁёІіЇїЄєҐґ0-9 .,:;!?'"()\-–—\/&+№«»]+$/;
+var BOOK_BANNED_RE = /(бля|хуй|хуе|пизд|ебан|еба|сука|мудак|мудил|мразь|тварь|нацист|фашист|казино|casino|крипт|crypto|промокод|ставк[аи]|заработ|порн|porn|viagra|скачать|бесплатн|взлом|хакер|ддос|ddos|sql|инъекц|exploit|http|www\.|t\.me)/i;
+
+function bookTextOk_(value, max) {
+    var raw = String(value == null ? '' : value).trim();
+    if (!raw) return true;
+    if (raw.length > max) return false;
+    if (!BOOK_FIELD_RE.test(raw)) return false;
+    if (BOOK_BANNED_RE.test(raw)) return false;
+    return true;
+}
 
 var MEDIA_FOLDER_NAME = 'PPS Медиа';
 var STICKER_FOLDER_NAME = 'PPS Стикеры';
@@ -293,11 +307,18 @@ function doPost(e) {
             return respond_({ ok: false, error: 'bad_title' }, e);
         }
 
-        /* Заявка на книгу принимается только после ALTCHA-капчи:
-         * воркер nkse-wishes-proxy добавляет HMAC-подпись (captcha_ts +
-         * captcha_proof), проверяем её секретом из Script Properties. */
-        if (!booksCaptchaOk_(data)) {
-            return respond_({ ok: false, error: 'captcha_required' }, e);
+        /* Только нормальные символы и без спам-слов/ссылок в полях книги. */
+        if (!bookTextOk_(data.title, 160)
+            || !bookTextOk_(data.subtitle, 120)
+            || !bookTextOk_(data.author, 160)
+            || !bookTextOk_(data.subject, 80)
+            || !bookTextOk_(data.course, 60)) {
+            return respond_({ ok: false, error: 'bad_book_text' }, e);
+        }
+
+        /* Добавлять книги могут только вошедшие пользователи. */
+        if (BOOK_REQUIRE_AUTH && !authSession_(data.token)) {
+            return respond_({ ok: false, error: 'no_session' }, e);
         }
 
         var sheet = openSheet_();
@@ -569,43 +590,6 @@ function respond_(payload, e) {
         .setMimeType(ContentService.MimeType.JSON);
 }
 
-
-/* ------------------------------------------------------------------ капча книг */
-
-var BOOKS_CAPTCHA_PROP = 'BOOKS_CAPTCHA_SECRET';
-var BOOKS_CAPTCHA_MAX_AGE_MS = 10 * 60 * 1000;
-
-function booksCaptchaHex_(bytes) {
-    var out = '';
-    for (var i = 0; i < bytes.length; i++) {
-        var v = bytes[i] & 0xff;
-        out += (v < 16 ? '0' : '') + v.toString(16);
-    }
-    return out;
-}
-
-/* Проверяет подпись заявки на книгу от Cloudflare-воркера. */
-function booksCaptchaOk_(data) {
-    var secret = String(PropertiesService.getScriptProperties().getProperty(BOOKS_CAPTCHA_PROP) || '');
-    if (!secret) return false;
-
-    var ts = String(data && data.captcha_ts != null ? data.captcha_ts : '');
-    if (!/^\d{12,14}$/.test(ts)) return false;
-    if (Math.abs(new Date().getTime() - Number(ts)) > BOOKS_CAPTCHA_MAX_AGE_MS) return false;
-
-    var proof = String(data && data.captcha_proof != null ? data.captcha_proof : '').toLowerCase();
-    if (!/^[0-9a-f]{64}$/.test(proof)) return false;
-
-    var raw = String((data && (data.driveId || data.link)) || '');
-    var expected = booksCaptchaHex_(Utilities.computeHmacSha256Signature(raw + '|' + ts, secret));
-    if (expected.length !== proof.length) return false;
-
-    var diff = 0;
-    for (var i = 0; i < expected.length; i++) {
-        diff |= expected.charCodeAt(i) ^ proof.charCodeAt(i);
-    }
-    return diff === 0;
-}
 
 /* ==================================================================
  * ДОСКА ПОЖЕЛАНИЙ
@@ -2000,15 +1984,6 @@ function adminDispatch_(data) {
 
     var op = String(data.op || 'list');
     var target = String(data.target || 'wishes');
-
-    /* Разовая настройка секрета капчи книг (вызывается владельцем с ключом
-     * админки; значение хранится только в Script Properties). */
-    if (op === 'set_books_secret') {
-        var sec = String(data.secret || '').trim();
-        if (!/^[0-9a-fA-F]{32,128}$/.test(sec)) return { ok: false, error: 'bad_secret' };
-        PropertiesService.getScriptProperties().setProperty(BOOKS_CAPTCHA_PROP, sec);
-        return { ok: true };
-    }
 
     if (op === 'list') {
         return { ok: true, items: target === 'books' ? adminListBooks_() : adminListWishes_() };

@@ -65,7 +65,7 @@
         addCourse: document.getElementById('add-course'),
         addExport: document.getElementById('add-export'),
         addSubmit: document.getElementById('add-submit'),
-        addCaptcha: document.getElementById('add-captcha'),
+        addAuthNote: document.getElementById('add-auth-note'),
         addNoteLocal: document.getElementById('add-note-local'),
         addNoteShared: document.getElementById('add-note-shared'),
 
@@ -181,6 +181,30 @@
 
     function isShared() {
         return !!apiUrl();
+    }
+
+    /* Сессия доски пожеланий хранится в localStorage этого же origin. */
+    function authToken() {
+        try {
+            var raw = localStorage.getItem('nkse-session');
+            if (!raw) return '';
+            if (raw.charAt(0) === '{') {
+                var data = JSON.parse(raw);
+                return String((data && data.t) || '');
+            }
+            return raw;
+        } catch (e) {
+            return '';
+        }
+    }
+
+    function bookTextOk(value, max) {
+        var text = String(value || '').trim();
+        if (!text) return true;
+        if (max && text.length > max) return false;
+        if (!/^[A-Za-zА-Яа-яЁёІіЇїЄєҐґ0-9 .,:;!?'"()\-–—\/&+№«»]+$/.test(text)) return false;
+        if (/(бля|хуй|хуе|пизд|ебан|еба|сука|мудак|мудил|мразь|тварь|нацист|фашист|казино|casino|крипт|crypto|промокод|ставк[аи]|заработ|порн|porn|viagra|скачать|бесплатн|взлом|хакер|ддос|ddos|sql|инъекц|exploit|http|www\.|t\.me)/i.test(text)) return false;
+        return true;
     }
 
     function apiGetUrl(action) {
@@ -317,25 +341,7 @@
             });
     }
 
-    function readCaptchaPayload() {
-        if (!el.form) return '';
-        try {
-            var viaForm = new FormData(el.form).get('altcha');
-            if (viaForm) return String(viaForm);
-        } catch (e) { /* FormData может быть недоступен */ }
-        var input = el.form.querySelector('input[name="altcha"]');
-        if (input && input.value) return input.value;
-        return '';
-    }
-
-    function resetCaptcha() {
-        if (!el.addCaptcha) return;
-        try {
-            if (typeof el.addCaptcha.reset === 'function') el.addCaptcha.reset();
-        } catch (e) { /* виджет мог не загрузиться */ }
-    }
-
-    function postRemote(book, captcha) {
+    function postRemote(book) {
         var api = apiUrl();
         var body = JSON.stringify({
             title: book.title,
@@ -343,7 +349,7 @@
             subject: book.subject,
             course: book.course,
             driveId: book.driveId,
-            altcha: captcha || '',
+            token: authToken(),
             website: ''
         });
 
@@ -1029,7 +1035,7 @@
         el.addNoteShared.hidden = !shared;
         el.addSubmit.textContent = shared ? 'Опубликовать' : 'Добавить';
 
-        if (el.addCaptcha) el.addCaptcha.hidden = !shared;
+        el.addAuthNote.hidden = !(shared && !authToken());
         if (shared) {
             el.addNoteShared.textContent = state.remoteModerated
                 ? 'Ссылка должна быть открыта по принципу «Все, у кого есть ссылка». Книга появится после проверки.'
@@ -1052,9 +1058,13 @@
         }
         el.addLinkError.hidden = true;
         el.addLink.classList.remove('is-invalid');
+        el.addTitle.classList.remove('is-invalid');
+        el.addAuthor.classList.remove('is-invalid');
+        el.addSubject.classList.remove('is-invalid');
+        el.addCourse.classList.remove('is-invalid');
         /* Служебная кнопка для ручной правки сайта - на общей библиотеке её не показываем. */
         el.addExport.hidden = isShared() || !hasLocalBooks();
-        resetCaptcha();
+        el.addAuthNote.hidden = !(isShared() && !authToken());
         setSubmitting(false);
         syncAddUi();
         setTimeout(function () {
@@ -1088,13 +1098,14 @@
         el.addLink.classList.remove('is-invalid');
     });
 
-    el.addTitle.addEventListener('input', function () {
-        el.addTitle.classList.remove('is-invalid');
+    [el.addTitle, el.addAuthor, el.addSubject, el.addCourse].forEach(function (input) {
+        input.addEventListener('input', function () {
+            input.classList.remove('is-invalid');
+        });
     });
 
     function finishRemote(data) {
         setSubmitting(false);
-        resetCaptcha();
 
         if (!data || data.ignored) {
             closeDialog();
@@ -1143,20 +1154,21 @@
         toast('Книга опубликована для всех');
     }
 
-    function submitRemote(book, captcha) {
+    function submitRemote(book) {
         setSubmitting(true);
-        postRemote(book, captcha).then(finishRemote).catch(function (error) {
+        postRemote(book).then(finishRemote).catch(function (error) {
             setSubmitting(false);
             if (error && error.reason === 'too_many') {
                 toast('Сегодня лимит добавлений исчерпан — попробуй завтра');
                 return;
             }
-            if (error && error.reason === 'captcha_required') {
-                resetCaptcha();
-                toast('Проверка «я не робот» не пройдена — пройди ещё раз');
-                if (el.addCaptcha && el.addCaptcha.scrollIntoView) {
-                    el.addCaptcha.scrollIntoView({ block: 'center' });
-                }
+            if (error && error.reason === 'no_session') {
+                el.addAuthNote.hidden = false;
+                toast('Войди, чтобы добавить книгу');
+                return;
+            }
+            if (error && error.reason === 'bad_book_text') {
+                toast('Недопустимые символы или слова — проверь поля книги');
                 return;
             }
             toast('Не удалось отправить. Проверь интернет и попробуй ещё раз');
@@ -1207,30 +1219,44 @@
             return;
         }
 
+        var titleValue = el.addTitle.value;
+        var authorValue = el.addAuthor.value;
+        var subjectValue = el.addSubject.value;
+        var courseValue = el.addCourse.value;
+        var badField = null;
+        if (!bookTextOk(titleValue, 160)) badField = el.addTitle;
+        else if (!bookTextOk(authorValue, 160)) badField = el.addAuthor;
+        else if (!bookTextOk(subjectValue, 80)) badField = el.addSubject;
+        else if (!bookTextOk(courseValue, 60)) badField = el.addCourse;
+
+        if (badField) {
+            badField.classList.add('is-invalid');
+            badField.focus();
+            toast('Недопустимые символы или слова — проверь поля книги');
+            return;
+        }
+
         var book = {
             title: title,
-            author: el.addAuthor.value.trim(),
-            subject: el.addSubject.value.trim() || 'Без предмета',
-            course: el.addCourse.value.trim(),
+            author: authorValue.trim(),
+            subject: subjectValue.trim() || 'Без предмета',
+            course: courseValue.trim(),
             driveId: driveId,
             added: new Date().toISOString().slice(0, 10)
         };
 
         if (isShared()) {
-            var captcha = readCaptchaPayload();
-            if (!captcha) {
-                toast('Поставь галочку в проверке «я не робот»');
-                if (el.addCaptcha) {
-                    if (el.addCaptcha.scrollIntoView) {
-                        el.addCaptcha.scrollIntoView({ block: 'center', behavior: 'smooth' });
-                    }
-                    try {
-                        if (typeof el.addCaptcha.verify === 'function') el.addCaptcha.verify();
-                    } catch (e) { /* пользователь нажмёт галочку вручную */ }
+            if (!authToken()) {
+                el.addAuthNote.hidden = false;
+                toast('Войди, чтобы добавить книгу');
+                var authLink = el.addAuthNote.querySelector('a');
+                if (el.addAuthNote.scrollIntoView) {
+                    el.addAuthNote.scrollIntoView({ block: 'center', behavior: 'smooth' });
                 }
+                if (authLink) authLink.focus();
                 return;
             }
-            submitRemote(book, captcha);
+            submitRemote(book);
         } else {
             submitLocal(book);
         }
