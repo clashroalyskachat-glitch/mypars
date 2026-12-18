@@ -1110,6 +1110,7 @@ function authLogin_(nick, pass) {
     var user = authFindUser_(sheet, nick.toLowerCase());
 
     if (!user) return { ok: false, error: 'wrong_pass' };
+    if (user.role === 'blocked') return { ok: false, error: 'blocked' };
 
     var now = new Date().getTime();
     var lockedUntil = user.lockuntil instanceof Date ? user.lockuntil.getTime() : 0;
@@ -1663,6 +1664,18 @@ function authLogout_(token) {
     }
 }
 
+function authDropSessions_(uid) {
+    var value = String(uid || '');
+    if (!value) return;
+    var sheet = authOpen_(AUTH_SESS_SHEET);
+    var values = sheet.getDataRange().getValues();
+    if (values.length < 2) return;
+    var index = headerIndex_(values[0]);
+    for (var row = values.length; row > 1; row--) {
+        if (clean_(values[row - 1][index.uid]) === value) sheet.deleteRow(row);
+    }
+}
+
 function authCleanSessions_(sheet) {
     var values = sheet.getDataRange().getValues();
     if (values.length < 2) return;
@@ -1796,6 +1809,25 @@ function adminDispatch_(data) {
 
     var op = String(data.op || 'list');
     var target = String(data.target || 'wishes');
+
+    if (op === 'ban_user' || op === 'unban_user') {
+        var nick = String(data.nick || '').trim();
+        if (!nick) return { ok: false, error: 'bad_nick' };
+        var usersSheet = authOpen_(AUTH_USERS_SHEET);
+        var foundUser = authFindUser_(usersSheet, nick.toLowerCase());
+        if (!foundUser) return { ok: false, error: 'not_found' };
+        var newRole = op === 'ban_user' ? 'blocked' : 'user';
+        usersSheet.getRange(foundUser.row, foundUser.index.role + 1).setValue(newRole);
+        if (op === 'ban_user') authDropSessions_(foundUser.id);
+        return { ok: true, user: { id: foundUser.id, nick: foundUser.nick, role: newRole } };
+    }
+
+    if (op === 'block_ip') {
+        var ip = String(data.ip || '').replace(/[^0-9a-fA-F:.]/g, '');
+        if (!ip) return { ok: false, error: 'bad_ip' };
+        var until = wishBlockIp_(ip, 'manual: ' + String(data.reason || 'spam').slice(0, 80));
+        return { ok: true, ip: ip, blocked_until: new Date(until).toISOString() };
+    }
 
     if (op === 'list') {
         return { ok: true, items: target === 'books' ? adminListBooks_() : adminListWishes_() };
