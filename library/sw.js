@@ -5,7 +5,7 @@
  * здесь только сам сайт. Поэтому запросы к drive.google.com не трогаем.
  */
 
-var VERSION = 'library-v9';
+var VERSION = 'library-v10';
 
 var SHELL = [
     './',

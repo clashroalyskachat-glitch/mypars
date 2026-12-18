@@ -1,0 +1,6 @@
+name = "nkse-drive-proxy"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# Прокси Range-запросов к Google Drive для книжной читалки библиотеки.
+# Своего хранилища нет: только пересылка запросов и CORS-заголовки.

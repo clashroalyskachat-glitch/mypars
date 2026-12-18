@@ -15,11 +15,16 @@
  */
 
 const DRIVE_URL = (id) => {
-    const base = window.NKSE_DRIVE_BASE || 'https://drive.usercontent.google.com/download?id=';
-    return base + encodeURIComponent(id) + '&export=download';
+    if (window.NKSE_DRIVE_BASE) return window.NKSE_DRIVE_BASE + encodeURIComponent(id) + '&export=download';
+    /* Прямой drive.usercontent.google.com из браузера отвечает 403: Chrome
+     * шлёт Sec-Fetch-Site: cross-site, Google такие запросы режет. Поэтому
+     * файл идёт через свой Cloudflare-воркер (toolchain_foundry/drive-proxy):
+     * он ходит к Drive серверной стороной и возвращает CORS-заголовки. */
+    return 'https://nkse-drive-proxy.legendaveka777.workers.dev/?id=' + encodeURIComponent(id);
 };
 
-const CHUNK = 262144;               /* размер куска Range-запроса */
+const CHUNK = 524288;               /* размер куска Range-запроса: 512 КБ — на один
+                                     * запрос меньше на каждый разворот, чем 64/256 КБ */
 const TARGET_LONG = 1600;           /* длинная сторона картинки страницы, px */
 const CUT_LONG = 1800;              /* то же для вырезаемых страниц */
 const JPEG_Q = 0.86;
@@ -141,6 +146,46 @@ async function getContentLength(url) {
     return len;
 }
 
+function fetchChunk(session, url, begin, end) {
+    const key = begin + '-' + end;
+    const hit = session.chunkCache.get(key);
+    if (hit) return Promise.resolve(hit);
+    const inflight = session.chunkInflight.get(key);
+    if (inflight) return inflight;
+
+    const job = fetchRange(session, url, begin, end)
+        .then((buf) => {
+            const bytes = new Uint8Array(buf);
+            session.chunkCache.set(key, bytes);
+            if (session.chunkCache.size > 16) {
+                session.chunkCache.delete(session.chunkCache.keys().next().value);
+            }
+            return bytes;
+        })
+        .finally(() => {
+            session.chunkInflight.delete(key);
+        });
+    session.chunkInflight.set(key, job);
+    return job;
+}
+
+/* Заранее тянем в параллель кусок в начале и хвост файла (оглавление PDF
+ * лежит в конце): pdf.js всё равно попросит их первыми, а так они едут
+ * одновременно, а не друг за другом. Лишние ~1 МБ на большую книгу. */
+function warmChunks(session, url, length) {
+    const ranges = [];
+    const tailStart = Math.floor(Math.max(0, length - 1) / CHUNK) * CHUNK;
+    ranges.push([0, Math.min(CHUNK, length)]);
+    if (tailStart > 0) {
+        ranges.push([tailStart, length]);
+        ranges.push([Math.max(0, tailStart - CHUNK), tailStart]);
+    }
+    for (const [b, e] of ranges) {
+        if (e <= b) continue;
+        fetchChunk(session, url, b, e).catch(() => {});
+    }
+}
+
 function makeTransport(session, url, length) {
     const Base = pdfjsLib.PDFDataRangeTransport;
     class DriveTransport extends Base {
@@ -149,6 +194,7 @@ function makeTransport(session, url, length) {
             this.aborted = false;
             this.active = 0;
             this.queue = [];
+            warmChunks(session, url, length);
         }
         abort() {
             this.aborted = true;
@@ -159,17 +205,25 @@ function makeTransport(session, url, length) {
         }
         requestDataRange(begin, end) {
             if (this.aborted) return;
+            end = Math.min(end, length);
+            const cached = session.chunkCache.get(begin + '-' + end);
+            if (cached) {
+                Promise.resolve().then(() => {
+                    if (!this.aborted) this.onDataRange(begin, cached.slice());
+                });
+                return;
+            }
             this.queue.push([begin, end]);
             this.pump();
         }
         pump() {
-            while (!this.aborted && this.active < 3 && this.queue.length) {
+            while (!this.aborted && this.active < 4 && this.queue.length) {
                 const [begin, end] = this.queue.shift();
                 this.active += 1;
-                fetchRange(session, url, begin, Math.min(end, length))
-                    .then((buf) => {
+                fetchChunk(session, url, begin, Math.min(end, length))
+                    .then((bytes) => {
                         if (this.aborted) return;
-                        this.onDataRange(begin, new Uint8Array(buf));
+                        this.onDataRange(begin, bytes.slice());
                     })
                     .catch((err) => {
                         if (this.aborted) return;
@@ -689,24 +743,37 @@ function onResize() {
 
 function schedulePrefetch(session) {
     clearTimeout(session.prefetchTimer);
-    session.prefetchTimer = setTimeout(() => { prefetchAround(session); }, 200);
+    /* Заранее готовим только следующий разворот и только когда поток
+     * свободен: на слабом телефоне рендер нескольких страниц подряд
+     * подвешивал листание (каждый кадр — canvas 1600px + JPEG). */
+    session.prefetchTimer = setTimeout(() => {
+        const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 0));
+        idle(() => prefetchAround(session), { timeout: 1200 });
+    }, 380);
+}
+
+function skipPrefetch() {
+    const conn = navigator.connection;
+    if (!conn) return false;
+    if (conn.saveData) return true;
+    return /(^|-)2g$/.test(conn.effectiveType || '');
 }
 
 async function prefetchAround(session) {
-    if (session.closed || !session.pdf) return;
+    if (session.closed || !session.pdf || skipPrefetch()) return;
     const targets = [];
-    for (const d of [1, 2, -1]) {
-        const view = session.views[session.index + d];
-        if (!view) continue;
-        for (const p of [view.left, view.right]) {
+    const next = session.views[session.index + 1];
+    if (next) {
+        for (const p of [next.left, next.right]) {
             if (p && !session.images.has(p) && !session.pending.has(p)) targets.push(p);
         }
     }
-    for (const p of targets) {
+    for (let i = 0; i < targets.length; i += 1) {
         if (session.closed) return;
+        const p = targets[i];
         if (session.images.has(p) || session.pending.has(p)) continue;
         getPageUrl(session, p).catch(() => {});
-        await delay(40);
+        await delay(60);
     }
 }
 
@@ -912,6 +979,8 @@ function createSession(book) {
         seq: 0,
         images: new Map(),
         pending: new Map(),
+        chunkCache: new Map(),
+        chunkInflight: new Map(),
         renderChain: Promise.resolve(),
         prefetchTimer: null,
         abortController: null
@@ -1034,10 +1103,11 @@ function fail(session, err) {
     session.failed = true;
     const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
     const text = offline ? 'Нет сети' : 'Не удалось открыть книгу';
+    const reason = err && err.message ? ' (' + String(err.message).slice(0, 70) + ')' : '';
     showLoading(
         session,
         text,
-        'Проверь соединение и попробуй ещё раз или открой «В Drive».'
+        'Проверь соединение и попробуй ещё раз или открой «В Drive».' + reason
     );
     if (ui) ui.retry.hidden = false;
     if (session.transport) { try { session.transport.abort(); } catch (e) {} }
