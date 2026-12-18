@@ -11332,17 +11332,17 @@
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Обществоз-е",
-        "teacher": "Трикоз Е В",
-        "room": "А420"
+        "subject": "Инф-ка",
+        "teacher": "Красноперова В И",
+        "room": "А404",
+        "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "Основы БиЗР",
-        "teacher": "Гераскина А А",
-        "room": "А201",
-        "substituted": true
+        "subject": "Обществоз-е",
+        "teacher": "Трикоз Е В",
+        "room": "А420"
       }
     ]
   },
@@ -11650,9 +11650,10 @@
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Физика",
-        "teacher": "Болгова С Р",
-        "room": "А409"
+        "subject": "Обществоз-е",
+        "teacher": "Трикоз Е В",
+        "room": "А420",
+        "substituted": true
       },
       {
         "number": "3",
