@@ -1576,7 +1576,7 @@ main,
 .rd-bar {
     position: absolute;
     left: 50%;
-    bottom: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     transform: translateX(-50%);
     z-index: 6;
     display: flex;
@@ -1774,7 +1774,7 @@ main,
 
 /* На телефоне панель компактнее */
 @media (max-width: 640px) {
-    .rd-bar { bottom: 8px; gap: 2px; padding: 4px 6px; }
+    .rd-bar { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); gap: 2px; padding: 4px 6px; }
     .rd-count { font-size: .74rem; }
     .rd-page { width: calc(3ch + 12px); font-size: .8rem; height: 28px; }
     .rd-tool { padding: 0 9px; font-size: .76rem; }
@@ -1835,4 +1835,28 @@ main,
 @media (max-width: 640px) {
     .reader-fs { padding: 0 10px; min-width: 38px; justify-content: center; }
     .reader-fs-label { display: none; }
+}
+
+/* Кнопка полного экрана в нижней панели (доступна и в полноэкранном режиме) */
+.rd-fs-bar .ico-collapse { display: none; }
+.rd-fs-bar[aria-pressed="true"] .ico-expand { display: none; }
+.rd-fs-bar[aria-pressed="true"] .ico-collapse { display: inline; }
+
+/* В полноэкранном режиме шапка скрывается — книга занимает весь экран */
+.reader:fullscreen .reader-head,
+.reader:-webkit-full-screen .reader-head,
+.reader.is-pseudo-fs .reader-head { display: none; }
+
+.reader:fullscreen .reader-panel,
+.reader:-webkit-full-screen .reader-panel,
+.reader.is-pseudo-fs .reader-panel {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+}
+
+.reader.is-pseudo-fs {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
 }

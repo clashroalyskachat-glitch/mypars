@@ -518,6 +518,7 @@ function ensureUi() {
         loadingNote: $('reader-loading-note'),
         retry: $('reader-retry'),
         fsBtn: $('reader-fullscreen'),
+        fsBarBtn: $('rd-fs-bar'),
         rd: $('rd'),
         stage: $('rd-stage'),
         book: $('rd-book'),
@@ -550,6 +551,7 @@ function ensureUi() {
     ui.next.addEventListener('click', (e) => { e.stopPropagation(); turn(1); });
     ui.spreadBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleSpread(); });
     if (ui.fsBtn) ui.fsBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleFullscreen(); });
+    if (ui.fsBarBtn) ui.fsBarBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleFullscreen(); });
     document.addEventListener('fullscreenchange', onFsChange);
     document.addEventListener('webkitfullscreenchange', onFsChange);
 
@@ -693,29 +695,39 @@ function isFsActive() {
 }
 
 function updateFsButton() {
-    if (!ui || !ui.fsBtn) return;
+    if (!ui) return;
     const active = isFsActive();
-    ui.fsBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    ui.fsBtn.title = active ? 'Выйти из полноэкранного режима (Esc / F)' : 'Во весь экран (F)';
-    ui.fsBtn.setAttribute('aria-label', active ? 'Выйти из полноэкранного режима' : 'Во весь экран');
-    const label = ui.fsBtn.querySelector('.reader-fs-label');
-    if (label) label.textContent = active ? 'Свернуть' : 'Во весь экран';
+    [ui.fsBtn, ui.fsBarBtn].forEach((btn) => {
+        if (!btn) return;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.title = active ? 'Выйти из полноэкранного режима (Esc / F)' : 'Во весь экран (F)';
+        btn.setAttribute('aria-label', active ? 'Выйти из полноэкранного режима' : 'Во весь экран');
+        const label = btn.querySelector('.reader-fs-label');
+        if (label) label.textContent = active ? 'Свернуть' : 'Во весь экран';
+    });
+}
+
+function refreshFsLayout() {
+    /* после смены режима (шапка скрылась) пересчитать размер книги */
+    requestAnimationFrame(() => {
+        if (current && !current.closed) layoutBook(current);
+    });
 }
 
 function onFsChange() {
     if (!ui) return;
     if (fsElement() === ui.reader) ui.reader.classList.remove('is-pseudo-fs');
     updateFsButton();
-    if (current && !current.closed) layoutBook(current);
+    refreshFsLayout();
 }
 
 function enterPseudoFs() {
     if (!ui || !ui.reader) return;
-    /* iOS Safari не умеет fullscreen для элементов — растягиваем панель на
-       весь вьюпорт (адресная строка остаётся, но всё остальное скрыто). */
+    /* iOS Safari не умеет fullscreen для элементов — разворачиваем панель на
+       весь экран (100dvh, без шапки), как настоящий полноэкранный режим. */
     ui.reader.classList.add('is-pseudo-fs');
     updateFsButton();
-    if (current && !current.closed) layoutBook(current);
+    refreshFsLayout();
 }
 
 function toggleFullscreen() {
@@ -734,7 +746,7 @@ function toggleFullscreen() {
     if (el.classList.contains('is-pseudo-fs')) {
         el.classList.remove('is-pseudo-fs');
         updateFsButton();
-        if (current && !current.closed) layoutBook(current);
+        refreshFsLayout();
         return;
     }
     const req = el.requestFullscreen || el.webkitRequestFullscreen;
@@ -766,7 +778,7 @@ export function exitFullscreen() {
     if (el.classList.contains('is-pseudo-fs')) {
         el.classList.remove('is-pseudo-fs');
         updateFsButton();
-        if (current && !current.closed) layoutBook(current);
+        refreshFsLayout();
     }
     if (fsElement() === el) {
         const ex = document.exitFullscreen || document.webkitExitFullscreen;

@@ -17,7 +17,7 @@
     <link rel="apple-touch-icon" href="icon-180.png">
     <link rel="preconnect" href="https://drive.google.com">
     <link rel="dns-prefetch" href="https://drive.google.com">
-    <link rel="stylesheet" href="styles.css?v=11">
+    <link rel="stylesheet" href="styles.css?v=12">
 
     <script>
         /*
@@ -255,6 +255,10 @@
                     <span class="rd-sep" aria-hidden="true"></span>
                     <button class="rd-tool" id="rd-spread" type="button" title="Книжный разворот или одна страница">Разворот</button>
                     <button class="rd-tool" id="rd-cut-btn" type="button" title="Вырезать страницы в отдельный PDF">Вырезать</button>
+                    <button class="rd-nav rd-fs-bar" id="rd-fs-bar" type="button" aria-label="Во весь экран" title="Во весь экран (F)" aria-pressed="false">
+                        <svg class="ico-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                        <svg class="ico-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+                    </button>
                 </div>
 
                 <form class="rd-cut" id="rd-cut" hidden>
@@ -336,7 +340,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="books.js?v=11"></script>
-<script src="app.js?v=11"></script>
+<script src="books.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>
