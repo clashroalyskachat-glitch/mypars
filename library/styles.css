@@ -1803,3 +1803,36 @@ main,
             0 2px 6px rgb(0 0 0 / .3);
     }
 }
+
+/* =========================================================================
+   Полноэкранный режим читалки
+   ========================================================================= */
+
+.reader-fs { min-height: 36px; padding: 0 13px; font-size: .82rem; }
+.reader-fs .ico-collapse { display: none; }
+.reader-fs[aria-pressed="true"] .ico-expand { display: none; }
+.reader-fs[aria-pressed="true"] .ico-collapse { display: inline; }
+
+/* Панель читалки занимает весь экран (Fullscreen API или фолбэк для iOS) */
+.reader:fullscreen,
+.reader:-webkit-full-screen,
+.reader.is-pseudo-fs { padding: 0; }
+
+.reader:fullscreen .reader-backdrop,
+.reader:-webkit-full-screen .reader-backdrop,
+.reader.is-pseudo-fs .reader-backdrop { display: none; }
+
+.reader:fullscreen .reader-panel,
+.reader:-webkit-full-screen .reader-panel,
+.reader.is-pseudo-fs .reader-panel {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    border-radius: 0;
+    border: 0;
+}
+
+@media (max-width: 640px) {
+    .reader-fs { padding: 0 10px; min-width: 38px; justify-content: center; }
+    .reader-fs-label { display: none; }
+}

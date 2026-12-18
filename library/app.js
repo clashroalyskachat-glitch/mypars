@@ -824,7 +824,7 @@
     var readerModule = null;
     function loadReaderModule() {
         if (!readerModule) {
-            readerModule = import('./reader.js?v=10').catch(function (err) {
+            readerModule = import('./reader.js?v=11').catch(function (err) {
                 readerModule = null;
                 throw err;
             });
@@ -1260,6 +1260,17 @@
             if (el.dialog.open) return;
             if (!el.reader.hidden) {
                 event.preventDefault();
+                if (readerModule) {
+                    readerModule.then(function (mod) {
+                        if (mod.isFullscreen && mod.isFullscreen()) {
+                            mod.exitFullscreen();
+                            return;
+                        }
+                        closeReader();
+                    }).catch(function () { closeReader(); });
+                    return;
+                }
+                if (document.fullscreenElement || document.webkitFullscreenElement) return;
                 closeReader();
             }
             return;

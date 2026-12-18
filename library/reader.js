@@ -517,6 +517,7 @@ function ensureUi() {
         loadingText: $('reader-loading-text'),
         loadingNote: $('reader-loading-note'),
         retry: $('reader-retry'),
+        fsBtn: $('reader-fullscreen'),
         rd: $('rd'),
         stage: $('rd-stage'),
         book: $('rd-book'),
@@ -548,6 +549,9 @@ function ensureUi() {
     ui.prev.addEventListener('click', (e) => { e.stopPropagation(); turn(-1); });
     ui.next.addEventListener('click', (e) => { e.stopPropagation(); turn(1); });
     ui.spreadBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleSpread(); });
+    if (ui.fsBtn) ui.fsBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleFullscreen(); });
+    document.addEventListener('fullscreenchange', onFsChange);
+    document.addEventListener('webkitfullscreenchange', onFsChange);
 
     /* Поле «страница» внизу: набрал номер → Enter/ушёл с поля — переход. */
     if (ui.pageInput) {
@@ -646,6 +650,12 @@ function ensureUi() {
         const tag = target && target.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (target && target.isContentEditable)) return;
 
+        if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') {
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            e.preventDefault();
+            toggleFullscreen();
+            return;
+        }
         if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
             e.preventDefault();
             turn(1);
@@ -669,6 +679,104 @@ function ensureUi() {
     window.addEventListener('orientationchange', () => setTimeout(onResize, 120));
 
     return ui;
+}
+
+/* ------------------------------------------------------- полноэкранный режим */
+
+function fsElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+}
+
+function isFsActive() {
+    if (!ui || !ui.reader) return false;
+    return fsElement() === ui.reader || ui.reader.classList.contains('is-pseudo-fs');
+}
+
+function updateFsButton() {
+    if (!ui || !ui.fsBtn) return;
+    const active = isFsActive();
+    ui.fsBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    ui.fsBtn.title = active ? 'Выйти из полноэкранного режима (Esc / F)' : 'Во весь экран (F)';
+    ui.fsBtn.setAttribute('aria-label', active ? 'Выйти из полноэкранного режима' : 'Во весь экран');
+    const label = ui.fsBtn.querySelector('.reader-fs-label');
+    if (label) label.textContent = active ? 'Свернуть' : 'Во весь экран';
+}
+
+function onFsChange() {
+    if (!ui) return;
+    if (fsElement() === ui.reader) ui.reader.classList.remove('is-pseudo-fs');
+    updateFsButton();
+    if (current && !current.closed) layoutBook(current);
+}
+
+function enterPseudoFs() {
+    if (!ui || !ui.reader) return;
+    /* iOS Safari не умеет fullscreen для элементов — растягиваем панель на
+       весь вьюпорт (адресная строка остаётся, но всё остальное скрыто). */
+    ui.reader.classList.add('is-pseudo-fs');
+    updateFsButton();
+    if (current && !current.closed) layoutBook(current);
+}
+
+function toggleFullscreen() {
+    if (!ui || !ui.reader) return;
+    const el = ui.reader;
+    if (fsElement() === el) {
+        const ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) {
+            try {
+                const p = ex.call(document);
+                if (p && p.catch) p.catch(() => {});
+            } catch (e) {}
+        }
+        return;
+    }
+    if (el.classList.contains('is-pseudo-fs')) {
+        el.classList.remove('is-pseudo-fs');
+        updateFsButton();
+        if (current && !current.closed) layoutBook(current);
+        return;
+    }
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!req) { enterPseudoFs(); return; }
+    let settled = false;
+    try {
+        const p = req.call(el);
+        if (p && typeof p.then === 'function') {
+            p.then(() => { settled = true; onFsChange(); }).catch(() => {
+                if (!settled) enterPseudoFs();
+            });
+        } else {
+            setTimeout(() => {
+                if (fsElement() !== el && !el.classList.contains('is-pseudo-fs')) enterPseudoFs();
+            }, 250);
+        }
+    } catch (e) {
+        enterPseudoFs();
+    }
+}
+
+export function isFullscreen() {
+    return isFsActive();
+}
+
+export function exitFullscreen() {
+    if (!ui || !ui.reader) return;
+    const el = ui.reader;
+    if (el.classList.contains('is-pseudo-fs')) {
+        el.classList.remove('is-pseudo-fs');
+        updateFsButton();
+        if (current && !current.closed) layoutBook(current);
+    }
+    if (fsElement() === el) {
+        const ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) {
+            try {
+                const p = ex.call(document);
+                if (p && p.catch) p.catch(() => {});
+            } catch (e) {}
+        }
+    }
 }
 
 function updateCounter(session) {
@@ -1563,6 +1671,8 @@ function fail(session, err) {
 export async function open(book) {
     ensureUi();
     if (current) close();
+    if (ui.reader.classList.contains('is-pseudo-fs')) ui.reader.classList.remove('is-pseudo-fs');
+    updateFsButton();
     const session = createSession(book);
     current = session;
     session.mode = chooseMode(session);
@@ -1572,6 +1682,19 @@ export async function open(book) {
 export function close() {
     const session = current;
     current = null;
+    if (ui && ui.reader) {
+        if (fsElement() === ui.reader) {
+            const ex = document.exitFullscreen || document.webkitExitFullscreen;
+            if (ex) {
+                try {
+                    const p = ex.call(document);
+                    if (p && p.catch) p.catch(() => {});
+                } catch (e) {}
+            }
+        }
+        ui.reader.classList.remove('is-pseudo-fs');
+        updateFsButton();
+    }
     if (session) {
         session.closed = true;
         try { finishFlipNow(session); } catch (e) {}

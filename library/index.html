@@ -17,7 +17,7 @@
     <link rel="apple-touch-icon" href="icon-180.png">
     <link rel="preconnect" href="https://drive.google.com">
     <link rel="dns-prefetch" href="https://drive.google.com">
-    <link rel="stylesheet" href="styles.css?v=10">
+    <link rel="stylesheet" href="styles.css?v=11">
 
     <script>
         /*
@@ -186,6 +186,15 @@
                 <h2 class="reader-title" id="reader-title"></h2>
             </div>
             <div class="reader-actions">
+                <button class="btn btn-quiet reader-fs" id="reader-fullscreen" type="button" aria-label="Во весь экран" title="Во весь экран (F)" aria-pressed="false">
+                    <svg class="ico-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/>
+                    </svg>
+                    <svg class="ico-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>
+                    </svg>
+                    <span class="reader-fs-label">Во весь экран</span>
+                </button>
                 <a class="btn btn-quiet reader-external" id="reader-open" href="#" target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M14 4h6v6M20 4l-8.5 8.5"/>
@@ -327,7 +336,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="books.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="books.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
