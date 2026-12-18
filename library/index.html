@@ -34,7 +34,7 @@
     <link rel="apple-touch-icon" href="icon-180.png">
     <link rel="preconnect" href="https://drive.google.com">
     <link rel="dns-prefetch" href="https://drive.google.com">
-    <link rel="stylesheet" href="styles.css?v=14">
+    <link rel="stylesheet" href="styles.css?v=15">
 
     <script>
         /*
@@ -351,6 +351,17 @@
             </label>
         </div>
 
+        <div class="add-captcha">
+            <span class="add-captcha-label">Проверка «я не робот»</span>
+            <altcha-widget
+                id="add-captcha"
+                challenge="https://nkse-wishes-proxy.legendaveka777.workers.dev/altcha/challenge"
+                name="altcha"
+                language="ru"
+                workers="2"
+            ></altcha-widget>
+        </div>
+
         <footer class="add-actions">
             <button class="btn btn-quiet" type="button" id="add-export" hidden>Скопировать код</button>
             <button class="btn btn-solid" type="submit" id="add-submit">Добавить</button>
@@ -360,7 +371,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="books.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<script src="vendor/altcha/altcha.js"></script>
+<script src="vendor/altcha/ru.js"></script>
+<script src="books.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

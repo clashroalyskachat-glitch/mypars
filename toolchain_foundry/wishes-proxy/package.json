@@ -1,0 +1,8 @@
+{
+  "name": "nkse-wishes-proxy",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "altcha-lib": "2.10.0"
+  }
+}

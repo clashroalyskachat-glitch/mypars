@@ -65,6 +65,7 @@
         addCourse: document.getElementById('add-course'),
         addExport: document.getElementById('add-export'),
         addSubmit: document.getElementById('add-submit'),
+        addCaptcha: document.getElementById('add-captcha'),
         addNoteLocal: document.getElementById('add-note-local'),
         addNoteShared: document.getElementById('add-note-shared'),
 
@@ -316,7 +317,25 @@
             });
     }
 
-    function postRemote(book) {
+    function readCaptchaPayload() {
+        if (!el.form) return '';
+        try {
+            var viaForm = new FormData(el.form).get('altcha');
+            if (viaForm) return String(viaForm);
+        } catch (e) { /* FormData может быть недоступен */ }
+        var input = el.form.querySelector('input[name="altcha"]');
+        if (input && input.value) return input.value;
+        return '';
+    }
+
+    function resetCaptcha() {
+        if (!el.addCaptcha) return;
+        try {
+            if (typeof el.addCaptcha.reset === 'function') el.addCaptcha.reset();
+        } catch (e) { /* виджет мог не загрузиться */ }
+    }
+
+    function postRemote(book, captcha) {
         var api = apiUrl();
         var body = JSON.stringify({
             title: book.title,
@@ -324,6 +343,7 @@
             subject: book.subject,
             course: book.course,
             driveId: book.driveId,
+            altcha: captcha || '',
             website: ''
         });
 
@@ -1009,6 +1029,7 @@
         el.addNoteShared.hidden = !shared;
         el.addSubmit.textContent = shared ? 'Опубликовать' : 'Добавить';
 
+        if (el.addCaptcha) el.addCaptcha.hidden = !shared;
         if (shared) {
             el.addNoteShared.textContent = state.remoteModerated
                 ? 'Ссылка должна быть открыта по принципу «Все, у кого есть ссылка». Книга появится после проверки.'
@@ -1033,6 +1054,7 @@
         el.addLink.classList.remove('is-invalid');
         /* Служебная кнопка для ручной правки сайта - на общей библиотеке её не показываем. */
         el.addExport.hidden = isShared() || !hasLocalBooks();
+        resetCaptcha();
         setSubmitting(false);
         syncAddUi();
         setTimeout(function () {
@@ -1072,6 +1094,7 @@
 
     function finishRemote(data) {
         setSubmitting(false);
+        resetCaptcha();
 
         if (!data || data.ignored) {
             closeDialog();
@@ -1120,12 +1143,20 @@
         toast('Книга опубликована для всех');
     }
 
-    function submitRemote(book) {
+    function submitRemote(book, captcha) {
         setSubmitting(true);
-        postRemote(book).then(finishRemote).catch(function (error) {
+        postRemote(book, captcha).then(finishRemote).catch(function (error) {
             setSubmitting(false);
             if (error && error.reason === 'too_many') {
                 toast('Сегодня лимит добавлений исчерпан — попробуй завтра');
+                return;
+            }
+            if (error && error.reason === 'captcha_required') {
+                resetCaptcha();
+                toast('Проверка «я не робот» не пройдена — пройди ещё раз');
+                if (el.addCaptcha && el.addCaptcha.scrollIntoView) {
+                    el.addCaptcha.scrollIntoView({ block: 'center' });
+                }
                 return;
             }
             toast('Не удалось отправить. Проверь интернет и попробуй ещё раз');
@@ -1186,7 +1217,20 @@
         };
 
         if (isShared()) {
-            submitRemote(book);
+            var captcha = readCaptchaPayload();
+            if (!captcha) {
+                toast('Поставь галочку в проверке «я не робот»');
+                if (el.addCaptcha) {
+                    if (el.addCaptcha.scrollIntoView) {
+                        el.addCaptcha.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                    }
+                    try {
+                        if (typeof el.addCaptcha.verify === 'function') el.addCaptcha.verify();
+                    } catch (e) { /* пользователь нажмёт галочку вручную */ }
+                }
+                return;
+            }
+            submitRemote(book, captcha);
         } else {
             submitLocal(book);
         }

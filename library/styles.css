@@ -1862,3 +1862,24 @@ main,
 }
 
 .rd-copy-bar.is-busy { opacity: .45; pointer-events: none; }
+
+
+/* ALTCHA-капча в форме добавления книги */
+.add-captcha {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 2px 0 14px;
+}
+.add-captcha-label {
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.add-captcha altcha-widget {
+    display: block;
+    max-width: 100%;
+    color-scheme: light dark;
+}

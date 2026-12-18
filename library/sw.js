@@ -14,7 +14,7 @@
  *   - картинки страниц книг - cache-first, index.json - network-first.
  */
 
-var VERSION = 'library-v23';
+var VERSION = 'library-v24';
 
 /* Имя НЕ начинается с 'library-': activate удаляет только старые оболочки. */
 var BOOKS_CACHE = 'books-pages-v2';
@@ -23,10 +23,12 @@ var BOOKS_CACHE = 'books-pages-v2';
 var SHELL = [
     './',
     './index.html',
-    './styles.css?v=14',
-    './app.js?v=14',
+    './styles.css?v=15',
+    './app.js?v=15',
     './reader.js?v=14',
-    './books.js?v=14',
+    './books.js?v=15',
+    './vendor/altcha/altcha.js',
+    './vendor/altcha/ru.js',
     './icon.svg',
     './icon-180.png',
     './icon-192.png',

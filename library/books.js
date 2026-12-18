@@ -26,7 +26,9 @@
  * сохраняет книгу только в этом браузере. После настройки backend/Code.gs
  * вставь сюда ссылку, которая заканчивается на /exec.
  */
-window.LIBRARY_API = 'https://script.google.com/macros/s/AKfycbyLgfwIeyM6irptQU_4I3giVfX2AO0wPCnkGtMRa_GrKBHGdUu9n23u0YEnOA7WtG1z/exec';
+/* Через Cloudflare-воркер: он проверяет ALTCHA-капчу при добавлении книги
+ * и только потом пересылает заявку в Apps Script (с HMAC-подписью). */
+window.LIBRARY_API = 'https://nkse-wishes-proxy.legendaveka777.workers.dev/';
 
 window.BOOKS = [
     {
