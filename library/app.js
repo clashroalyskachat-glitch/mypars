@@ -241,13 +241,14 @@
         });
     }
 
-    function getRemoteBooks() {
+    function getRemoteBooks(timeout) {
         if (!isShared()) return Promise.resolve(null);
 
         var url = apiGetUrl('list');
+        var ms = timeout || 15000;
 
-        return jsonp(url, 15000).catch(function () {
-            return fetchWithTimeout(url, { method: 'GET', redirect: 'follow' }, 15000)
+        return jsonp(url, ms).catch(function () {
+            return fetchWithTimeout(url, { method: 'GET', redirect: 'follow' }, ms)
                 .then(function (response) {
                     if (!response.ok) throw new Error('HTTP ' + response.status);
                     return response.json();
@@ -265,16 +266,54 @@
     function refreshRemote() {
         if (!isShared()) return Promise.resolve();
 
-        return getRemoteBooks().then(function (data) {
+        return getRemoteBooks(8000).then(function (data) {
             if (!data || data.ok !== true || !Array.isArray(data.books)) return;
+
+            var listChanged = JSON.stringify(data.books) !== JSON.stringify(state.remote);
+            var moderatedChanged = (data.moderated === true) !== state.remoteModerated;
+            if (!listChanged && !moderatedChanged) return;
+
             state.remote = data.books;
             state.remoteModerated = data.moderated === true;
             writeRemoteCache();
-            loadBooks();
-            render();
+
+            if (listChanged) {
+                loadBooks();
+                render();
+            } else {
+                syncAddUi();
+            }
         }).catch(function () {
             /* Нет сети - остаются книги из последнего удачного ответа. */
         });
+    }
+
+    /*
+     * Статический снимок общего списка (books.json обновляет CI).
+     * Нужен только на первом визите, когда localStorage-кэша ещё нет:
+     * Apps Script отвечает секундами, а этот файл - за десятки миллисекунд.
+     */
+    function loadBooksSnapshot() {
+        return fetchWithTimeout('books.json', { method: 'GET' }, 3000)
+            .then(function (response) {
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                return response.json();
+            })
+            .then(function (data) {
+                if (!data || data.ok !== true || !Array.isArray(data.books)) return false;
+                state.remote = data.books;
+                state.remoteModerated = data.moderated === true;
+                writeRemoteCache();
+                loadBooks();
+                render();
+                syncAddUi();
+                if (!state.activeId) openFromHash();
+                return true;
+            })
+            .catch(function () {
+                /* Нет снимка - как раньше: живой список подтянется в фоне. */
+                return false;
+            });
     }
 
     function postRemote(book) {
@@ -785,7 +824,7 @@
     var readerModule = null;
     function loadReaderModule() {
         if (!readerModule) {
-            readerModule = import('./reader.js?v=6').catch(function (err) {
+            readerModule = import('./reader.js?v=7').catch(function (err) {
                 readerModule = null;
                 throw err;
             });
@@ -1305,6 +1344,36 @@
         });
     }
 
+    /*
+     * Живой список Apps Script отвечает 1-3 секунды и больше. Вызываем его
+     * только после загрузки страницы и в простое - первый кадр уже на экране,
+     * список к этому моменту показан из кэша или снимка books.json.
+     */
+    function scheduleRemoteRefresh() {
+        if (!isShared()) return;
+
+        function run() {
+            refreshRemote().then(function () {
+                syncAddUi();
+                if (!state.activeId) openFromHash();
+            });
+        }
+
+        function idle() {
+            if (typeof window.requestIdleCallback === 'function') {
+                window.requestIdleCallback(run, { timeout: 2000 });
+            } else {
+                setTimeout(run, 0);
+            }
+        }
+
+        if (document.readyState === 'complete') {
+            setTimeout(idle, 0);
+        } else {
+            window.addEventListener('load', idle, { once: true });
+        }
+    }
+
     function init() {
         el.year.textContent = String(new Date().getFullYear());
         restoreSort();
@@ -1314,11 +1383,10 @@
         openFromHash();
         registerServiceWorker();
 
-        /* Общие книги подтягиваются после первого кадра: сайт не ждёт сеть. */
-        refreshRemote().then(function () {
-            syncAddUi();
-            if (!state.activeId) openFromHash();
-        });
+        /* Первый кадр уже нарисован. Без кэша сразу тянем статический снимок
+           (десятки миллисекунд), живой Apps Script - позже, в простое. */
+        var snapshot = state.remote.length ? Promise.resolve(false) : loadBooksSnapshot();
+        snapshot.then(scheduleRemoteRefresh);
     }
 
     init();

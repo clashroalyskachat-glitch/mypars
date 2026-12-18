@@ -37,6 +37,22 @@ const BOOKS_BASES = [
     'https://nkselove-books.web.app/',
     'https://clashroalyskachat-glitch.github.io/mypars-books/'
 ];
+
+/* Крошечный AVIF 8×8 для проверки поддержки формата браузером. */
+const AVIF_PROBE = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAHgAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAACAAAAAgAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAJm1kYXQSAAoIGAi/aICGg0IyEBrHh4XhzDDDAoAAAJA1l/A=';
+let avifPromise = null;
+
+function supportsAvif() {
+    if (!avifPromise) {
+        avifPromise = new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve(true);
+            img.onerror = () => resolve(false);
+            img.src = AVIF_PROBE;
+        });
+    }
+    return avifPromise;
+}
 const TARGET_LONG = 1600;           /* длинная сторона картинки страницы, px */
 const CUT_LONG = 1800;              /* то же для вырезаемых страниц */
 const JPEG_Q = 0.86;
@@ -357,14 +373,15 @@ async function renderPageBlob(session, pageNo) {
 
 function staticPageUrl(session, pageNo) {
     const st = session.staticObj;
-    return st.dir + String(pageNo).padStart(st.digits, '0') + '.' + st.ext;
+    const base = st.dir + String(pageNo).padStart(st.digits, '0') + '.' + st.ext;
+    return st.rev ? base + '?r=' + encodeURIComponent(st.rev) : base;
 }
 
 async function fetchJsonTimeout(url, ms) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), ms);
     try {
-        const res = await fetch(url, { signal: ctrl.signal });
+        const res = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
         if (!res.ok) return null;
         return await res.json();
     } catch (e) {
@@ -710,7 +727,16 @@ function setLeaf(session, side, pageNo, seq, jobs) {
     const job = getPageUrl(session, pageNo)
         .then((url) => {
             if (session.closed || seq !== session.seq) return null;
-            return waitImage(leaf, img, url, pageNo);
+            return waitImage(leaf, img, url, pageNo).then((ok) => {
+                /* AVIF не открылся (старый браузер/битый файл) — переключаемся
+                 * на запасной WebP и перерисовываем разворот. */
+                if (!ok && !session.closed && session.staticObj &&
+                    session.staticObj.ext !== session.staticObj.fallback && !session.fallbackRetry) {
+                    session.fallbackRetry = true;
+                    session.staticObj.ext = session.staticObj.fallback;
+                    showView(session, session.index, 0);
+                }
+            });
         })
         .catch((err) => {
             if (session.closed || seq !== session.seq) return;
@@ -726,22 +752,22 @@ function setLeaf(session, side, pageNo, seq, jobs) {
 function waitImage(leaf, img, url, pageNo) {
     return new Promise((resolve) => {
         let settled = false;
-        const finish = () => {
+        const finish = (ok) => {
             if (settled) return;
             settled = true;
             leaf.classList.remove('is-loading');
-            resolve();
+            resolve(ok);
         };
-        img.onload = finish;
+        img.onload = () => finish(true);
         img.onerror = () => {
             leaf.classList.remove('is-loading');
             leaf.classList.add('is-error');
-            finish();
+            finish(false);
         };
         img.alt = 'Страница ' + pageNo;
         img.src = url;
-        if (img.decode) img.decode().then(finish, finish);
-        setTimeout(finish, 2500);
+        if (img.decode) img.decode().then(() => finish(true), () => {});
+        setTimeout(() => finish(true), 4000);
     });
 }
 
@@ -836,6 +862,7 @@ function onResize() {
 
 function schedulePrefetch(session) {
     clearTimeout(session.prefetchTimer);
+    clearTimeout(session.prefetch2Timer);
     /* Заранее готовим только следующий разворот и только когда поток
      * свободен: на слабом телефоне рендер нескольких страниц подряд
      * подвешивал листание (каждый кадр — canvas 1600px + JPEG). */
@@ -858,13 +885,24 @@ async function prefetchAround(session) {
     if (!next) return;
 
     if (session.staticObj) {
-        /* Готовые WebP: браузер кэширует их сам, достаточно попросить
-         * загрузить следующий разворот заранее. */
-        for (const p of [next.left, next.right]) {
-            if (p) {
-                const im = new Image();
-                im.src = staticPageUrl(session, p);
+        /* Готовые AVIF/WebP: браузер и SW кэшируют их сами. Просим заранее
+         * следующий разворот, а через секунду — и после него. */
+        const loadView = (v) => {
+            if (!v) return;
+            for (const p of [v.left, v.right]) {
+                if (p) {
+                    const im = new Image();
+                    im.src = staticPageUrl(session, p);
+                }
             }
+        };
+        loadView(next);
+        clearTimeout(session.prefetch2Timer);
+        const next2 = session.views[session.index + 2];
+        if (next2) {
+            session.prefetch2Timer = setTimeout(() => {
+                if (!session.closed) loadView(next2);
+            }, 800);
         }
         return;
     }
@@ -1128,6 +1166,8 @@ function createSession(book) {
         seqTarget: 0,
         renderChain: Promise.resolve(),
         prefetchTimer: null,
+        prefetch2Timer: null,
+        fallbackRetry: false,
         abortController: null
     };
 }
@@ -1181,12 +1221,21 @@ async function start(session) {
     if (session.closed) return;
     if (found) {
         const manifest = found.manifest;
+        const cleanExt = (v, d) => String(v || d).replace(/[^a-z0-9]/gi, '') || d;
+        let ext = cleanExt(manifest.ext, 'webp');
+        const fallback = cleanExt(manifest.fallback, 'webp');
+        if (ext === 'avif') {
+            const ok = await supportsAvif();
+            if (!ok) ext = fallback;
+        }
         session.staticObj = {
             dir: found.dir,
             pages: Number(manifest.pages),
-            ext: String(manifest.ext).replace(/[^a-z0-9]/gi, '') || 'webp',
-            w: Number(manifest.w) || 1191,
-            h: Number(manifest.h) || 1592,
+            ext,
+            fallback,
+            rev: manifest.rev != null ? String(manifest.rev) : '',
+            w: Number(manifest.w) || 1000,
+            h: Number(manifest.h) || 1337,
             dpi: Number(manifest.dpi) || 144,
             digits: Number(manifest.digits) || 3
         };
@@ -1301,6 +1350,7 @@ export function close() {
     if (session) {
         session.closed = true;
         clearTimeout(session.prefetchTimer);
+        clearTimeout(session.prefetch2Timer);
         if (ui && ui.cutSeq) ui.cutSeq += 1;
         if (session.transport) { try { session.transport.abort(); } catch (e) {} }
         if (session.task) { try { session.task.destroy(); } catch (e) {} }

@@ -1,25 +1,32 @@
 /*
  * Service worker: офлайн-оболочка библиотеки.
  *
- * Книги лежат в Google Drive, их кэшировать бессмысленно и нельзя -
- * здесь только сам сайт. Поэтому запросы к drive.google.com не трогаем.
+ * Книги лежат в Google Drive, страницы книг - на статических зеркалах;
+ * их кэшируем отдельно и надолго (books-pages-v1), это не оболочка сайта
+ * и её не надо сносить при обновлении.
  *
- * Стратегия для файлов оболочки — сначала сеть, кэш только как запасной
- * путь офлайн. Раньше было наоборот (кэш первым с фоновым обновлением), и
- * после деплоя браузер до следующего визита отдавал старые app.js/reader.js;
- * из-за этого исправления читалки не доезжали до пользователей.
+ * Стратегии:
+ *   - навигация - network-first, офлайн index.html;
+ *   - оболочка с ?v= в URL и /vendor/ - cache-first: версия в ссылке
+ *     меняется при деплое, ревалидация на каждом визите только тормозит;
+ *   - остальные свои GET (books.json, иконки, расписание) - network-first
+ *     с кэшем как запасным путём офлайн;
+ *   - картинки страниц книг - cache-first, index.json - network-first.
  */
 
-var VERSION = 'library-v14';
+var VERSION = 'library-v15';
+
+/* Имя НЕ начинается с 'library-': activate удаляет только старые оболочки. */
+var BOOKS_CACHE = 'books-pages-v1';
 
 /* Версии ?v= должны совпадать с index.html и import в app.js. */
 var SHELL = [
     './',
     './index.html',
-    './styles.css?v=6',
-    './app.js?v=6',
-    './reader.js?v=6',
-    './books.js?v=6',
+    './styles.css?v=7',
+    './app.js?v=7',
+    './reader.js?v=7',
+    './books.js?v=7',
     './icon.svg',
     './icon-180.png',
     './icon-192.png',
@@ -56,37 +63,84 @@ self.addEventListener('activate', function (event) {
     );
 });
 
+/* Можно ли положить ответ в кэш: opaque-ответы (картинки без CORS) тоже. */
+function isCacheable(response) {
+    return !!response && (response.ok || response.type === 'opaque');
+}
+
+function put(cacheName, request, response) {
+    var copy = response.clone();
+    caches.open(cacheName).then(function (cache) {
+        cache.put(request, copy).catch(function () {});
+    });
+}
+
+/* Сначала кэш: для ?v=-файлов он всегда актуален, пока не сменилась версия. */
+function cacheFirst(request, cacheName) {
+    return caches.match(request).then(function (cached) {
+        if (cached) return cached;
+        return fetch(request).then(function (response) {
+            if (isCacheable(response)) put(cacheName, request, response);
+            return response;
+        });
+    });
+}
+
+/* Сначала сеть: обновления прилетают сразу, кэш - только если сети нет. */
+function networkFirst(request, cacheName, navigation) {
+    return fetch(request)
+        .then(function (response) {
+            if (isCacheable(response)) put(cacheName, request, response);
+            return response;
+        })
+        .catch(function () {
+            return caches.match(request).then(function (cached) {
+                if (cached) return cached;
+                if (!navigation) return Response.error();
+                return caches.match('./index.html').then(function (page) {
+                    return page || caches.match('./');
+                });
+            });
+        });
+}
+
+/* Домены со страницами книг (Firebase и GitHub Pages). */
+function isBooksHost(url) {
+    return url.href.indexOf('https://nkselove-books.web.app/') === 0 ||
+        url.href.indexOf('https://clashroalyskachat-glitch.github.io/mypars-books/') === 0;
+}
+
 self.addEventListener('fetch', function (event) {
     var request = event.request;
     if (request.method !== 'GET') return;
 
     var url = new URL(request.url);
-    if (url.origin !== self.location.origin) return;
 
-    function fallback() {
-        return caches.match(request).then(function (cached) {
-            if (cached) return cached;
-            if (request.mode === 'navigate') {
-                return caches.match('./index.html').then(function (page) {
-                    return page || caches.match('./');
-                });
-            }
-            return Response.error();
-        });
+    /* Чужие домены раньше не трогали. Теперь - только страницы книг:
+       картинки в постоянный кэш, index.json - свежий, с кэшем офлайн. */
+    if (url.origin !== self.location.origin) {
+        if (!isBooksHost(url)) return;
+
+        if (url.pathname.indexOf('index.json') !== -1) {
+            event.respondWith(networkFirst(request, BOOKS_CACHE, false));
+        } else if (/\.(avif|webp|jpg|png)$/i.test(url.pathname)) {
+            event.respondWith(cacheFirst(request, BOOKS_CACHE));
+        }
+        return;
     }
 
-    /* Сначала сеть: обновления прилетают сразу. Кэш — только если сети нет. */
-    event.respondWith(
-        fetch(request)
-            .then(function (response) {
-                if (response && response.ok) {
-                    var copy = response.clone();
-                    caches.open(VERSION).then(function (cache) {
-                        cache.put(request, copy).catch(function () {});
-                    });
-                }
-                return response;
-            })
-            .catch(fallback)
-    );
+    /* Навигация: сеть, офлайн - index.html. */
+    if (request.mode === 'navigate') {
+        event.respondWith(networkFirst(request, VERSION, true));
+        return;
+    }
+
+    /* Версионированная оболочка и pdf.js: ревалидация не нужна. */
+    if (url.searchParams.has('v') || url.pathname.indexOf('/vendor/') !== -1) {
+        event.respondWith(cacheFirst(request, VERSION));
+        return;
+    }
+
+    /* books.json, иконки, manifest: сеть, офлайн - из кэша. */
+    event.respondWith(networkFirst(request, VERSION, false));
 });

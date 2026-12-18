@@ -95,6 +95,13 @@ jobs:
       - name: Install build tools
         run: npm ci
 
+      # Снимок списка книг из Apps Script: библиотека отдаёт его сразу,
+      # не дожидаясь медленного ответа Google. Если Google молчит -
+      # остаётся закоммиченный library/books.json, сборка продолжается.
+      - name: Update library books snapshot
+        continue-on-error: true
+        run: node toolchain_foundry/fetch_books.mjs
+
       # Builds src/ -> dist/. If this step fails, the deploy step below never
       # runs and GitHub Pages keeps serving the last good deployment.
       - name: Build dist
