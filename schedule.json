@@ -122,17 +122,18 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Физика",
-        "teacher": "Москвина Р В",
-        "room": "А306",
+        "subject": "Основы БиЗР",
+        "teacher": "Ордиянц А В",
+        "room": "А224",
         "substituted": true
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Математика",
-        "teacher": "",
-        "room": "А409"
+        "subject": "География",
+        "teacher": "Лондаренко А И",
+        "room": "А312",
+        "substituted": true
       },
       {
         "number": "3",
@@ -144,18 +145,11 @@
     ],
     "Суббота": [
       {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "Математика",
-        "teacher": "Захарова Т Ю",
-        "room": "А306"
-      },
-      {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Химия",
-        "teacher": "Попкова Л Ф",
-        "room": "А418",
+        "subject": "Инф-ка",
+        "teacher": "Красноперова В И",
+        "room": "А404",
         "substituted": true
       },
       {
@@ -164,6 +158,14 @@
         "subject": "Физическая культура",
         "teacher": "Ворожцова М В",
         "room": ""
+      },
+      {
+        "number": "4",
+        "time": "13:10-14:30",
+        "subject": "География",
+        "teacher": "Лондаренко А И",
+        "room": "А312",
+        "substituted": true
       }
     ]
   },
@@ -278,34 +280,26 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Математика",
-        "teacher": "Лукша Л В",
-        "room": "А219"
+        "subject": "Обществоз-е",
+        "teacher": "",
+        "room": "А403",
+        "substituted": true
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Ин. яз.",
-        "teacher": "Парфенова Е В, Бессарабова А Д",
-        "room": "А406, А311-a",
-        "subgroups": [
-          {
-            "teacher": "Парфенова Е В",
-            "room": "А406"
-          },
-          {
-            "teacher": "Бессарабова А Д",
-            "room": "А311-a"
-          }
-        ],
+        "subject": "Основы БиЗР",
+        "teacher": "Ордиянц А В",
+        "room": "А224",
         "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "Основы БиЗР",
-        "teacher": "Ордиянц А В",
-        "room": "А224"
+        "subject": "Инф-ка",
+        "teacher": "Фёдорова Н А",
+        "room": "А324",
+        "substituted": true
       }
     ],
     "Суббота": [
@@ -326,9 +320,10 @@
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "Математика",
-        "teacher": "Лукша Л В",
-        "room": "А219"
+        "subject": "География",
+        "teacher": "Лондаренко А И",
+        "room": "А311",
+        "substituted": true
       }
     ]
   },
@@ -359,52 +354,8 @@
     "Вторник": [],
     "Среда": [],
     "Четверг": [],
-    "Пятница": [
-      {
-        "number": "2",
-        "time": "13:30-14:30",
-        "subject": "УП.03 \"Учебная практика\"",
-        "teacher": "Давыдова С А",
-        "room": "А418"
-      },
-      {
-        "number": "3",
-        "time": "14:50-16:10",
-        "subject": "УП.03 \"Учебная практика\"",
-        "teacher": "Давыдова С А",
-        "room": "А418"
-      },
-      {
-        "number": "4",
-        "time": "16:20-17:40",
-        "subject": "УП.03 \"Учебная практика\"",
-        "teacher": "Давыдова С А",
-        "room": "А418"
-      }
-    ],
-    "Суббота": [
-      {
-        "number": "2",
-        "time": "13:10-14:30",
-        "subject": "УП.03 \"Учебная практика\"",
-        "teacher": "Давыдова С А",
-        "room": "А404"
-      },
-      {
-        "number": "3",
-        "time": "14:50-16:10",
-        "subject": "УП.03 \"Учебная практика\"",
-        "teacher": "Давыдова С А",
-        "room": "А404"
-      },
-      {
-        "number": "4",
-        "time": "16:20-17:40",
-        "subject": "УП.03 \"Учебная практика\"",
-        "teacher": "Давыдова С А",
-        "room": "А404"
-      }
-    ]
+    "Пятница": [],
+    "Суббота": []
   },
   "А-41-23": {
     "Понедельник": [
@@ -503,47 +454,46 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "УП.02.02 Учебная практика по общестроительным работам",
-        "teacher": "Бойко Е Н",
-        "room": "А404"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "УП.02.02 Учебная практика по общестроительным работам",
+        "subject": "Сессия",
         "teacher": "",
-        "room": "А404"
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "УП.02.02 Учебная практика по общестроительным работам",
-        "teacher": "Бойко Е Н",
-        "room": "А404"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
-        "number": "1",
-        "time": "11:20-12:40",
-        "subject": "УП.02.02 Учебная практика по общестроительным работам",
-        "teacher": "Бойко Е Н",
-        "room": "А401",
-        "substituted": true
-      },
-      {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "УП.02.02 Учебная практика по общестроительным работам",
-        "teacher": "Бойко Е Н",
-        "room": "А401"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "УП.02.02 Учебная практика по общестроительным работам",
+        "subject": "Сессия",
         "teacher": "",
-        "room": "А401"
+        "room": ""
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -648,26 +598,38 @@
     ],
     "Пятница": [
       {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "Обществоз-е",
-        "teacher": "Брянцева М М",
-        "room": "А401",
-        "substituted": true
-      },
-      {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Физика",
-        "teacher": "Болгова С Р",
-        "room": "А317"
+        "subject": "История",
+        "teacher": "Брянцева М М",
+        "room": "А423",
+        "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "История",
-        "teacher": "Брянцева М М",
-        "room": "А314"
+        "subject": "Ин. яз.",
+        "teacher": "Парфенова Е В, Бессарабова А Д",
+        "room": "А406, А311-a",
+        "subgroups": [
+          {
+            "teacher": "Парфенова Е В",
+            "room": "А406"
+          },
+          {
+            "teacher": "Бессарабова А Д",
+            "room": "А311-a"
+          }
+        ],
+        "substituted": true
+      },
+      {
+        "number": "4",
+        "time": "13:30-14:30",
+        "subject": "Физическая культура",
+        "teacher": "Теренченко В А",
+        "room": "",
+        "substituted": true
       }
     ],
     "Суббота": [
@@ -693,14 +655,14 @@
         "time": "09:40-11:00",
         "subject": "Математика",
         "teacher": "Лазарь Т С",
-        "room": "А311",
+        "room": "А301",
         "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:40",
         "subject": "Биология",
-        "teacher": "",
+        "teacher": "Дьякова В С",
         "room": "А416"
       }
     ]
@@ -807,60 +769,60 @@
     ],
     "Пятница": [
       {
+        "number": "1",
+        "time": "08:10-9:30",
+        "subject": "Биология",
+        "teacher": "Дьякова В С",
+        "room": "А416"
+      },
+      {
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Химия",
         "teacher": "",
-        "room": "А418"
+        "room": "А420"
       },
       {
         "number": "3",
         "time": "11:20-12:20",
         "subject": "Математика",
         "teacher": "Лазарь Т С",
-        "room": "А321",
-        "substituted": true
-      },
-      {
-        "number": "4",
-        "time": "13:30-14:30",
-        "subject": "Биология",
-        "teacher": "Дьякова В С",
-        "room": "А416",
+        "room": "А301",
         "substituted": true
       }
     ],
     "Суббота": [
       {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "Обществоз-е",
-        "teacher": "Трикоз Е В",
-        "room": "А420"
-      },
-      {
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Ин. яз.",
-        "teacher": "Парфенова Е В, Бессарабова А Д",
-        "room": "А406, А311-a",
+        "teacher": "",
+        "room": "А405, А317",
         "subgroups": [
           {
-            "teacher": "Парфенова Е В",
-            "room": "А406"
+            "teacher": "",
+            "room": "А405"
           },
           {
-            "teacher": "Бессарабова А Д",
-            "room": "А311-a"
+            "teacher": "",
+            "room": "А317"
           }
         ]
       },
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "Физика",
-        "teacher": "Болгова С Р",
-        "room": "А409"
+        "subject": "Основы БиЗР",
+        "teacher": "Гераскина А А",
+        "room": "А201",
+        "substituted": true
+      },
+      {
+        "number": "4",
+        "time": "13:10-14:30",
+        "subject": "Обществоз-е",
+        "teacher": "Трикоз Е В",
+        "room": "А407"
       }
     ]
   },
@@ -963,51 +925,46 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "БЖД",
-        "teacher": "Гераскина А А",
-        "room": "А201",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Математика",
-        "teacher": "Калустьянц Т В",
-        "room": "А420",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "Инж.граф.",
-        "teacher": "Лучинина И А",
-        "room": "А314"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "МДК.01.01 Уст-во а/м",
-        "teacher": "Бенеш Э В",
-        "room": "А107",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "МДК.01.01 Уст-во а/м",
-        "teacher": "Бенеш Э В",
-        "room": "А118",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "МДК.01.01 Уст-во а/м",
-        "teacher": "Бенеш Э В",
-        "room": "А107",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -1109,49 +1066,46 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "МДК.01.01 Уст-во а/м",
+        "subject": "Сессия",
         "teacher": "",
-        "room": "А118",
-        "substituted": true
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "МДК.01.01 Уст-во а/м",
-        "teacher": "Бенеш Э В",
-        "room": "А118",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "Основы финансовой грамотности",
-        "teacher": "Селиверстова А М",
-        "room": "А311"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
-        "number": "1",
-        "time": "11:20-12:40",
-        "subject": "МДК.01.01 Уст-во а/м",
-        "teacher": "Бенеш Э В",
-        "room": "А107",
-        "substituted": true
-      },
-      {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "Математика",
-        "teacher": "Пушкина Т П",
-        "room": "А208"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Тех.мех",
-        "teacher": "Гомозова Л Н",
-        "room": "А410"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -1252,46 +1206,46 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "УП.01 \"Учебная практика\"",
-        "teacher": "Айсин Р К",
-        "room": "А110"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "УП.01 \"Учебная практика\"",
-        "teacher": "Айсин Р К",
-        "room": "А110"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "УП.01 \"Учебная практика\"",
-        "teacher": "Айсин Р К",
-        "room": "А110"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "УП.01 \"Учебная практика\"",
-        "teacher": "Айсин Р К",
-        "room": "А110"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "УП.01 \"Учебная практика\"",
-        "teacher": "Айсин Р К",
-        "room": "А110"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "УП.01 \"Учебная практика\"",
-        "teacher": "Айсин Р К",
-        "room": "А110"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -1366,8 +1320,52 @@
         "room": ""
       }
     ],
-    "Пятница": [],
-    "Суббота": []
+    "Пятница": [
+      {
+        "number": "2",
+        "time": "13:30-14:30",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "3",
+        "time": "14:50-16:10",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      }
+    ],
+    "Суббота": [
+      {
+        "number": "2",
+        "time": "13:10-14:30",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "3",
+        "time": "14:50-16:10",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      }
+    ]
   },
   "БД-11-26": {
     "Понедельник": [
@@ -1467,25 +1465,27 @@
     ],
     "Пятница": [
       {
-        "number": "1",
-        "time": "08:10-9:30",
+        "number": "3",
+        "time": "11:20-12:20",
+        "subject": "Физическая культура",
+        "teacher": "Лубенская В В",
+        "room": "",
+        "substituted": true
+      },
+      {
+        "number": "4",
+        "time": "13:30-14:30",
         "subject": "История",
         "teacher": "Андреева Р А",
         "room": "А209"
       },
       {
-        "number": "2",
-        "time": "09:40-11:00",
-        "subject": "Основы БиЗР",
-        "teacher": "Ордиянц А В",
-        "room": "А224"
-      },
-      {
-        "number": "3",
-        "time": "11:20-12:20",
-        "subject": "Математика",
-        "teacher": "Пушкина Т П",
-        "room": "А213"
+        "number": "5",
+        "time": "14:50-16:10",
+        "subject": "Химия",
+        "teacher": "",
+        "room": "А420",
+        "substituted": true
       }
     ],
     "Суббота": [
@@ -1510,16 +1510,17 @@
         "number": "2",
         "time": "09:40-11:00",
         "subject": "География",
-        "teacher": "Лондаренко А И",
+        "teacher": "",
         "room": "А312",
         "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "Математика",
-        "teacher": "Пушкина Т П",
-        "room": "А208"
+        "subject": "Биология",
+        "teacher": "Орехова М В",
+        "room": "А413",
+        "substituted": true
       }
     ]
   },
@@ -1594,8 +1595,52 @@
         "room": ""
       }
     ],
-    "Пятница": [],
-    "Суббота": []
+    "Пятница": [
+      {
+        "number": "2",
+        "time": "13:30-14:30",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "3",
+        "time": "14:50-16:10",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      }
+    ],
+    "Суббота": [
+      {
+        "number": "2",
+        "time": "13:10-14:30",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "3",
+        "time": "14:50-16:10",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      }
+    ]
   },
   "БУ-11-26": {
     "Понедельник": [
@@ -1708,9 +1753,10 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Математика",
-        "teacher": "Пушкина Т П",
-        "room": "А213"
+        "subject": "Физическая культура",
+        "teacher": "Лубенская В В",
+        "room": "",
+        "substituted": true
       },
       {
         "number": "2",
@@ -1722,9 +1768,9 @@
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "Физика",
-        "teacher": "Москвина Р В",
-        "room": "А306",
+        "subject": "Биология",
+        "teacher": "Орехова М В",
+        "room": "А413",
         "substituted": true
       }
     ],
@@ -1732,9 +1778,10 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Математика",
-        "teacher": "Пушкина Т П",
-        "room": "А208"
+        "subject": "Биология",
+        "teacher": "Орехова М В",
+        "room": "А413",
+        "substituted": true
       },
       {
         "number": "2",
@@ -1757,7 +1804,7 @@
         "number": "3",
         "time": "11:20-12:40",
         "subject": "География",
-        "teacher": "Лондаренко А И",
+        "teacher": "",
         "room": "А312",
         "substituted": true
       }
@@ -1860,51 +1907,46 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "История России",
-        "teacher": "Трикоз Е В",
-        "room": "А405",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "История России",
-        "teacher": "Трикоз Е В",
-        "room": "А405",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "Экон. орг.",
-        "teacher": "Гонская О М",
-        "room": "А305",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "История России",
-        "teacher": "Трикоз Е В",
-        "room": "А405",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "МДК.03.01 Выполнен.раб. по профес. 23369 \"Кассир\"",
-        "teacher": "Крылова Н В",
-        "room": "А322"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "БЖД",
-        "teacher": "Ордиянц А В",
-        "room": "А224",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -2469,24 +2511,25 @@
         "number": "1",
         "time": "08:10-9:30",
         "subject": "Биология",
-        "teacher": "Дьякова В С",
+        "teacher": "Орехова М В",
         "room": "А413",
         "substituted": true
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Биология",
-        "teacher": "Дьякова В С",
-        "room": "А413",
+        "subject": "Обществоз-е",
+        "teacher": "Базылева Л В",
+        "room": "А403",
         "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "География",
-        "teacher": "Чирков А Н",
-        "room": "А107"
+        "subject": "Химия",
+        "teacher": "Попкова Л Ф",
+        "room": "А415",
+        "substituted": true
       }
     ],
     "Суббота": [
@@ -2495,7 +2538,7 @@
         "time": "08:10-9:30",
         "subject": "Химия",
         "teacher": "Попкова Л Ф",
-        "room": "А418",
+        "room": "А415",
         "substituted": true
       },
       {
@@ -2503,22 +2546,22 @@
         "time": "09:40-11:00",
         "subject": "Биология",
         "teacher": "Дьякова В С",
-        "room": "А415",
+        "room": "А416",
         "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:40",
         "subject": "Ин. яз.",
-        "teacher": "Бессарабова А Д",
+        "teacher": "",
         "room": "А406, А311-a",
         "subgroups": [
           {
-            "teacher": "Бессарабова А Д",
+            "teacher": "",
             "room": "А406"
           },
           {
-            "teacher": "Бессарабова А Д",
+            "teacher": "",
             "room": "А311-a"
           }
         ]
@@ -2623,48 +2666,46 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Детали машин",
-        "teacher": "Барсукова Е А",
-        "room": "А212"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Математика",
-        "teacher": "Захарова Т Ю",
-        "room": "А410",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "Математика",
-        "teacher": "Захарова Т Ю",
-        "room": "А409"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Техн. обр. мат.",
-        "teacher": "Тюменцева М В",
-        "room": "А405"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Детали машин",
-        "teacher": "Барсукова Е А",
-        "room": "А212"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "Математика",
-        "teacher": "Захарова Т Ю",
-        "room": "А306",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -2767,41 +2808,46 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Математика",
-        "teacher": "Калустьянц Т В",
-        "room": "А420",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Математика",
+        "subject": "Сессия",
         "teacher": "",
-        "room": "А420"
+        "room": ""
       },
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "МДК 02.01 Объемн. гидравл. и пневмот.приводы гидр.пневмо.автомат.",
-        "teacher": "Ишмаева Т А",
-        "room": "А401"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Детали машин",
-        "teacher": "Барсукова Е А",
-        "room": "А212",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Техн. обр. мат.",
-        "teacher": "Тюменцева М В",
-        "room": "А405"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "3",
+        "time": "11:20-12:40",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -3923,26 +3969,16 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Ин. яз.",
-        "teacher": "Шалуба М А, Щербакова Э А",
-        "room": "А421, А314",
-        "subgroups": [
-          {
-            "teacher": "Шалуба М А",
-            "room": "А421"
-          },
-          {
-            "teacher": "Щербакова Э А",
-            "room": "А314"
-          }
-        ],
+        "subject": "Рус. яз.",
+        "teacher": "Расторгуева Т В",
+        "room": "А305",
         "substituted": true
       },
       {
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Биология",
-        "teacher": "",
+        "teacher": "Дьякова В С",
         "room": "А416"
       },
       {
@@ -3950,30 +3986,32 @@
         "time": "11:20-12:20",
         "subject": "Химия",
         "teacher": "",
-        "room": "А418"
+        "room": "А420"
       }
     ],
     "Суббота": [
       {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "Математика",
-        "teacher": "Лукша Л В",
-        "room": "А219"
-      },
-      {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Рус. яз.",
-        "teacher": "",
-        "room": "А305"
+        "subject": "География",
+        "teacher": "Лондаренко А И",
+        "room": "А311",
+        "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:40",
         "subject": "Лит-ра",
-        "teacher": "",
+        "teacher": "Расторгуева Т В",
         "room": "А305"
+      },
+      {
+        "number": "4",
+        "time": "13:10-14:30",
+        "subject": "Физическая культура",
+        "teacher": "Лубенская В В",
+        "room": "",
+        "substituted": true
       }
     ]
   },
@@ -4075,11 +4113,18 @@
     ],
     "Пятница": [
       {
+        "number": "1",
+        "time": "08:10-9:30",
+        "subject": "Химия",
+        "teacher": "",
+        "room": "А420"
+      },
+      {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "География",
-        "teacher": "Лондаренко А И",
-        "room": "А312",
+        "subject": "Лит-ра",
+        "teacher": "Расторгуева Т В",
+        "room": "А301",
         "substituted": true
       },
       {
@@ -4088,14 +4133,6 @@
         "subject": "Биология",
         "teacher": "",
         "room": "А416"
-      },
-      {
-        "number": "4",
-        "time": "13:30-14:30",
-        "subject": "Химия",
-        "teacher": "Попкова Л Ф",
-        "room": "А401",
-        "substituted": true
       }
     ],
     "Суббота": [
@@ -4110,9 +4147,10 @@
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Математика",
-        "teacher": "Лукша Л В",
-        "room": "А219"
+        "subject": "Физическая культура",
+        "teacher": "Лубенская В В",
+        "room": "",
+        "substituted": true
       },
       {
         "number": "3",
@@ -4242,62 +4280,46 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "Мат. методы реш. прикл. проф. зад.",
-        "teacher": "Лукша Л В",
-        "room": "А219",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Мат. методы реш. прикл. проф. зад.",
-        "teacher": "Лукша Л В",
-        "room": "А219",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "МДК.02.01 Тех. оц. и инв. об. нед.",
-        "teacher": "Грибова И Н",
-        "room": "А219",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "Ин.яз в ПД",
-        "teacher": "Шалуба М А, Щербакова Э А",
-        "room": "А421, А314",
-        "subgroups": [
-          {
-            "teacher": "Шалуба М А",
-            "room": "А421"
-          },
-          {
-            "teacher": "Щербакова Э А",
-            "room": "А314"
-          }
-        ],
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Мат. методы реш. прикл. проф. зад.",
-        "teacher": "Лукша Л В",
-        "room": "А219",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "Физическая культура",
-        "teacher": "Лубенская В В",
-        "room": "",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -4372,8 +4394,52 @@
         "room": ""
       }
     ],
-    "Пятница": [],
-    "Суббота": []
+    "Пятница": [
+      {
+        "number": "2",
+        "time": "13:30-14:30",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "3",
+        "time": "14:50-16:10",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      }
+    ],
+    "Суббота": [
+      {
+        "number": "2",
+        "time": "13:10-14:30",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "3",
+        "time": "14:50-16:10",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      }
+    ]
   },
   "ИК-11-26": {
     "Понедельник": [
@@ -6320,50 +6386,46 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Рус. яз.",
-        "teacher": "Левкина С Г",
-        "room": "А407"
+        "subject": "УП.05 \"Учебная практика\"",
+        "teacher": "Тебеньков А А",
+        "room": "Мех.маст-е"
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Математика",
-        "teacher": "Лазарь Т С",
-        "room": "А311",
-        "substituted": true
+        "subject": "УП.05 \"Учебная практика\"",
+        "teacher": "Тебеньков А А",
+        "room": "Мех.маст-е"
       },
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "Основы БиЗР",
-        "teacher": "Гераскина А А",
-        "room": "А201"
+        "subject": "УП.05 \"Учебная практика\"",
+        "teacher": "Тебеньков А А",
+        "room": "Мех.маст-е"
       }
     ],
     "Суббота": [
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Инф-ка",
-        "teacher": "Красноперова В И",
-        "room": "А404",
-        "substituted": true
+        "subject": "УП.05 \"Учебная практика\"",
+        "teacher": "Тебеньков А А",
+        "room": "Мех.маст-е"
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Основы БиЗР",
-        "teacher": "Гераскина А А",
-        "room": "А201",
-        "substituted": true
+        "subject": "УП.05 \"Учебная практика\"",
+        "teacher": "Тебеньков А А",
+        "room": "Мех.маст-е"
       },
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "Математика",
-        "teacher": "Лазарь Т С",
-        "room": "А311",
-        "substituted": true
+        "subject": "УП.05 \"Учебная практика\"",
+        "teacher": "Тебеньков А А",
+        "room": "Мех.маст-е"
       }
     ]
   },
@@ -6465,49 +6527,46 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Охр. труд и бер. пр-во",
-        "teacher": "Брагина Е Н",
-        "room": "А427",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Мат. методы в проф. дея-ти",
-        "teacher": "Калустьянц Т В",
-        "room": "А421",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "МДК 03.01 Орган.ремонт. раб и  технич. диагн.пром.(технолог.)оборуд.",
-        "teacher": "Диденко И С",
-        "room": "А311"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Охр. труд и бер. пр-во",
-        "teacher": "Брагина Е Н",
-        "room": "А427"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "МДК.02.01 Организ.техн.обслуж.промыш.(технолог.)оборуд.",
-        "teacher": "Ишмаева Т А",
-        "room": "А401"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "Ин.яз в ПД",
-        "teacher": "Парфенова Е В",
-        "room": "А405",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -6582,8 +6641,52 @@
         "room": ""
       }
     ],
-    "Пятница": [],
-    "Суббота": []
+    "Пятница": [
+      {
+        "number": "2",
+        "time": "13:30-14:30",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "3",
+        "time": "14:50-16:10",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      }
+    ],
+    "Суббота": [
+      {
+        "number": "2",
+        "time": "13:10-14:30",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "3",
+        "time": "14:50-16:10",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      }
+    ]
   },
   "ОП-11-26": {
     "Понедельник": [
@@ -6699,7 +6802,7 @@
         "time": "08:10-9:30",
         "subject": "Математика",
         "teacher": "Захарова Т Ю",
-        "room": "А409"
+        "room": "А311"
       },
       {
         "number": "2",
@@ -6730,14 +6833,14 @@
         "time": "09:40-11:00",
         "subject": "Математика",
         "teacher": "Захарова Т Ю",
-        "room": "А306"
+        "room": "А409"
       },
       {
         "number": "3",
         "time": "11:20-12:40",
         "subject": "Химия",
         "teacher": "",
-        "room": "А413"
+        "room": "А420"
       }
     ]
   },
@@ -6861,7 +6964,7 @@
         "time": "09:40-11:00",
         "subject": "Обществоз-е",
         "teacher": "Трикоз Е В",
-        "room": "А402"
+        "room": "А405"
       },
       {
         "number": "3",
@@ -6874,22 +6977,23 @@
     ],
     "Суббота": [
       {
+        "number": "1",
+        "time": "08:10-9:30",
+        "subject": "Физическая культура",
+        "teacher": "Лубенская В В",
+        "room": "",
+        "substituted": true
+      },
+      {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Рус. яз.",
+        "subject": "Лит-ра",
         "teacher": "Левкина С Г",
         "room": "А407"
       },
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "Лит-ра",
-        "teacher": "Левкина С Г",
-        "room": "А407"
-      },
-      {
-        "number": "4",
-        "time": "13:10-14:30",
         "subject": "Математика",
         "teacher": "Купина М А",
         "room": "А412",
@@ -7026,16 +7130,17 @@
         "time": "11:20-12:20",
         "subject": "История",
         "teacher": "Горшенина Т А",
-        "room": "А426"
+        "room": "А401"
       }
     ],
     "Суббота": [
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Физика",
-        "teacher": "Болгова С Р",
-        "room": "А409"
+        "subject": "Химия",
+        "teacher": "",
+        "room": "А420",
+        "substituted": true
       },
       {
         "number": "2",
@@ -7167,7 +7272,7 @@
         "time": "13:30-14:30",
         "subject": "МДК 03.01 Трансп.-эксп. деят.  и обеспеч. гр. перевоз. на тр.",
         "teacher": "Лаганин С В",
-        "room": "А312"
+        "room": "А322"
       },
       {
         "number": "3",
@@ -7188,26 +7293,24 @@
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "Транс. с-ма России",
-        "teacher": "Ерин В В",
-        "room": "А307",
-        "substituted": true
+        "subject": "МДК 03.01 Трансп.-эксп. деят.  и обеспеч. гр. перевоз. на тр.",
+        "teacher": "Лаганин С В",
+        "room": "А320"
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Эл.техн. и электрон.",
-        "teacher": "Слинько О В",
-        "room": "А223",
+        "subject": "МДК 03.01 Трансп.-эксп. деят.  и обеспеч. гр. перевоз. на тр.",
+        "teacher": "Лаганин С В",
+        "room": "А320",
         "substituted": true
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "Транс. с-ма России",
-        "teacher": "Ерин В В",
-        "room": "А307",
-        "substituted": true
+        "subject": "МДК 03.01 Трансп.-эксп. деят.  и обеспеч. гр. перевоз. на тр.",
+        "teacher": "Лаганин С В",
+        "room": "А320"
       }
     ]
   },
@@ -7327,45 +7430,47 @@
         "time": "13:30-14:30",
         "subject": "БЖД",
         "teacher": "Шамонин А Е",
-        "room": "А103"
+        "room": "А118"
       },
       {
         "number": "3",
         "time": "14:50-16:10",
         "subject": "История России",
-        "teacher": "",
+        "teacher": "Трикоз Е В",
         "room": "А407"
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "ОБП",
-        "teacher": "Демидова И В",
-        "room": "А103"
+        "subject": "История России",
+        "teacher": "Трикоз Е В",
+        "room": "А407",
+        "substituted": true
       }
     ],
     "Суббота": [
       {
+        "number": "1",
+        "time": "11:20-12:40",
+        "subject": "Транс. с-ма России",
+        "teacher": "Ерин В В",
+        "room": "А317",
+        "substituted": true
+      },
+      {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "Эл.техн. и электрон.",
-        "teacher": "Слинько О В",
-        "room": "А223",
+        "subject": "Транс. с-ма России",
+        "teacher": "Ерин В В",
+        "room": "А317",
         "substituted": true
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "МДК 03.01 Трансп.-эксп. деят.  и обеспеч. гр. перевоз. на тр.",
-        "teacher": "Галанова Н А",
-        "room": "А321"
-      },
-      {
-        "number": "4",
-        "time": "16:20-17:40",
-        "subject": "МДК.05.01 Орган. междун.и мульт .модальн.перев.,пр-ка внешн.эконом.деят.-ти.",
-        "teacher": "Галанова Н А",
-        "room": "А321",
+        "subject": "История России",
+        "teacher": "Трикоз Е В",
+        "room": "А407",
         "substituted": true
       }
     ]
@@ -7486,32 +7591,32 @@
         "number": "2",
         "time": "13:30-14:30",
         "subject": "История России",
-        "teacher": "",
-        "room": "А402"
+        "teacher": "Трикоз Е В",
+        "room": "А407"
       },
       {
         "number": "3",
         "time": "14:50-16:10",
         "subject": "МДК 03.01 Трансп.-эксп. деят.  и обеспеч. гр. перевоз. на тр.",
         "teacher": "Ерин В В",
-        "room": "А320"
+        "room": "А405"
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "МДК.05.01 Орган. междун.и мульт .модальн.перев.,пр-ка внешн.эконом.деят.-ти.",
-        "teacher": "Лаганин С В",
-        "room": "А312",
-        "substituted": true
+        "subject": "Транс. с-ма России",
+        "teacher": "Ерин В В",
+        "room": "А405"
       }
     ],
     "Суббота": [
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "МДК 03.01 Трансп.-эксп. деят.  и обеспеч. гр. перевоз. на тр.",
-        "teacher": "Ерин В В",
-        "room": "А317"
+        "subject": "Эл.техн. и электрон.",
+        "teacher": "Сюсюка И О",
+        "room": "А208",
+        "substituted": true
       },
       {
         "number": "3",
@@ -7523,10 +7628,9 @@
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "История России",
-        "teacher": "Трикоз Е В",
-        "room": "А407",
-        "substituted": true
+        "subject": "МДК 03.01 Трансп.-эксп. деят.  и обеспеч. гр. перевоз. на тр.",
+        "teacher": "Ерин В В",
+        "room": "А317"
       }
     ]
   },
@@ -7629,48 +7733,46 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "МДК.01.02 Инф. обесп. перев. проц.",
-        "teacher": "Лутцева Т В",
-        "room": "А307"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "МДК.01.02 Инф. обесп. перев. проц.",
-        "teacher": "Лутцева Т В",
-        "room": "А307"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "Математика",
-        "teacher": "Купина М А",
-        "room": "А412"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Математика",
-        "teacher": "Купина М А",
-        "room": "А415",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Охр.труда",
-        "teacher": "Брагина Е Н",
-        "room": "А427",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "МДК.01.01 Техн-я перев. проц.",
-        "teacher": "Ерин В В",
-        "room": "А317"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -7772,51 +7874,46 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "МДК.04.01 Вып. раб. по проф. 21635",
-        "teacher": "Лаганин С В",
-        "room": "А320",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "МДК.04.01 Вып. раб. по проф. 21635",
-        "teacher": "Лаганин С В",
-        "room": "А320",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "МДК.04.01 Вып. раб. по проф. 21635",
-        "teacher": "Лаганин С В",
-        "room": "А320"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Математика",
-        "teacher": "Заикина Я А",
-        "room": "А320",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "История",
-        "teacher": "Горшенина Т А",
-        "room": "А426",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "Охр.труда",
-        "teacher": "Брагина Е Н",
-        "room": "А427",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -7921,14 +8018,6 @@
     ],
     "Пятница": [
       {
-        "number": "1",
-        "time": "11:20-12:20",
-        "subject": "Экон. отр.",
-        "teacher": "Гонская О М",
-        "room": "А301",
-        "substituted": true
-      },
-      {
         "number": "2",
         "time": "13:30-14:30",
         "subject": "Экон. отр.",
@@ -7938,32 +8027,43 @@
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "МДК.02.01 Орг-я движ-я",
-        "teacher": "Лаганин С В",
-        "room": "А312"
+        "subject": "Основы предпр. деят-ти",
+        "teacher": "Лондаренко А И",
+        "room": "А312",
+        "substituted": true
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "Прав. без-ти дорож. движ.",
+        "teacher": "Ольховик Т А",
+        "room": "А409",
+        "substituted": true
       }
     ],
     "Суббота": [
       {
         "number": "2",
         "time": "13:10-14:30",
+        "subject": "Ин. яз.",
+        "teacher": "Шалуба М А",
+        "room": "А421",
+        "substituted": true
+      },
+      {
+        "number": "3",
+        "time": "14:50-16:10",
         "subject": "Прав. без-ти дорож. движ.",
         "teacher": "Ольховик Т А",
         "room": "А409"
       },
       {
-        "number": "3",
-        "time": "14:50-16:10",
-        "subject": "Метр., стандарт. и серт.",
-        "teacher": "Брагина Е Н",
-        "room": "А427"
-      },
-      {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "МДК.02.02 Орг. пас. перев.",
-        "teacher": "Ерин В В",
-        "room": "А317"
+        "subject": "Основы предпр. деят-ти",
+        "teacher": "Лондаренко А И",
+        "room": "А312",
+        "substituted": true
       }
     ]
   },
@@ -8071,9 +8171,9 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "Прав. без-ти дорож. движ.",
-        "teacher": "Ольховик Т А",
-        "room": "А409",
+        "subject": "Метр., стандарт. и серт.",
+        "teacher": "Брагина Е Н",
+        "room": "А427",
         "substituted": true
       },
       {
@@ -8086,13 +8186,20 @@
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "Док. обеспеч. упр-я",
-        "teacher": "Чирков А Н",
-        "room": "А307",
-        "substituted": true
+        "subject": "Экон. отр.",
+        "teacher": "Гонская О М",
+        "room": "А301"
       }
     ],
     "Суббота": [
+      {
+        "number": "1",
+        "time": "11:20-12:40",
+        "subject": "МДК.02.01 Орг-я движ-я",
+        "teacher": "Лаганин С В",
+        "room": "А320",
+        "substituted": true
+      },
       {
         "number": "2",
         "time": "13:10-14:30",
@@ -8103,17 +8210,10 @@
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "МДК.02.02 Орг. пас. перев.",
-        "teacher": "Ерин В В",
-        "room": "А307",
-        "substituted": true
-      },
-      {
-        "number": "4",
-        "time": "16:20-17:40",
         "subject": "Ин. яз.",
         "teacher": "Давыдова Н Н",
-        "room": "А001"
+        "room": "А001",
+        "substituted": true
       }
     ]
   },
@@ -8695,23 +8795,24 @@
       {
         "number": "1",
         "time": "08:10-9:30",
+        "subject": "Физическая культура",
+        "teacher": "Теренченко В А",
+        "room": "",
+        "substituted": true
+      },
+      {
+        "number": "2",
+        "time": "09:40-11:00",
         "subject": "Математика",
         "teacher": "Лазарь Т С",
         "room": "А311"
       },
       {
-        "number": "2",
-        "time": "09:40-11:00",
-        "subject": "История",
-        "teacher": "Брянцева М М",
-        "room": "А314"
-      },
-      {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "Химия",
-        "teacher": "Попкова Л Ф",
-        "room": "А415",
+        "subject": "История",
+        "teacher": "Брянцева М М",
+        "room": "А423",
         "substituted": true
       }
     ],
@@ -8719,24 +8820,35 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Обществоз-е",
-        "teacher": "Базылева Л В",
-        "room": "А403"
+        "subject": "Лит-ра",
+        "teacher": "Расторгуева Т В",
+        "room": "А305",
+        "substituted": true
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Рус. яз.",
-        "teacher": "Расторгуева Т В",
-        "room": "А301",
+        "subject": "Ин. яз.",
+        "teacher": "Парфенова Е В, Бессарабова А Д",
+        "room": "А406, А317",
+        "subgroups": [
+          {
+            "teacher": "Парфенова Е В",
+            "room": "А406"
+          },
+          {
+            "teacher": "Бессарабова А Д",
+            "room": "А317"
+          }
+        ],
         "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "Лит-ра",
-        "teacher": "Расторгуева Т В",
-        "room": "А301",
+        "subject": "Обществоз-е",
+        "teacher": "Базылева Л В",
+        "room": "А403",
         "substituted": true
       }
     ]
@@ -8841,49 +8953,46 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "Тех.мех",
-        "teacher": "Барсукова Е А",
-        "room": "А212",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Общ.курс железн.дорог",
-        "teacher": "Куликова Е А",
-        "room": "А109"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "МДК.04.01 Выпол.раб. по профес.18540 \"Слес. по рем.подв.сост.\"",
-        "teacher": "Куликова Е А",
-        "room": "А109",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "Общ.курс железн.дорог",
-        "teacher": "Куликова Е А",
-        "room": "А109"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "МДК.04.01 Выпол.раб. по профес.18540 \"Слес. по рем.подв.сост.\"",
-        "teacher": "Куликова Е А",
-        "room": "А109"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "Общ.курс железн.дорог",
-        "teacher": "Куликова Е А",
-        "room": "А109",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -8984,51 +9093,48 @@
     ],
     "Пятница": [
       {
+        "number": "1",
+        "time": "08:10-9:30",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "МДК 01.01 Констр, тех.обслуж и ремонт ПС",
-        "teacher": "Куликова Е А",
-        "room": "А109",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "МДК 03.01 РТПР.Т и Т.ДОК.",
-        "teacher": "Куликова Е А",
-        "room": "А109",
-        "substituted": true
-      },
-      {
-        "number": "4",
-        "time": "13:30-14:30",
-        "subject": "Соц-я и полит-я",
-        "teacher": "Брянцева М М",
-        "room": "А406",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "МДК 01.02.ЭКС.ПС и ОБД",
-        "teacher": "Куликова Е А",
-        "room": "А109"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "МДК 03.01 РТПР.Т и Т.ДОК.",
-        "teacher": "Куликова Е А",
-        "room": "А109"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "МДК 01.01 Констр, тех.обслуж и ремонт ПС",
-        "teacher": "Куликова Е А",
-        "room": "А109"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -10487,48 +10593,54 @@
     ],
     "Пятница": [
       {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "Инф-ка",
-        "teacher": "Фёдорова Н А",
-        "room": "А322"
-      },
-      {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Обществоз-е",
-        "teacher": "Базылева Л В",
-        "room": "А403"
+        "subject": "Инф-ка",
+        "teacher": "Фёдорова Н А",
+        "room": "А322",
+        "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "Физика",
-        "teacher": "Болгова С Р",
-        "room": "А317"
+        "subject": "Обществоз-е",
+        "teacher": "Базылева Л В",
+        "room": "А403",
+        "substituted": true
+      },
+      {
+        "number": "4",
+        "time": "13:30-14:30",
+        "subject": "Биология",
+        "teacher": "Дьякова В С",
+        "room": "А416",
+        "substituted": true
       }
     ],
     "Суббота": [
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Основы БиЗР",
-        "teacher": "Ордиянц А В",
-        "room": "А224"
+        "subject": "Физическая культура",
+        "teacher": "Ерёмина А С",
+        "room": "",
+        "substituted": true
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Математика",
-        "teacher": "Пушкина Т П",
-        "room": "А208"
+        "subject": "Основы БиЗР",
+        "teacher": "Ордиянц А В",
+        "room": "А224",
+        "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "Физическая культура",
-        "teacher": "Ерёмина А С",
-        "room": ""
+        "subject": "Математика",
+        "teacher": "Пушкина Т П",
+        "room": "А208",
+        "substituted": true
       }
     ]
   },
@@ -11241,8 +11353,52 @@
         "room": ""
       }
     ],
-    "Пятница": [],
-    "Суббота": []
+    "Пятница": [
+      {
+        "number": "2",
+        "time": "13:30-14:30",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "3",
+        "time": "14:50-16:10",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      }
+    ],
+    "Суббота": [
+      {
+        "number": "2",
+        "time": "13:10-14:30",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "3",
+        "time": "14:50-16:10",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      }
+    ]
   },
   "СЗ-11-26": {
     "Понедельник": [
@@ -11359,9 +11515,10 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Основы БиЗР",
-        "teacher": "Ордиянц А В",
-        "room": "А224"
+        "subject": "Инф-ка",
+        "teacher": "Красноперова В И",
+        "room": "А404",
+        "substituted": true
       },
       {
         "number": "2",
@@ -11373,9 +11530,10 @@
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "Математика",
-        "teacher": "Даниленко О В",
-        "room": "А307"
+        "subject": "Обществоз-е",
+        "teacher": "Трикоз Е В",
+        "room": "А405",
+        "substituted": true
       }
     ],
     "Суббота": [
@@ -11389,17 +11547,17 @@
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Инф-ка",
-        "teacher": "Красноперова В И",
-        "room": "А404",
-        "substituted": true
+        "subject": "Обществоз-е",
+        "teacher": "Трикоз Е В",
+        "room": "А402"
       },
       {
         "number": "3",
         "time": "11:20-12:40",
         "subject": "Обществоз-е",
         "teacher": "Трикоз Е В",
-        "room": "А420"
+        "room": "А402",
+        "substituted": true
       }
     ]
   },
@@ -11518,7 +11676,7 @@
         "time": "08:10-9:30",
         "subject": "Обществоз-е",
         "teacher": "Трикоз Е В",
-        "room": "А402"
+        "room": "А405"
       },
       {
         "number": "2",
@@ -11530,9 +11688,9 @@
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "Лит-ра",
-        "teacher": "Левкина С Г",
-        "room": "А403",
+        "subject": "Биология",
+        "teacher": "Дьякова В С",
+        "room": "А418",
         "substituted": true
       }
     ],
@@ -11540,8 +11698,8 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Лит-ра",
-        "teacher": "Левкина С Г",
+        "subject": "Обществоз-е",
+        "teacher": "Трикоз Е В",
         "room": "А407",
         "substituted": true
       },
@@ -11550,24 +11708,14 @@
         "time": "09:40-11:00",
         "subject": "Химия",
         "teacher": "",
-        "room": "А413"
+        "room": "А420"
       },
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "Ин. яз.",
-        "teacher": "Бондаренко Л М, Давыдова Н Н",
-        "room": "А409-a, А001",
-        "subgroups": [
-          {
-            "teacher": "Бондаренко Л М",
-            "room": "А409-a"
-          },
-          {
-            "teacher": "Давыдова Н Н",
-            "room": "А001"
-          }
-        ],
+        "subject": "История",
+        "teacher": "Наймилова О Г",
+        "room": "А118",
         "substituted": true
       }
     ]
@@ -11685,23 +11833,36 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Физика",
-        "teacher": "Болгова С Р",
-        "room": "А317"
+        "subject": "Обществоз-е",
+        "teacher": "Базылева Л В",
+        "room": "А402",
+        "substituted": true
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Математика",
-        "teacher": "Лукша Л В",
-        "room": "А219"
+        "subject": "Физическая культура",
+        "teacher": "Ворожцова М В",
+        "room": "",
+        "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "Математика",
-        "teacher": "Лукша Л В",
-        "room": "А219"
+        "subject": "Ин. яз.",
+        "teacher": "Бондаренко Л М, Давыдова Н Н",
+        "room": "А409-a, А001",
+        "subgroups": [
+          {
+            "teacher": "Бондаренко Л М",
+            "room": "А409-a"
+          },
+          {
+            "teacher": "Давыдова Н Н",
+            "room": "А001"
+          }
+        ],
+        "substituted": true
       }
     ],
     "Суббота": [
@@ -11725,9 +11886,8 @@
         "number": "4",
         "time": "13:10-14:30",
         "subject": "Химия",
-        "teacher": "Попкова Л Ф",
-        "room": "А413",
-        "substituted": true
+        "teacher": "",
+        "room": "А420"
       }
     ]
   },
@@ -11839,49 +11999,46 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "МДК 01.01 Разработка объемно-планировочных и конструктивных решений различных объектов капитального строительства",
-        "teacher": "Сокольская А Н",
-        "room": "А324",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Мат. методы реш. прикл. проф. зад.",
-        "teacher": "Даниленко О В",
-        "room": "А306"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "История России",
-        "teacher": "Трикоз Е В",
-        "room": "А405",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "МДК 01.01 Разработка объемно-планировочных и конструктивных решений различных объектов капитального строительства",
-        "teacher": "Сокольская А Н",
-        "room": "А324"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "История России",
-        "teacher": "Трикоз Е В",
-        "room": "А407",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "МДК 01.01 Разработка объемно-планировочных и конструктивных решений различных объектов капитального строительства",
-        "teacher": "Сокольская А Н",
-        "room": "А324"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -11995,51 +12152,46 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "Мат. методы реш. прикл. проф. зад.",
-        "teacher": "Даниленко О В",
-        "room": "А306",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Инж.граф.",
-        "teacher": "Лучинина И А",
-        "room": "А314",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "История России",
+        "subject": "Сессия",
         "teacher": "",
-        "room": "А407"
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "БЖД",
-        "teacher": "Гераскина А А",
-        "room": "А201",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Инж.граф.",
-        "teacher": "Лучинина И А",
-        "room": "А314",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "Инж.граф.",
-        "teacher": "Лучинина И А",
-        "room": "А314",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -12081,74 +12233,8 @@
     "Вторник": [],
     "Среда": [],
     "Четверг": [],
-    "Пятница": [
-      {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "МДК 02.01 Организ. технол.процес. на об.кап.стр-ва",
-        "teacher": "Тищенко С В",
-        "room": "Полигон"
-      },
-      {
-        "number": "2",
-        "time": "09:40-11:00",
-        "subject": "МДК 02.01 Организ. технол.процес. на об.кап.стр-ва",
-        "teacher": "Тищенко С В",
-        "room": "Полигон"
-      },
-      {
-        "number": "3",
-        "time": "11:20-12:20",
-        "subject": "Ин. яз.",
-        "teacher": "Бондаренко Л М, Давыдова Н Н",
-        "room": "А409-a, А001",
-        "subgroups": [
-          {
-            "teacher": "Бондаренко Л М",
-            "room": "А409-a"
-          },
-          {
-            "teacher": "Давыдова Н Н",
-            "room": "А001"
-          }
-        ],
-        "substituted": true
-      }
-    ],
-    "Суббота": [
-      {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "МДК 02.01 Организ. технол.процес. на об.кап.стр-ва",
-        "teacher": "Тищенко С В",
-        "room": "Полигон"
-      },
-      {
-        "number": "2",
-        "time": "09:40-11:00",
-        "subject": "Ин.яз в ПД",
-        "teacher": "Бондаренко Л М, Давыдова Н Н",
-        "room": "А409-a, А001",
-        "subgroups": [
-          {
-            "teacher": "Бондаренко Л М",
-            "room": "А409-a"
-          },
-          {
-            "teacher": "Давыдова Н Н",
-            "room": "А001"
-          }
-        ],
-        "substituted": true
-      },
-      {
-        "number": "3",
-        "time": "11:20-12:40",
-        "subject": "МДК 02.01 Организ. технол.процес. на об.кап.стр-ва",
-        "teacher": "Тищенко С В",
-        "room": "Полигон"
-      }
-    ]
+    "Пятница": [],
+    "Суббота": []
   },
   "СЗ-32-24": {
     "Понедельник": [
@@ -12190,66 +12276,8 @@
     "Вторник": [],
     "Среда": [],
     "Четверг": [],
-    "Пятница": [
-      {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "МДК 02.01 Организ. технол.процес. на об.кап.стр-ва",
-        "teacher": "Бойко Е Н",
-        "room": "А324"
-      },
-      {
-        "number": "2",
-        "time": "09:40-11:00",
-        "subject": "Ин. яз.",
-        "teacher": "Бондаренко Л М, Давыдова Н Н",
-        "room": "А409-a, А001",
-        "subgroups": [
-          {
-            "teacher": "Бондаренко Л М",
-            "room": "А409-a"
-          },
-          {
-            "teacher": "Давыдова Н Н",
-            "room": "А001"
-          }
-        ],
-        "substituted": true
-      },
-      {
-        "number": "3",
-        "time": "11:20-12:20",
-        "subject": "Тех.мех",
-        "teacher": "Гомозова Л Н",
-        "room": "А410",
-        "substituted": true
-      }
-    ],
-    "Суббота": [
-      {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "МДК 02.01 Организ. технол.процес. на об.кап.стр-ва",
-        "teacher": "Бойко Е Н",
-        "room": "А324"
-      },
-      {
-        "number": "2",
-        "time": "09:40-11:00",
-        "subject": "Тех.мех",
-        "teacher": "Гомозова Л Н",
-        "room": "А410",
-        "substituted": true
-      },
-      {
-        "number": "3",
-        "time": "11:20-12:40",
-        "subject": "Осн. филос.",
-        "teacher": "Базылева Л В",
-        "room": "А403",
-        "substituted": true
-      }
-    ]
+    "Пятница": [],
+    "Суббота": []
   },
   "СЗ-41-23": {
     "Понедельник": [
@@ -12349,47 +12377,46 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "МДК.04.02 Рек. здан.",
-        "teacher": "Тищенко С В",
-        "room": "Полигон"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Экон. отр.",
-        "teacher": "Гонская О М",
-        "room": "А301"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "МДК.04.02 Рек. здан.",
-        "teacher": "Тищенко С В",
-        "room": "Полигон",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "Экон. отр.",
-        "teacher": "Гонская О М",
-        "room": "А301"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Экон. отр.",
-        "teacher": "Гонская О М",
-        "room": "А301"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "Пр.-смет. дело",
-        "teacher": "Гамзина И В",
-        "room": "А415"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -12490,51 +12517,48 @@
     ],
     "Пятница": [
       {
-        "number": "1",
-        "time": "11:20-12:20",
-        "subject": "МДК 02.01 Организ. технол.процес. на об.кап.стр-ва",
-        "teacher": "Бойко Е Н",
-        "room": "А427",
-        "substituted": true
-      },
-      {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "МДК.03.01 Упр-е деят-ю струк. подр.",
-        "teacher": "Щербакова А П",
-        "room": "А423"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "МДК 02.01 Организ. технол.процес. на об.кап.стр-ва",
-        "teacher": "Бойко Е Н",
-        "room": "А415"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "Экон. отр.",
-        "teacher": "Крылова Н В",
-        "room": "А322",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "МДК 02.01 Организ. технол.процес. на об.кап.стр-ва",
-        "teacher": "Бойко Е Н",
-        "room": "А405"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "МДК 02.01 Организ. технол.процес. на об.кап.стр-ва",
-        "teacher": "Бойко Е Н",
-        "room": "А405",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -12650,8 +12674,8 @@
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Лит-ра",
-        "teacher": "Расторгуева Т В",
-        "room": "А301",
+        "teacher": "Левкина С Г",
+        "room": "А407",
         "substituted": true
       },
       {
@@ -12664,9 +12688,9 @@
       {
         "number": "4",
         "time": "13:30-14:30",
-        "subject": "Рус. яз.",
-        "teacher": "Левкина С Г",
-        "room": "А407",
+        "subject": "Химия",
+        "teacher": "",
+        "room": "А420",
         "substituted": true
       }
     ],
@@ -12676,7 +12700,7 @@
         "time": "08:10-9:30",
         "subject": "Математика",
         "teacher": "Лазарь Т С",
-        "room": "А311"
+        "room": "А301"
       },
       {
         "number": "2",
@@ -12690,7 +12714,7 @@
         "time": "11:20-12:40",
         "subject": "Химия",
         "teacher": "Попкова Л Ф",
-        "room": "А418",
+        "room": "А415",
         "substituted": true
       }
     ]
@@ -12794,48 +12818,46 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "История России",
-        "teacher": "Брянцева М М",
-        "room": "А421"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "МДУ.03.01 Выполн. раб.по одной или нескол. профес.раб.,должн.служ.18522 \"Сллес.по рем.дорож.стр.маш.и тракт.\"",
+        "subject": "Сессия",
         "teacher": "",
-        "room": "А107"
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "МДУ.03.01 Выполн. раб.по одной или нескол. профес.раб.,должн.служ.18522 \"Сллес.по рем.дорож.стр.маш.и тракт.\"",
-        "teacher": "Бенеш Э В",
-        "room": "А107"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "Гидравл. и гидропривод",
-        "teacher": "Брагина Е Н",
-        "room": "А427"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "МДУ.03.01 Выполн. раб.по одной или нескол. профес.раб.,должн.служ.18522 \"Сллес.по рем.дорож.стр.маш.и тракт.\"",
+        "subject": "Сессия",
         "teacher": "",
-        "room": "А107",
-        "substituted": true
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "МДК.01.01 Устройст. автом об . и трактор.",
-        "teacher": "Диденко И С",
-        "room": "А311",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -12950,48 +12972,49 @@
     ],
     "Пятница": [
       {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "Обществоз-е",
-        "teacher": "Базылева Л В",
-        "room": "А403"
-      },
-      {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Физическая культура",
-        "teacher": "Ворожцова М В",
-        "room": "",
+        "subject": "Биология",
+        "teacher": "",
+        "room": "А413",
         "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "Биология",
-        "teacher": "Дьякова В С",
-        "room": "А413",
+        "subject": "География",
+        "teacher": "Чирков А Н",
+        "room": "А107",
         "substituted": true
+      },
+      {
+        "number": "4",
+        "time": "13:30-14:30",
+        "subject": "Обществоз-е",
+        "teacher": "Базылева Л В",
+        "room": "А403"
       }
     ],
     "Суббота": [
       {
+        "number": "1",
+        "time": "08:10-9:30",
+        "subject": "Математика",
+        "teacher": "Купина М А",
+        "room": "А412",
+        "substituted": true
+      },
+      {
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Биология",
-        "teacher": "",
-        "room": "А416",
+        "teacher": "Орехова М В",
+        "room": "А413",
         "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "Математика",
-        "teacher": "Купина М А",
-        "room": "А412"
-      },
-      {
-        "number": "4",
-        "time": "13:10-14:30",
         "subject": "Лит-ра",
         "teacher": "Левкина С Г",
         "room": "А407",
@@ -13099,52 +13122,72 @@
     ],
     "Пятница": [
       {
-        "number": "1",
-        "time": "11:20-12:20",
-        "subject": "Геодезия",
-        "teacher": "Токарева Д А",
-        "room": "А423",
-        "substituted": true
-      },
-      {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "МДК 01.01 Орган. и техн.обеспеч.раб.по благоустр.,озелен.,тех.обсл. и сод.на террит. и объект.",
-        "teacher": "Токарева Д А",
+        "subject": "ОБП",
+        "teacher": "Орехова М В",
         "room": "А413",
         "substituted": true
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "ИТ в проф.",
-        "teacher": "Кимерина И С",
-        "room": "А321"
+        "subject": "МДК 01.02 Вып. паспорт-ции тер. и об. зел.фонда в н.п.",
+        "teacher": "Токарева Д А",
+        "room": "А321",
+        "substituted": true
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "МДК 01.02 Вып. паспорт-ции тер. и об. зел.фонда в н.п.",
+        "teacher": "Токарева Д А",
+        "room": "А321",
+        "substituted": true
       }
     ],
     "Суббота": [
       {
-        "number": "1",
-        "time": "11:20-12:40",
-        "subject": "Геодезия",
-        "teacher": "Токарева Д А",
-        "room": "А402",
-        "substituted": true
-      },
-      {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "ОБП",
+        "subject": "Геодезия",
         "teacher": "Токарева Д А",
-        "room": "А402",
+        "room": "А418",
         "substituted": true
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "МДК 01.01 Орган. и техн.обеспеч.раб.по благоустр.,озелен.,тех.обсл. и сод.на террит. и объект.",
-        "teacher": "",
-        "room": "А412"
+        "subject": "МДК 01.02 Вып. паспорт-ции тер. и об. зел.фонда в н.п.",
+        "teacher": "Токарева Д А",
+        "room": "А418",
+        "substituted": true
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "16-20Иностранный язык в профессиональной деятельности",
+        "teacher": "Бондаренко Л М, Давыдова Н Н",
+        "room": "А409-a, А001",
+        "subgroups": [
+          {
+            "teacher": "Бондаренко Л М",
+            "room": "А409-a"
+          },
+          {
+            "teacher": "Давыдова Н Н",
+            "room": "А001"
+          }
+        ],
+        "substituted": true
+      },
+      {
+        "number": "5",
+        "time": "17:50-19:10",
+        "subject": "17-00История России",
+        "teacher": "Трикоз Е В",
+        "room": "А404",
+        "substituted": true
       }
     ]
   },
@@ -13252,31 +13295,21 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "Информатика и ИТ в проф.деят.",
-        "teacher": "Кимерина И С",
-        "room": "А321"
+        "subject": "Геодезия",
+        "teacher": "Токарева Д А",
+        "room": "А321",
+        "substituted": true
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Бот. с осн. физиол. раст.",
-        "teacher": "Токарева Д А",
-        "room": "А413",
-        "substituted": true
+        "subject": "МДК 02.01 Орг.обеспеч. вып-я работ по выращ-ю посадочн.мат-ла древесно-кустарниковой, цветочно-декор-ной раст.и газ.трав",
+        "teacher": "Орехова М В",
+        "room": "А413"
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "МДК 02.01 Орг.обеспеч. вып-я работ по выращ-ю посадочн.мат-ла древесно-кустарниковой, цветочно-декор-ной раст.и газ.трав",
-        "teacher": "Токарева Д А",
-        "room": "А413",
-        "substituted": true
-      }
-    ],
-    "Суббота": [
-      {
-        "number": "2",
-        "time": "13:10-14:30",
         "subject": "Ин.яз в ПД",
         "teacher": "Бондаренко Л М, Давыдова Н Н",
         "room": "А409-a, А001",
@@ -13289,14 +13322,33 @@
             "teacher": "Давыдова Н Н",
             "room": "А001"
           }
-        ]
+        ],
+        "substituted": true
+      },
+      {
+        "number": "5",
+        "time": "17:50-19:10",
+        "subject": "17-00История России",
+        "teacher": "Наймилова О Г",
+        "room": "",
+        "substituted": true
+      }
+    ],
+    "Суббота": [
+      {
+        "number": "2",
+        "time": "13:10-14:30",
+        "subject": "История России",
+        "teacher": "Наймилова О Г",
+        "room": "А118",
+        "substituted": true
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "МДК 01.01 Орган. и техн.обеспеч.раб.по благоустр.,озелен.,тех.обсл. и сод.на террит. и объект.",
-        "teacher": "Токарева Д А",
-        "room": "А402",
+        "subject": "Строит. дело и мат-лы",
+        "teacher": "",
+        "room": "А413",
         "substituted": true
       },
       {
@@ -13304,7 +13356,8 @@
         "time": "16:20-17:40",
         "subject": "Геодезия",
         "teacher": "Токарева Д А",
-        "room": "А402"
+        "room": "А418",
+        "substituted": true
       }
     ]
   },
@@ -14306,49 +14359,52 @@
     ],
     "Пятница": [
       {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "Лит-ра",
-        "teacher": "Расторгуева Т В",
-        "room": "А305"
-      },
-      {
-        "number": "2",
-        "time": "09:40-11:00",
-        "subject": "Физическая культура",
-        "teacher": "Теренченко В А",
-        "room": ""
-      },
-      {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "Обществоз-е",
-        "teacher": "Трикоз Е В",
-        "room": "А405"
+        "subject": "Физическая культура",
+        "teacher": "Теренченко В А",
+        "room": "",
+        "substituted": true
+      },
+      {
+        "number": "4",
+        "time": "13:30-14:30",
+        "subject": "Лит-ра",
+        "teacher": "Расторгуева Т В",
+        "room": "А305",
+        "substituted": true
+      },
+      {
+        "number": "5",
+        "time": "14:50-16:10",
+        "subject": "Химия",
+        "teacher": "Попкова Л Ф",
+        "room": "А415",
+        "substituted": true
       }
     ],
     "Суббота": [
       {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "Рус. яз.",
-        "teacher": "Расторгуева Т В",
-        "room": "А305"
-      },
-      {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Основы БиЗР",
-        "teacher": "Ордиянц А В",
-        "room": "А224",
+        "subject": "Физика",
+        "teacher": "Болгова С Р",
+        "room": "А321",
         "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:40",
+        "subject": "Основы БиЗР",
+        "teacher": "Ордиянц А В",
+        "room": "А224"
+      },
+      {
+        "number": "4",
+        "time": "13:10-14:30",
         "subject": "Биология",
         "teacher": "Дьякова В С",
-        "room": "А415",
+        "room": "А416",
         "substituted": true
       }
     ]
@@ -14451,47 +14507,46 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "МДК.01.02 Теплотехн.оборуд.пр-ва неметал.строит. изд. и констр.",
-        "teacher": "Клюева Л Л",
-        "room": "А425"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Основы финансовой грамотности",
-        "teacher": "Селиверстова А М",
-        "room": "А311"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "МДК.01.01 Технол.пр-ва неметал.стр.изд.и констр.",
-        "teacher": "Клюева Л Л",
-        "room": "А425",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "МДК.01.01 Технол.пр-ва неметал.стр.изд.и констр.",
-        "teacher": "Клюева Л Л",
-        "room": "А425"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "МДК.01.01 Технол.пр-ва неметал.стр.изд.и констр.",
-        "teacher": "Клюева Л Л",
-        "room": "А425"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "МДК.01.02 Теплотехн.оборуд.пр-ва неметал.строит. изд. и констр.",
-        "teacher": "Клюева Л Л",
-        "room": "А425"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -14522,52 +14577,8 @@
     "Вторник": [],
     "Среда": [],
     "Четверг": [],
-    "Пятница": [
-      {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "УП.01.02.  Учебная практика",
-        "teacher": "Клюева Л Л",
-        "room": "А425"
-      },
-      {
-        "number": "2",
-        "time": "09:40-11:00",
-        "subject": "УП.01.02.  Учебная практика",
-        "teacher": "Клюева Л Л",
-        "room": "А425"
-      },
-      {
-        "number": "3",
-        "time": "11:20-12:20",
-        "subject": "УП.01.02.  Учебная практика",
-        "teacher": "Клюева Л Л",
-        "room": "А425"
-      }
-    ],
-    "Суббота": [
-      {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "УП.01.02.  Учебная практика",
-        "teacher": "Клюева Л Л",
-        "room": "А425"
-      },
-      {
-        "number": "2",
-        "time": "09:40-11:00",
-        "subject": "УП.01.02.  Учебная практика",
-        "teacher": "Клюева Л Л",
-        "room": "А425"
-      },
-      {
-        "number": "3",
-        "time": "11:20-12:40",
-        "subject": "УП.01.02.  Учебная практика",
-        "teacher": "Клюева Л Л",
-        "room": "А425"
-      }
-    ]
+    "Пятница": [],
+    "Суббота": []
   },
   "ТТ-11-26": {
     "Понедельник": [
@@ -14995,6 +15006,14 @@
     ],
     "Пятница": [
       {
+        "number": "1",
+        "time": "08:10-9:30",
+        "subject": "География",
+        "teacher": "Чирков А Н",
+        "room": "А107",
+        "substituted": true
+      },
+      {
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Химия",
@@ -15005,16 +15024,9 @@
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "Математика",
-        "teacher": "Калустьянц Т В",
-        "room": "А420"
-      },
-      {
-        "number": "4",
-        "time": "13:30-14:30",
-        "subject": "Математика",
-        "teacher": "Калустьянц Т В",
-        "room": "А420",
+        "subject": "Физическая культура",
+        "teacher": "Ерёмина А С",
+        "room": "",
         "substituted": true
       }
     ],
@@ -15022,16 +15034,18 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "История",
-        "teacher": "Андреева Р А",
-        "room": "А209"
+        "subject": "Основы БиЗР",
+        "teacher": "Ордиянц А В",
+        "room": "А224",
+        "substituted": true
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Основы БиЗР",
-        "teacher": "",
-        "room": "А224"
+        "subject": "История",
+        "teacher": "Андреева Р А",
+        "room": "А209",
+        "substituted": true
       },
       {
         "number": "3",
@@ -15156,15 +15170,16 @@
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Рус. яз.",
-        "teacher": "Левкина С Г",
-        "room": "А407"
+        "subject": "Биология",
+        "teacher": "Орехова М В",
+        "room": "А418",
+        "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:20",
         "subject": "Лит-ра",
-        "teacher": "",
+        "teacher": "Левкина С Г",
         "room": "А407"
       }
     ],
@@ -15179,16 +15194,16 @@
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Инф-ка",
-        "teacher": "Кимерина И С",
-        "room": "А321",
+        "subject": "Химия",
+        "teacher": "Попкова Л Ф",
+        "room": "А415",
         "substituted": true
       },
       {
         "number": "3",
         "time": "11:20-12:40",
         "subject": "История",
-        "teacher": "",
+        "teacher": "Андреева В А",
         "room": "А209"
       }
     ]
@@ -15291,50 +15306,46 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "Эл. маш.",
-        "teacher": "Коряк С В",
-        "room": "А224"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Эл. маш.",
-        "teacher": "Коряк С В",
-        "room": "А224",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "Тех.мех",
-        "teacher": "Барсукова Е А",
-        "room": "А212",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
-        "number": "1",
-        "time": "11:20-12:40",
-        "subject": "Тех.мех",
-        "teacher": "Барсукова Е А",
-        "room": "А212",
-        "substituted": true
-      },
-      {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "МДК.05.01 Осн. сл.-сбор. и электр. раб.",
-        "teacher": "Задорожный Ф К",
-        "room": "А219"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Тех.мех",
-        "teacher": "Барсукова Е А",
-        "room": "А212",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -15437,51 +15448,46 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "Электроснаб. пром. и гражд. зд.",
-        "teacher": "Губарева И М",
-        "room": "А214",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Тех.мех",
-        "teacher": "Барсукова Е А",
-        "room": "А212",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "МДК.05.01 Осн. сл.-сбор. и электр. раб.",
-        "teacher": "Задорожный Ф К",
-        "room": "А223"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "Тех.мех",
-        "teacher": "Барсукова Е А",
-        "room": "А212",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Электрооб. пром. и гражд. зд.",
-        "teacher": "Кривоносова Н В",
-        "room": "А213",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "Тех.мех",
-        "teacher": "Барсукова Е А",
-        "room": "А212",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -15897,51 +15903,48 @@
     ],
     "Пятница": [
       {
-        "number": "1",
-        "time": "11:20-12:20",
-        "subject": "Физическая культура",
-        "teacher": "Лубенская В В",
-        "room": "",
-        "substituted": true
-      },
-      {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "БЖД",
+        "subject": "Сессия",
         "teacher": "",
-        "room": "А201"
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "09-40Безопасность жизнедеятельности",
-        "teacher": "Гераскина А А",
-        "room": "А201",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
+      },
+      {
+        "number": "4",
+        "time": "16:20-17:40",
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "МДК 04.01 Компл.обслуж. и ремонт зд.",
-        "teacher": "Антипина Т В",
-        "room": "А418"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "Физическая культура",
-        "teacher": "Лубенская В В",
+        "subject": "Сессия",
+        "teacher": "",
         "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "БЖД",
-        "teacher": "Гераскина А А",
-        "room": "А201",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -16044,52 +16047,46 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "Физическая культура",
-        "teacher": "Лубенская В В",
-        "room": "",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "БЖД",
-        "teacher": "Гераскина А А",
-        "room": "А201",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "БЖД",
-        "teacher": "Гераскина А А",
-        "room": "А201",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "История России",
-        "teacher": "Наймилова О Г",
-        "room": "А403",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "БЖД",
-        "teacher": "Гераскина А А",
-        "room": "А201",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "МДК 04.01 Компл.обслуж. и ремонт зд.",
-        "teacher": "Антипина Т В",
-        "room": "А418",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -16197,13 +16194,6 @@
     ],
     "Пятница": [
       {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "Обществоз-е",
-        "teacher": "Масловская Е Ю",
-        "room": "А426"
-      },
-      {
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Лит-ра",
@@ -16213,34 +16203,42 @@
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "Физическая культура",
-        "teacher": "Ерёмина А С",
-        "room": ""
+        "subject": "Обществоз-е",
+        "teacher": "Масловская Е Ю",
+        "room": "А426"
+      },
+      {
+        "number": "4",
+        "time": "13:30-14:30",
+        "subject": "Химия",
+        "teacher": "Попкова Л Ф",
+        "room": "А415",
+        "substituted": true
       }
     ],
     "Суббота": [
       {
-        "number": "1",
-        "time": "08:10-9:30",
-        "subject": "Основы БиЗР",
-        "teacher": "Гераскина А А",
-        "room": "А201",
-        "substituted": true
-      },
-      {
-        "number": "2",
-        "time": "09:40-11:00",
+        "number": "3",
+        "time": "11:20-12:40",
         "subject": "Физическая культура",
         "teacher": "Ерёмина А С",
         "room": "",
         "substituted": true
       },
       {
-        "number": "3",
-        "time": "11:20-12:40",
-        "subject": "История",
-        "teacher": "Андреева Р А",
-        "room": "А209",
+        "number": "4",
+        "time": "13:10-14:30",
+        "subject": "Химия",
+        "teacher": "Попкова Л Ф",
+        "room": "А415",
+        "substituted": true
+      },
+      {
+        "number": "5",
+        "time": "14:50-16:10",
+        "subject": "Химия",
+        "teacher": "Попкова Л Ф",
+        "room": "А420",
         "substituted": true
       }
     ]
@@ -16343,47 +16341,46 @@
       {
         "number": "2",
         "time": "13:30-14:30",
-        "subject": "МДК.07.01 Технолог.освоен.профес.",
-        "teacher": "Сюсюка И О",
-        "room": "А208",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "БЖД",
+        "subject": "Сессия",
         "teacher": "",
-        "room": "А201"
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "ИТ в проф.",
-        "teacher": "Кимерина И С",
-        "room": "А321"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "ИТ в проф.",
-        "teacher": "Кимерина И С",
-        "room": "А321"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "14:50-16:10",
-        "subject": "ОБП",
-        "teacher": "Губарева И М",
-        "room": "А214"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "Эл.техн. и электрон.",
-        "teacher": "Сюсюка И О",
-        "room": "А208"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   },
@@ -16497,59 +16494,46 @@
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "МДК 01.02 Элснабж эл.технологич оборуд",
-        "teacher": "Сюсюка И О",
-        "room": "А208",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "МДК 02.01 Устройст. и тех.обсл. электр.подстан.",
-        "teacher": "Слинько О В",
-        "room": "А223"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "11:20-12:20",
-        "subject": "МДК.05.01.Пр. работ 19842 \"Эломонтер по обсл п-й\"",
-        "teacher": "Сюсюка И О",
-        "room": "А208"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ],
     "Суббота": [
       {
         "number": "1",
         "time": "08:10-9:30",
-        "subject": "Ин.яз в ПД",
-        "teacher": "Бондаренко Л М, Давыдова Н Н",
-        "room": "А409-a, А001",
-        "subgroups": [
-          {
-            "teacher": "Бондаренко Л М",
-            "room": "А409-a"
-          },
-          {
-            "teacher": "Давыдова Н Н",
-            "room": "А001"
-          }
-        ],
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Осн. экон.",
-        "teacher": "Селиверстова А М",
-        "room": "А214",
-        "substituted": true
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       },
       {
         "number": "3",
         "time": "11:20-12:40",
-        "subject": "МДК 02.01 Устройст. и тех.обсл. электр.подстан.",
-        "teacher": "Слинько О В",
-        "room": "А223"
+        "subject": "Сессия",
+        "teacher": "",
+        "room": ""
       }
     ]
   }
