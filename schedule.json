@@ -8095,9 +8095,9 @@
       {
         "number": "2",
         "time": "13:10-14:30",
-        "subject": "Ин. яз.",
-        "teacher": "Давыдова Н Н",
-        "room": "А001",
+        "subject": "Экон. отр.",
+        "teacher": "Гонская О М",
+        "room": "А301",
         "substituted": true
       },
       {
@@ -8111,9 +8111,10 @@
       {
         "number": "4",
         "time": "16:20-17:40",
-        "subject": "Экон. отр.",
-        "teacher": "Гонская О М",
-        "room": "А301"
+        "subject": "Ин. яз.",
+        "teacher": "Давыдова Н Н",
+        "room": "А001",
+        "substituted": true
       }
     ],
     "Среда": [
