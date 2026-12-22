@@ -3960,9 +3960,10 @@
       {
         "number": "2",
         "time": "09:40-11:00",
-        "subject": "Математика",
-        "teacher": "Лукша Л В",
-        "room": "А219"
+        "subject": "Инф-ка",
+        "teacher": "Фёдорова Н А",
+        "room": "А324",
+        "substituted": true
       },
       {
         "number": "3",
