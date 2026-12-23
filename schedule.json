@@ -15486,14 +15486,6 @@
     ],
     "Четверг": [
       {
-        "number": "2",
-        "time": "09:40-11:00",
-        "subject": "География",
-        "teacher": "Лондаренко А И",
-        "room": "А311",
-        "substituted": true
-      },
-      {
         "number": "3",
         "time": "11:20-12:40",
         "subject": "Ин. яз.",
@@ -15507,6 +15499,14 @@
         "subject": "Химия",
         "teacher": "Попкова Л Ф",
         "room": "А420",
+        "substituted": true
+      },
+      {
+        "number": "5",
+        "time": "14:50-16:10",
+        "subject": "География",
+        "teacher": "Чирков А Н",
+        "room": "А107",
         "substituted": true
       }
     ],
