@@ -8159,7 +8159,7 @@
       {
         "number": "1",
         "time": "11:20-12:40",
-        "subject": "Охр.труда",
+        "subject": "Метр., стандарт. и серт.",
         "teacher": "Брагина Е Н",
         "room": "А427",
         "substituted": true
@@ -8805,6 +8805,14 @@
             "room": "А311-a"
           }
         ],
+        "substituted": true
+      },
+      {
+        "number": "4",
+        "time": "13:10-14:30",
+        "subject": "Основы БиЗР",
+        "teacher": "Гераскина А А",
+        "room": "А201",
         "substituted": true
       }
     ],
