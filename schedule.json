@@ -148,8 +148,8 @@
         "number": "1",
         "time": "08:10-9:30",
         "subject": "География",
-        "teacher": "Чирков А Н",
-        "room": "А107",
+        "teacher": "Гонская О М",
+        "room": "А118",
         "substituted": true
       },
       {
@@ -324,7 +324,7 @@
         "time": "11:20-12:40",
         "subject": "География",
         "teacher": "Лондаренко А И",
-        "room": "А311",
+        "room": "А312",
         "substituted": true
       }
     ]
@@ -1504,8 +1504,8 @@
         "number": "2",
         "time": "09:40-11:00",
         "subject": "География",
-        "teacher": "",
-        "room": "А312",
+        "teacher": "Гонская О М",
+        "room": "А118",
         "substituted": true
       },
       {
@@ -1810,8 +1810,8 @@
         "number": "3",
         "time": "11:20-12:40",
         "subject": "География",
-        "teacher": "",
-        "room": "А312",
+        "teacher": "Гонская О М",
+        "room": "А118",
         "substituted": true
       }
     ]
@@ -4070,7 +4070,7 @@
         "time": "09:40-11:00",
         "subject": "География",
         "teacher": "Лондаренко А И",
-        "room": "А311",
+        "room": "А312",
         "substituted": true
       },
       {
@@ -6714,6 +6714,14 @@
   "ОП-11-26": {
     "Понедельник": [
       {
+        "number": "1",
+        "time": "08:10-9:30",
+        "subject": "География",
+        "teacher": "Гонская О М",
+        "room": "А301",
+        "substituted": true
+      },
+      {
         "number": "2",
         "time": "09:40-11:00",
         "subject": "Математика",
@@ -6727,14 +6735,6 @@
         "subject": "Биология",
         "teacher": "Дьякова В С",
         "room": "А416",
-        "substituted": true
-      },
-      {
-        "number": "4",
-        "time": "13:10-14:30",
-        "subject": "География",
-        "teacher": "Чирков А Н",
-        "room": "А118",
         "substituted": true
       }
     ],
@@ -6833,8 +6833,8 @@
         "number": "2",
         "time": "09:40-11:00",
         "subject": "География",
-        "teacher": "Чирков А Н",
-        "room": "А107",
+        "teacher": "Гонская О М",
+        "room": "А118",
         "substituted": true
       },
       {
@@ -12039,7 +12039,7 @@
         "time": "11:20-12:40",
         "subject": "История",
         "teacher": "Наймилова О Г",
-        "room": "А118",
+        "room": "А103",
         "substituted": true
       }
     ]
@@ -15349,12 +15349,20 @@
         "number": "3",
         "time": "11:20-12:40",
         "subject": "География",
-        "teacher": "Лондаренко А И",
-        "room": "А314",
+        "teacher": "Гонская О М",
+        "room": "А301",
         "substituted": true
       }
     ],
     "Пятница": [
+      {
+        "number": "1",
+        "time": "08:10-9:30",
+        "subject": "География",
+        "teacher": "Гонская О М",
+        "room": "А118",
+        "substituted": true
+      },
       {
         "number": "2",
         "time": "09:40-11:00",
@@ -15369,14 +15377,6 @@
         "subject": "Физическая культура",
         "teacher": "Ерёмина А С",
         "room": "",
-        "substituted": true
-      },
-      {
-        "number": "4",
-        "time": "13:30-14:30",
-        "subject": "География",
-        "teacher": "Лондаренко А И",
-        "room": "А312",
         "substituted": true
       }
     ],
@@ -15505,8 +15505,8 @@
         "number": "5",
         "time": "14:50-16:10",
         "subject": "География",
-        "teacher": "Чирков А Н",
-        "room": "А107",
+        "teacher": "Гонская О М",
+        "room": "А301",
         "substituted": true
       }
     ],
