@@ -771,11 +771,11 @@
         "time": "09:40-11:00",
         "subject": "Ин. яз.",
         "teacher": "",
-        "room": "А405, А317",
+        "room": "А401, А317",
         "subgroups": [
           {
             "teacher": "",
-            "room": "А405"
+            "room": "А401"
           },
           {
             "teacher": "",
@@ -16579,7 +16579,7 @@
         "time": "13:10-14:30",
         "subject": "Химия",
         "teacher": "Попкова Л Ф",
-        "room": "А415",
+        "room": "А413",
         "substituted": true
       },
       {
